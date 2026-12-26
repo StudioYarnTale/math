@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<title>Circumscribed Triangle — Interactive Geometry | YarnTale Math Playground © OliSoft 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Interactive 12x12 grid geometry card for exploring circumscribed triangles, incircle (#000099), tangency points, inradius, area S = r · p and triangle classification.">
+<meta name="author" content="OliSoft">
+<link rel="stylesheet" href="math.css">
+<link rel="icon" type="image/png" href="images/ytmath_icon.png">
+
+<style>
+:root{
+  --page:#f9fdfd;
+  --board:#fff5d9;
+  --grid:#FECC76;
+  --grid-border:#65b7a7;
+  --frame:#39998d;
+  --ink:#267f79;
+  --text:#214744;
+  --accent:#ed6938;
+  --circle-color:#000099;
+  --soft-bg:#e6f3f2;
+  --shape-fill:rgba(57, 153, 141, 0.24);
+  --shape-stroke:#267f79;
+}
+*{box-sizing:border-box}
+body{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  min-height:100vh;
+  margin:0;
+  padding:20px;
+  background:var(--page);
+  font-family:"Comic Sans MS",Cambria,Arial,sans-serif,cursive;
+  color:var(--text);
+}
+
+/* ===== HEADER (from YarnTale template) ===== */
+.main-title{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  font-size:34px;
+  font-weight:bold;
+  color:#78AFAC;
+  margin:10px;
+  text-align:center;
+}
+.main-title img{
+  width:90px;
+  margin:0;
+  margin-top:-10px;
+}
+
+/* ===== TOP HORIZONTAL MENU ===== */
+.link-grouph{
+  display:flex;
+  max-width:960px;
+  width:100%;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:center;
+  gap:10px;
+  margin:0;
+}
+.link-buttonh{
+  display:inline-block;
+  padding:5px 15px;
+  background:#e6f3f2;
+  border:1px solid #78AFAC;
+  border-radius:22px;
+  text-decoration:none;
+  font-size:16px;
+  color:#338877;
+  transition:all 0.2s ease;
+}
+.link-buttonh:hover{
+  background:#d4ecea;
+  border-color:#5a8d8a;
+  transform:translateY(-2px);
+  color:#006633;
+}
+
+/* ===== MAIN WRAPPER ===== */
+.main-wrapper{
+  max-width:1180px;
+  width:100%;
+  margin:14px auto 0;
+  background:#ffffff;
+  border:1px solid #78AFAC;
+  border-radius:25px;
+  padding:24px 26px 28px;
+  box-shadow:0 10px 30px rgba(120,175,172,0.15);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+/* ===== FOOTER ===== */
+.olisoft-footer{
+  margin-top:14px;
+  margin-bottom:10px;
+  font-size:12px;
+  color:#78AFAC;
+  font-family:Cambria,serif;
+  font-style:italic;
+  text-align:center;
+}
+
+/* ===== PAGE TITLE ===== */
+.card-header{
+  text-align:center;
+  margin-bottom:18px;
+  font-family:"Trebuchet MS",Arial,sans-serif;
+}
+.card-header h1{
+  margin:0 0 6px;
+  color:var(--ink);
+  font-size:clamp(1.75rem,3.6vw,2.4rem);
+  line-height:1.15;
+}
+.card-header .subtitle{
+  margin:0;
+  color:var(--accent);
+  font-size:clamp(0.95rem,2vw,1.15rem);
+}
+
+/* ===== 3-COLUMN LAYOUT ===== */
+.geo-layout{
+  display:grid;
+  grid-template-columns: minmax(225px, 1fr) minmax(300px, 520px) minmax(245px, 1fr);
+  gap:22px;
+  width:100%;
+  align-items:start;
+  font-family:"Trebuchet MS",Arial,sans-serif;
+}
+
+.info-panel{
+  background:#f4fbfa;
+  border:1.5px solid #c7e3df;
+  border-radius:20px;
+  padding:18px 18px 20px;
+  text-align:left;
+}
+.info-panel h2{
+  margin:0 0 10px;
+  color:var(--ink);
+  font-size:1.25rem;
+  border-bottom:1px solid #d4ebe7;
+  padding-bottom:6px;
+}
+.info-panel h3{
+  margin:14px 0 6px;
+  color:#338877;
+  font-size:0.98rem;
+}
+.info-panel p{
+  margin:0 0 8px;
+  font-size:0.94rem;
+  line-height:1.45;
+  color:#2b5450;
+}
+.info-panel ul{
+  margin:0;
+  padding-left:18px;
+  font-size:0.91rem;
+  line-height:1.48;
+  color:#2b5450;
+}
+.info-panel li{
+  margin-bottom:4px;
+}
+
+.opp-box{
+  margin-top:12px;
+  background:#ffffff;
+  border:1.5px solid #c7e3df;
+  border-radius:14px;
+  padding:10px 12px;
+  font-size:0.9rem;
+}
+.opp-row{
+  display:flex;
+  justify-content:space-between;
+  padding:3px 0;
+  color:#214744;
+}
+.opp-row strong{
+  color:#000099;
+}
+
+.shape-badge{
+  margin-top:12px;
+  padding:10px 12px;
+  border-radius:14px;
+  background:#e6f3f2;
+  border:1.5px solid #78AFAC;
+  color:#214744;
+  font-size:0.91rem;
+  line-height:1.35;
+}
+.shape-badge strong{
+  display:block;
+  font-size:1.03rem;
+  color:var(--ink);
+  margin-bottom:2px;
+}
+.shape-badge.special{
+  background:#fff4df;
+  border-color:#e5a94e;
+}
+.shape-badge.special strong{
+  color:#c06614;
+}
+
+/* ===== CENTRE BOARD (12x12) ===== */
+.board-col{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  width:100%;
+}
+.frame{
+  width:100%;
+  padding:32px 34px;
+  border:6px solid var(--frame);
+  border-radius:28px;
+  background:#d8eee6;
+  box-shadow:0 2px 0 #cccccc, 0 12px 24px rgba(120,175,172,0.18);
+}
+.board-shell{
+  position:relative;
+  width:100%;
+  margin:0 auto;
+}
+.board{
+  position:relative;
+  width:100%;
+  aspect-ratio:1;
+  background-color:var(--board);
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size:8.333333% 8.333333%;
+  border:2px solid var(--grid-border);
+  overflow:visible;
+  touch-action:none;
+}
+#geoSvg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  overflow:visible;
+  display:block;
+  user-select:none;
+  -webkit-user-select:none;
+}
+
+.axis-label{
+  position:absolute;
+  color:#39998d;
+  font-weight:400;
+  font-size:clamp(10px, 1.3vw, 12px);
+  line-height:1;
+  pointer-events:none;
+  user-select:none;
+}
+.axis-bottom{
+  bottom:-20px;
+  left:calc(var(--pos) * 100% / 12);
+  transform:translateX(-50%);
+}
+.axis-left{
+  left:-20px;
+  top:calc((12 - var(--pos)) * 100% / 12);
+  transform:translateY(-50%);
+}
+
+/* Radius Slider */
+.radius-bar{
+  width:100%;
+  max-width:460px;
+  margin-top:14px;
+  padding:10px 16px;
+  background:#f4fbfa;
+  border:1.5px solid #c7e3df;
+  border-radius:16px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-family:"Trebuchet MS",Arial,sans-serif;
+  font-size:0.95rem;
+  color:#214744;
+}
+.radius-bar label{
+  font-weight:bold;
+  color:var(--ink);
+  white-space:nowrap;
+}
+.radius-bar input[type="range"]{
+  flex:1;
+  accent-color:#000099;
+  cursor:pointer;
+}
+.radius-value{
+  min-width:68px;
+  text-align:right;
+  font-weight:bold;
+  color:#000099;
+}
+
+/* Interactive SVG elements */
+.handle{
+  cursor:grab;
+}
+.handle:active{
+  cursor:grabbing;
+}
+.hover-hit{
+  cursor:pointer;
+}
+
+/* Floating Tooltip */
+.geo-tooltip{
+  position:fixed;
+  z-index:1000;
+  pointer-events:none;
+  background:#1f4441;
+  color:#ffffff;
+  font-family:"Trebuchet MS",Arial,sans-serif;
+  font-size:0.86rem;
+  line-height:1.35;
+  padding:8px 12px;
+  border-radius:10px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.22);
+  border:1px solid #78AFAC;
+  opacity:0;
+  transform:translate(-50%, -115%);
+  transition:opacity 0.12s ease;
+  max-width:265px;
+  white-space:normal;
+}
+.geo-tooltip.visible{
+  opacity:1;
+}
+.geo-tooltip strong{
+  color:#FECC76;
+  display:block;
+  margin-bottom:2px;
+  font-size:0.9rem;
+}
+
+/* Toggle & Preset Controls */
+.toggle-row{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:12px;
+  font-family:"Trebuchet MS",Arial,sans-serif;
+  font-size:0.88rem;
+  color:#2b5450;
+}
+.toggle-row label{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  cursor:pointer;
+  background:#f4fbfa;
+  border:1px solid #c7e3df;
+  border-radius:999px;
+  padding:5px 11px;
+}
+.toggle-row input{
+  accent-color:#000099;
+  cursor:pointer;
+}
+
+.controls{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:12px;
+}
+.controls button{
+  border:1.5px solid #72bdb2;
+  border-radius:999px;
+  padding:7px 13px;
+  background:#e7f5f1;
+  color:#258982;
+  font-family:"Trebuchet MS",Arial,sans-serif;
+  font-size:0.88rem;
+  font-weight:bold;
+  cursor:pointer;
+  transition:all 0.2s ease;
+}
+.controls button:hover{
+  background:#d4eee7;
+  transform:translateY(-1px);
+}
+.hint-text{
+  margin-top:8px;
+  color:#5b7a75;
+  font-size:0.85rem;
+  text-align:center;
+}
+
+/* ===== RIGHT COLUMN (MEASUREMENTS) ===== */
+.formula-box{
+  background:#ffffff;
+  border:1.5px solid #c7e3df;
+  border-radius:14px;
+  padding:10px 12px;
+  margin-bottom:10px;
+}
+.formula-box.heron{
+  background:#f4f5ff;
+  border-color:#b8bce8;
+}
+.formula-title{
+  font-size:0.78rem;
+  text-transform:uppercase;
+  letter-spacing:0.04em;
+  color:#5d8b85;
+  margin-bottom:2px;
+}
+.formula-box.heron .formula-title{
+  color:#000099;
+}
+.formula-math{
+  font-size:1.25rem;
+  font-weight:bold;
+  color:var(--ink);
+}
+.formula-box.heron .formula-math{
+  font-size:1.12rem;
+  color:#000099;
+}
+.formula-calc{
+  font-size:0.86rem;
+  color:#5b7a75;
+  margin-top:3px;
+  line-height:1.35;
+}
+.live-values{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  margin:6px 0 8px;
+}
+.val-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:5px 10px;
+  border-radius:10px;
+  background:#ffffff;
+  border:1px solid #d9ece9;
+  font-size:0.9rem;
+}
+.val-row span.side-a{ color:#267f79; font-weight:bold; }
+.val-row span.side-b{ color:#39998d; font-weight:bold; }
+.val-row span.side-c{ color:#ed6938; font-weight:bold; }
+
+.angles-grid{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:5px;
+  margin-top:6px;
+}
+.angle-chip{
+  background:#ffffff;
+  border:1px solid #d9ece9;
+  border-radius:9px;
+  padding:5px 7px;
+  font-size:0.86rem;
+  display:flex;
+  justify-content:space-between;
+}
+.angle-sum{
+  margin-top:5px;
+  font-size:0.83rem;
+  color:#5b7a75;
+  text-align:right;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 980px){
+  .geo-layout{
+    grid-template-columns: 1fr;
+    max-width:560px;
+    margin:0 auto;
+  }
+  .board-col{ order:1; }
+  .info-right{ order:2; }
+  .info-left{ order:3; }
+}
+@media (max-width: 600px){
+  body{ padding:14px 10px 24px; }
+  .main-title{ font-size:26px; }
+  .main-title img{ width:68px; }
+  .main-wrapper{ padding:16px 12px; }
+  .frame{ padding:26px 26px 26px 28px; border-width:4px; border-radius:18px; }
+  .axis-bottom{ bottom:-17px; }
+  .axis-left{ left:-17px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<div class="main-title">
+  <img src="images/ytmath_logo.png" alt="YarnTale Logo" onerror="this.style.display='none'">
+  YarnTale Math Playground
+</div>
+
+<!-- ===== NAV MENU ===== -->
+<div class="link-grouph">
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math/home/main_en.html" target="_blank">🏡YarnTale</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math/home/playground_en.html" target="_blank">Maths Playground</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math/home/insight_en.html" target="_blank">🎓 Maths Insight</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math/home/children_en.html" target="_blank">🧮 Maths Lab</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math/storytime/" target="_blank">📖 Story Time</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math/home/mathmap_en.html" target="_blank">Maths Map</a>
+</div>
+
+<!-- ===== MAIN FRAME ===== -->
+<div class="main-wrapper">
+  <div class="card-header">
+    <h1>Circumscribed Triangle</h1>
+    <p class="subtitle">Slide the three tangency points T₁, T₂, T₃ around the solid blue incircle — every triangle has an incircle!</p>
+  </div>
+
+  <div class="geo-layout">
+    <!-- LEFT COLUMN: DEFINITION & PROPERTIES -->
+    <section class="info-panel info-left">
+      <h2 id="defHeading">Circumscribed Triangle</h2>
+      <p id="defText">A <strong>circumscribed triangle</strong> has all three of its sides tangent to the same circle inside it — the <strong>incircle</strong>.</p>
+
+      <h3>Key Properties</h3>
+      <ul id="propsList">
+        <li>The incentre O(6; 6) is where the three angle bisectors meet.</li>
+        <li>Every inradius (OT₁, OT₂, OT₃) meets its side at <strong>90°</strong>.</li>
+        <li>Tangent segments from each vertex are equal: AT₃ = AT₁, BT₁ = BT₂, CT₂ = CT₃.</li>
+        <li>Area equals inradius times semiperimeter: <strong>S = r · p</strong>.</li>
+      </ul>
+
+      <div class="opp-box">
+        <div class="opp-row"><span>Tangent pair at A</span><strong id="tanA">—</strong></div>
+        <div class="opp-row"><span>Tangent pair at B</span><strong id="tanB">—</strong></div>
+        <div class="opp-row"><span>Tangent pair at C</span><strong id="tanC">—</strong></div>
+      </div>
+
+      <div class="shape-badge" id="shapeBadge">
+        <strong id="shapeBadgeTitle">Scalene Triangle</strong>
+        <span id="shapeBadgeText">Incentre is fixed at O(6; 6). Slide T₁, T₂ or T₃ along the blue circle!</span>
+      </div>
+    </section>
+
+    <!-- CENTRE COLUMN: INTERACTIVE 12x12 GRID -->
+    <section class="board-col">
+      <div class="frame">
+        <div class="board-shell" id="boardShell">
+          <div class="axis-labels" id="axisLabels" aria-hidden="true"></div>
+          <div class="board" id="board" aria-label="12 by 12 circumscribed triangle grid">
+            <svg id="geoSvg" viewBox="0 0 12 12" preserveAspectRatio="none"></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inradius Slider -->
+      <div class="radius-bar">
+        <label for="radiusSlider">Inradius (r):</label>
+        <input type="range" id="radiusSlider" min="1.2" max="3.5" step="0.1" value="2.3">
+        <span class="radius-value" id="radiusVal">r = 2.3</span>
+      </div>
+
+      <div class="toggle-row">
+        <label><input type="checkbox" id="chkRadii" checked> Radii (OT₁–OT₃)</label>
+        <label><input type="checkbox" id="chkBisectors"> Bisectors (OA–OC)</label>
+        <label><input type="checkbox" id="chkAngles" checked> Angles (∠A, ∠B, ∠C)</label>
+      </div>
+
+      <div class="controls">
+        <button id="btnReset" type="button">Reset</button>
+        <button id="btnEquilateral" type="button">Equilateral</button>
+        <button id="btnIsosceles" type="button">Isosceles</button>
+        <button id="btnRight" type="button">Right-angled</button>
+        <button id="btnObtuse" type="button">Obtuse</button>
+      </div>
+      <div class="hint-text">
+        Drag any <strong>blue tangency dot (T₁, T₂, T₃)</strong> along the solid blue incircle. Hover over any <strong>side</strong>, <strong>radius</strong>, or <strong>angle</strong> for a tooltip.
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: MEASUREMENTS -->
+    <section class="info-panel info-right">
+      <h2>Area, Perimeter &amp; Angles</h2>
+
+      <div class="formula-box">
+        <div class="formula-title">Area (S = r · p)</div>
+        <div class="formula-math" id="areaVal">S = —</div>
+        <div class="formula-calc" id="areaCalc">r × p = —</div>
+      </div>
+
+      <div class="formula-box">
+        <div class="formula-title">Perimeter (P)</div>
+        <div class="formula-math" id="perimVal">P = —</div>
+        <div class="formula-calc" id="semiVal">Semiperimeter p = P / 2 = —</div>
+      </div>
+
+      <div class="formula-box heron">
+        <div class="formula-title">Inradius Identity</div>
+        <div class="formula-math">r = S / p</div>
+        <div class="formula-calc" id="rCheck">—</div>
+      </div>
+
+      <h3>Side Lengths</h3>
+      <div class="live-values">
+        <div class="val-row"><span class="side-a">a = BC</span><strong id="sideA">—</strong></div>
+        <div class="val-row"><span class="side-b">b = CA</span><strong id="sideB">—</strong></div>
+        <div class="val-row"><span class="side-c">c = AB</span><strong id="sideC">—</strong></div>
+      </div>
+
+      <h3>Angles</h3>
+      <div class="angles-grid">
+        <div class="angle-chip"><span>∠A</span><strong id="angA">—</strong></div>
+        <div class="angle-chip"><span>∠B</span><strong id="angB">—</strong></div>
+        <div class="angle-chip"><span>∠C</span><strong id="angC">—</strong></div>
+      </div>
+      <div class="angle-sum" id="angSum">Sum = 180°</div>
+    </section>
+  </div>
+</div>
+
+<!-- ===== FLOATING TOOLTIP ===== -->
+<div class="geo-tooltip" id="geoTooltip" role="tooltip"></div>
+
+<!-- ===== FOOTER ===== -->
+<div class="olisoft-footer">2026 © OliSoft — YarnTale Math Playground</div>
+
+<script>
+(()=>{
+"use strict";
+
+const GRID = 12;
+const CX = 6;
+const CY = 6;
+
+let radius = 2.3;
+// Tangency angles (CCW): T1 on BC, T2 on CA, T3 on AB
+let tAngles = [
+  -Math.PI * 0.50, // T1
+   Math.PI * 0.12, // T2
+   Math.PI * 0.86  // T3
+];
+
+const svg = document.getElementById("geoSvg");
+const board = document.getElementById("board");
+const axisLabels = document.getElementById("axisLabels");
+const tooltip = document.getElementById("geoTooltip");
+
+const radiusSlider = document.getElementById("radiusSlider");
+const radiusVal = document.getElementById("radiusVal");
+const chkRadii = document.getElementById("chkRadii");
+const chkBisectors = document.getElementById("chkBisectors");
+const chkAngles = document.getElementById("chkAngles");
+
+const defHeading = document.getElementById("defHeading");
+const shapeBadge = document.getElementById("shapeBadge");
+const shapeBadgeTitle = document.getElementById("shapeBadgeTitle");
+const shapeBadgeText = document.getElementById("shapeBadgeText");
+
+const tanAEl = document.getElementById("tanA");
+const tanBEl = document.getElementById("tanB");
+const tanCEl = document.getElementById("tanC");
+
+const areaVal = document.getElementById("areaVal");
+const areaCalc = document.getElementById("areaCalc");
+const perimVal = document.getElementById("perimVal");
+const semiVal = document.getElementById("semiVal");
+const rCheck = document.getElementById("rCheck");
+
+const sideEls = [
+  document.getElementById("sideA"),
+  document.getElementById("sideB"),
+  document.getElementById("sideC")
+];
+const angEls = [
+  document.getElementById("angA"),
+  document.getElementById("angB"),
+  document.getElementById("angC")
+];
+const angSumEl = document.getElementById("angSum");
+
+const sx = x => x;
+const sy = y => GRID - y;
+
+function buildAxes(){
+  axisLabels.innerHTML = "";
+  for(let i = 0; i <= GRID; i++){
+    const bx = document.createElement("span");
+    bx.className = "axis-label axis-bottom";
+    bx.style.setProperty("--pos", i);
+    bx.textContent = i;
+    axisLabels.appendChild(bx);
+
+    const ly = document.createElement("span");
+    ly.className = "axis-label axis-left";
+    ly.style.setProperty("--pos", i);
+    ly.textContent = i;
+    axisLabels.appendChild(ly);
+  }
+}
+
+function el(tag, attrs = {}){
+  const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for(const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+  return node;
+}
+
+function normalizeAngle(a){
+  let res = a % (Math.PI * 2);
+  if(res <= -Math.PI) res += Math.PI * 2;
+  if(res > Math.PI) res -= Math.PI * 2;
+  return res;
+}
+
+function vec(p, q){ return { x: q.x - p.x, y: q.y - p.y }; }
+function dot(u, v){ return u.x * v.x + u.y * v.y; }
+function len(u){ return Math.hypot(u.x, u.y); }
+function fmt(n){ return (Math.abs(n - Math.round(n)) < 1e-4) ? String(Math.round(n)) : n.toFixed(2); }
+function fmt1(n){ return n.toFixed(1) + "°"; }
+
+// Tangent lines at T1, T2, T3 intersect to form triangle ABC:
+// A = L2 ∩ L3, B = L3 ∩ L1, C = L1 ∩ L2
+function computeTriangle(tArr, r){
+  const tangents = tArr.map(th => ({
+    x: CX + r * Math.cos(th),
+    y: CY + r * Math.sin(th),
+    nx: Math.cos(th),
+    ny: Math.sin(th)
+  }));
+
+  function intersectLines(i, j){
+    const ti = tangents[i], tj = tangents[j];
+    const det = ti.nx * tj.ny - ti.ny * tj.nx;
+    return {
+      x: CX + (r * (tj.ny - ti.ny)) / det,
+      y: CY + (r * (ti.nx - tj.nx)) / det
+    };
+  }
+
+  const A = intersectLines(1, 2);
+  const B = intersectLines(2, 0);
+  const C = intersectLines(0, 1);
+
+  return { tangents, verts: [A, B, C] };
+}
+
+function interiorAngles(verts){
+  const degs = [];
+  for(let i = 0; i < 3; i++){
+    const prev = verts[(i + 2) % 3];
+    const curr = verts[i];
+    const next = verts[(i + 1) % 3];
+    const u = vec(curr, prev);
+    const w = vec(curr, next);
+    const cosA = Math.max(-1, Math.min(1, dot(u, w) / (len(u) * len(w))));
+    degs.push(Math.acos(cosA) * 180 / Math.PI);
+  }
+  return degs;
+}
+
+function classifyTriangle(sides, angs){
+  const [a, b, c] = sides;
+  const eq = (x, y) => Math.abs(x - y) < 0.08;
+  const isEqSide = eq(a, b) && eq(b, c);
+  const isIsoSide = eq(a, b) || eq(b, c) || eq(c, a);
+
+  const hasRight = angs.some(ang => Math.abs(ang - 90) < 0.7);
+  const hasObtuse = angs.some(ang => ang > 90.7);
+
+  let angleType = hasRight ? "Right-angled" : (hasObtuse ? "Obtuse" : "Acute");
+  let sideType = isEqSide ? "Equilateral" : (isIsoSide ? "Isosceles" : "Scalene");
+
+  if(isEqSide){
+    return {
+      special: true,
+      name: "Equilateral Triangle",
+      badge: "Equilateral Triangle!",
+      text: "All 3 sides are equal, all 3 angles are 60°, and incentre = centroid = circumcentre."
+    };
+  }
+  return {
+    special: isIsoSide || hasRight,
+    name: `${sideType} ${angleType} Triangle`,
+    badge: `${sideType} · ${angleType}`,
+    text: isIsoSide
+      ? "Two sides are equal in length, giving two equal base angles."
+      : "All 3 sides touch the solid blue incircle centred at O(6; 6)."
+  };
+}
+
+function showTooltip(html, clientX, clientY){
+  tooltip.innerHTML = html;
+  tooltip.style.left = clientX + "px";
+  tooltip.style.top = clientY + "px";
+  tooltip.classList.add("visible");
+}
+function hideTooltip(){
+  tooltip.classList.remove("visible");
+}
+function bindTooltip(node, html){
+  node.addEventListener("pointerenter", ev => {
+    if(draggingIdx !== null) return;
+    showTooltip(html, ev.clientX, ev.clientY);
+  });
+  node.addEventListener("pointermove", ev => {
+    if(draggingIdx !== null) return;
+    showTooltip(html, ev.clientX, ev.clientY);
+  });
+  node.addEventListener("pointerleave", hideTooltip);
+}
+
+let draggingIdx = null;
+
+function render(){
+  const { tangents, verts } = computeTriangle(tAngles, radius);
+  const [A, B, C] = verts;
+  const names = ["A", "B", "C"];
+  const tNames = ["T₁", "T₂", "T₃"];
+  const colors = ["#267f79", "#39998d", "#ed6938"];
+
+  // Sides: a = BC, b = CA, c = AB
+  const a = len(vec(B, C));
+  const b = len(vec(C, A));
+  const c = len(vec(A, B));
+  const sides = [a, b, c];
+
+  const perimeter = a + b + c;
+  const semiP = perimeter / 2;
+  const area = radius * semiP;
+
+  // Tangent segments from each vertex
+  const segAT3 = len(vec(A, tangents[2]));
+  const segAT2 = len(vec(A, tangents[1]));
+  const segBT1 = len(vec(B, tangents[0]));
+  const segBT3 = len(vec(B, tangents[2]));
+  const segCT2 = len(vec(C, tangents[1]));
+  const segCT1 = len(vec(C, tangents[0]));
+
+  const angs = interiorAngles(verts);
+  const info = classifyTriangle(sides, angs);
+
+  svg.innerHTML = "";
+
+  // 1) Circumscribed triangle polygon
+  const polyPts = verts.map(p => `${sx(p.x)},${sy(p.y)}`).join(" ");
+  svg.appendChild(el("polygon", {
+    points: polyPts,
+    fill: "rgba(57, 153, 141, 0.24)",
+    stroke: "#267f79",
+    "stroke-width": 0.095,
+    "stroke-linejoin": "round",
+    "pointer-events": "none"
+  }));
+
+  // 2) SOLID BLUE INCIRCLE (#000099)
+  const circle = el("circle", {
+    cx: sx(CX), cy: sy(CY), r: radius,
+    fill: "rgba(0, 0, 153, 0.05)",
+    stroke: "#000099",
+    "stroke-width": 0.09
+  });
+  bindTooltip(circle, `<strong>Incircle</strong>Centre: O(6; 6)<br>Inradius r = ${fmt(radius)} units`);
+  svg.appendChild(circle);
+
+  // 3) Angle bisectors OA, OB, OC
+  if(chkBisectors.checked){
+    verts.forEach(p => {
+      svg.appendChild(el("line", {
+        x1: sx(CX), y1: sy(CY),
+        x2: sx(p.x), y2: sy(p.y),
+        stroke: "#ed6938",
+        "stroke-width": 0.045,
+        "stroke-dasharray": "0.14 0.14",
+        "pointer-events": "none"
+      }));
+    });
+  }
+
+  // 4) Radii OT1, OT2, OT3 with 90° markers
+  if(chkRadii.checked){
+    const sidePairs = ["BC", "CA", "AB"];
+    tangents.forEach((t, i) => {
+      svg.appendChild(el("line", {
+        x1: sx(CX), y1: sy(CY),
+        x2: sx(t.x), y2: sy(t.y),
+        stroke: "#000099",
+        "stroke-width": 0.055,
+        "stroke-dasharray": "0.16 0.12",
+        "pointer-events": "none"
+      }));
+      const hitR = el("line", {
+        x1: sx(CX), y1: sy(CY),
+        x2: sx(t.x), y2: sy(t.y),
+        stroke: "#000099",
+        "stroke-width": 0.36,
+        "stroke-opacity": 0,
+        class: "hover-hit"
+      });
+      bindTooltip(hitR, `<strong>Inradius O${tNames[i]}</strong>Length: ${fmt(radius)} units<br>Meets side ${sidePairs[i]} at 90°`);
+      svg.appendChild(hitR);
+
+      const sq = 0.24;
+      const ux = -t.ny, uy = t.nx;
+      const vx = -t.nx, vy = -t.ny;
+      svg.appendChild(el("polyline", {
+        points: `${sx(t.x + ux*sq)},${sy(t.y + uy*sq)} ${sx(t.x + ux*sq + vx*sq)},${sy(t.y + uy*sq + vy*sq)} ${sx(t.x + vx*sq)},${sy(t.y + vy*sq)}`,
+        fill: "none",
+        stroke: "#000099",
+        "stroke-width": 0.04,
+        "pointer-events": "none"
+      }));
+    });
+  }
+
+  // 5) Sides hover tooltips & labels (a = BC, b = CA, c = AB)
+  const edges = [
+    { name: "a", pair: "BC", p: B, q: C, t: tangents[0], length: a, color: colors[0] },
+    { name: "b", pair: "CA", p: C, q: A, t: tangents[1], length: b, color: colors[1] },
+    { name: "c", pair: "AB", p: A, q: B, t: tangents[2], length: c, color: colors[2] }
+  ];
+  edges.forEach(e => {
+    const hitS = el("line", {
+      x1: sx(e.p.x), y1: sy(e.p.y),
+      x2: sx(e.q.x), y2: sy(e.q.y),
+      stroke: e.color,
+      "stroke-width": 0.48,
+      "stroke-opacity": 0,
+      class: "hover-hit"
+    });
+    bindTooltip(hitS, `<strong>Side ${e.name} = ${e.pair}</strong>Length: ${fmt(e.length)} units`);
+    svg.appendChild(hitS);
+
+    const mx = (e.p.x + e.q.x) / 2;
+    const my = (e.p.y + e.q.y) / 2;
+    const txt = el("text", {
+      x: sx(mx + e.t.nx * 0.42),
+      y: sy(my + e.t.ny * 0.42) + 0.14,
+      "text-anchor": "middle",
+      fill: "#214744",
+      "font-size": 0.40,
+      "font-weight": "bold",
+      "pointer-events": "none"
+    });
+    txt.textContent = e.name;
+    svg.appendChild(txt);
+  });
+
+  // 6) Incentre O(6; 6)
+  const centerDot = el("circle", {
+    cx: sx(CX), cy: sy(CY), r: 0.16,
+    fill: "#ed6938",
+    stroke: "#ffffff",
+    "stroke-width": 0.05,
+    class: "hover-hit"
+  });
+  bindTooltip(centerDot, `<strong>Incentre O (6; 6)</strong>Equal distance r = ${fmt(radius)} to all 3 sides`);
+  svg.appendChild(centerDot);
+
+  const oLbl = el("text", {
+    x: sx(CX) + 0.25, y: sy(CY) - 0.16,
+    fill: "#ed6938",
+    "font-size": 0.42,
+    "font-weight": "bold",
+    "pointer-events": "none"
+  });
+  oLbl.textContent = "O";
+  svg.appendChild(oLbl);
+
+  // 7) Outer vertices A, B, C + angle labels
+  for(let i = 0; i < 3; i++){
+    const p = verts[i];
+    const vCircle = el("circle", {
+      cx: sx(p.x), cy: sy(p.y), r: 0.24,
+      fill: colors[i],
+      stroke: "#ffffff",
+      "stroke-width": 0.06,
+      class: "hover-hit"
+    });
+    bindTooltip(
+      vCircle,
+      `<strong>Vertex ${names[i]}</strong>Angle ∠${names[i]} = ${fmt1(angs[i])}<br>Equal tangents from ${names[i]}`
+    );
+    svg.appendChild(vCircle);
+
+    const lbl = el("text", {
+      x: sx(p.x), y: sy(p.y) + 0.10,
+      "text-anchor": "middle",
+      fill: "#ffffff",
+      "font-size": 0.30,
+      "font-weight": "bold",
+      "pointer-events": "none"
+    });
+    lbl.textContent = names[i];
+    svg.appendChild(lbl);
+
+    if(chkAngles.checked){
+      const dx = CX - p.x, dy = CY - p.y;
+      const dLen = Math.hypot(dx, dy) || 1;
+      const ax = p.x + (dx / dLen) * 0.68;
+      const ay = p.y + (dy / dLen) * 0.68;
+      const aTxt = el("text", {
+        x: sx(ax), y: sy(ay) + 0.12,
+        "text-anchor": "middle",
+        fill: "#1f4441",
+        "font-size": 0.34,
+        "font-weight": "bold",
+        "pointer-events": "none"
+      });
+      aTxt.textContent = `${Math.round(angs[i])}°`;
+      svg.appendChild(aTxt);
+    }
+  }
+
+  // 8) Draggable tangency points T1, T2, T3 on solid blue incircle
+  for(let i = 0; i < 3; i++){
+    const t = tangents[i];
+    const tCircle = el("circle", {
+      cx: sx(t.x), cy: sy(t.y), r: 0.25,
+      fill: "#000099",
+      stroke: "#ffffff",
+      "stroke-width": 0.06,
+      class: "handle",
+      "data-idx": i
+    });
+    bindTooltip(tCircle, `<strong>Tangency point ${tNames[i]}</strong>Meets the incircle at 90° to O${tNames[i]}.`);
+    svg.appendChild(tCircle);
+  }
+
+  // Update panels
+  radiusVal.textContent = `r = ${radius.toFixed(1)}`;
+  defHeading.textContent = info.name;
+  shapeBadgeTitle.textContent = info.badge;
+  shapeBadgeText.textContent = info.text;
+  shapeBadge.classList.toggle("special", info.special);
+
+  tanAEl.textContent = `${fmt(segAT3)} = ${fmt(segAT2)}`;
+  tanBEl.textContent = `${fmt(segBT1)} = ${fmt(segBT3)}`;
+  tanCEl.textContent = `${fmt(segCT2)} = ${fmt(segCT1)}`;
+
+  areaVal.textContent = `S = ${fmt(area)}`;
+  areaCalc.textContent = `r × p = ${fmt(radius)} × ${fmt(semiP)} = ${fmt(area)}`;
+  perimVal.textContent = `P = ${fmt(perimeter)}`;
+  semiVal.textContent = `Semiperimeter p = P / 2 = ${fmt(semiP)}`;
+  rCheck.textContent = `${fmt(radius)} = ${fmt(area)} / ${fmt(semiP)}`;
+
+  sides.forEach((s, i) => sideEls[i].textContent = fmt(s));
+  angs.forEach((ang, i) => angEls[i].textContent = `${Math.round(ang)}°`);
+  angSumEl.textContent = `Sum = ${Math.round(angs.reduce((s,x)=>s+x, 0))}°`;
+}
+
+function clientToAngle(ev){
+  const r = board.getBoundingClientRect();
+  const gx = (ev.clientX - r.left) / r.width * GRID;
+  const gy = GRID - (ev.clientY - r.top) / r.height * GRID;
+  return Math.atan2(gy - CY, gx - CX);
+}
+
+// Keep every consecutive gap inside [minGap, maxGap] (< PI) so all 3 outer vertices stay finite & convex
+function setTangentAngle(idx, rawAngle){
+  const minGap = 0.45;
+  const maxGap = Math.PI - 0.35;
+
+  const prev = tAngles[(idx + 2) % 3];
+  const next = tAngles[(idx + 1) % 3];
+
+  const posMod = a => ((a % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+  const gapTotal = posMod(next - prev);
+  let offset = posMod(rawAngle - prev);
+
+  const lo = Math.max(minGap, gapTotal - maxGap);
+  const hi = Math.min(maxGap, gapTotal - minGap);
+
+  if(lo <= hi){
+    offset = Math.max(lo, Math.min(hi, offset));
+    tAngles[idx] = normalizeAngle(prev + offset);
+  }
+}
+
+svg.addEventListener("pointerdown", ev => {
+  const idxAttr = ev.target.getAttribute("data-idx");
+  if(idxAttr === null) return;
+  draggingIdx = Number(idxAttr);
+  hideTooltip();
+  svg.setPointerCapture(ev.pointerId);
+  ev.preventDefault();
+});
+
+svg.addEventListener("pointermove", ev => {
+  if(draggingIdx === null) return;
+  const th = clientToAngle(ev);
+  setTangentAngle(draggingIdx, th);
+  render();
+});
+
+function stopDrag(){ draggingIdx = null; }
+svg.addEventListener("pointerup", stopDrag);
+svg.addEventListener("pointercancel", stopDrag);
+
+radiusSlider.addEventListener("input", () => {
+  radius = Number(radiusSlider.value);
+  render();
+});
+
+chkRadii.addEventListener("change", render);
+chkBisectors.addEventListener("change", render);
+chkAngles.addEventListener("change", render);
+
+// Presets
+document.getElementById("btnReset").addEventListener("click", () => {
+  tAngles = [-Math.PI * 0.50, Math.PI * 0.12, Math.PI * 0.86];
+  render();
+});
+document.getElementById("btnEquilateral").addEventListener("click", () => {
+  tAngles = [-Math.PI * 0.50, Math.PI / 6, Math.PI * 5 / 6];
+  render();
+});
+document.getElementById("btnIsosceles").addEventListener("click", () => {
+  tAngles = [-Math.PI * 0.50, Math.PI * 0.28, Math.PI * 0.72];
+  render();
+});
+document.getElementById("btnRight").addEventListener("click", () => {
+  tAngles = [-Math.PI * 0.50, 0, Math.PI * 0.90];
+  render();
+});
+document.getElementById("btnObtuse").addEventListener("click", () => {
+  tAngles = [-Math.PI * 0.50, Math.PI * 0.05, Math.PI * 0.48];
+  render();
+});
+
+buildAxes();
+render();
+})();
+</script>
+</body>
+</html>

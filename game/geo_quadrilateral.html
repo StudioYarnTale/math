@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<title>Quadrilateral Explorer — Interactive Geometry | YarnTale Math Playground © OliSoft 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Interactive 12x12 grid geometry card for exploring arbitrary quadrilaterals, diagonals, angles, sides, squares, rectangles, rhombuses, parallelograms, trapeziums and kites.">
+<meta name="author" content="OliSoft">
+<link rel="stylesheet" href="math.css">
+<link rel="icon" type="image/png" href="images/ytmath_icon.png">
+
+<style>
+:root{
+  --page:#f9fdfd;
+  --board:#fff5d9;
+  --grid:#FECC76;
+  --grid-border:#65b7a7;
+  --frame:#39998d;
+  --ink:#267f79;
+  --text:#214744;
+  --accent:#ed6938;
+  --diag-color:#6d59a8;
+  --soft-bg:#e6f3f2;
+  --shape-fill:rgba(57, 153, 141, 0.28);
+  --shape-stroke:#267f79;
+}
+*{box-sizing:border-box}
+body{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  min-height:100vh;
+  margin:0;
+  padding:20px;
+  background:var(--page);
+  font-family:"Comic Sans MS",Cambria,Arial,sans-serif,cursive;
+  color:var(--text);
+}
+
+/* ===== HEADER (from YarnTale template) ===== */
+.main-title{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  font-size:34px;
+  font-weight:bold;
+  color:#78AFAC;
+  margin:10px;
+  text-align:center;
+}
+.main-title img{
+  width:90px;
+  margin:0;
+  margin-top:-10px;
+}
+
+/* ===== TOP HORIZONTAL MENU ===== */
+.link-grouph{
+  display:flex;
+  max-width:960px;
+  width:100%;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:center;
+  gap:10px;
+  margin:0;
+}
+.link-buttonh{
+  display:inline-block;
+  padding:5px 15px;
+  background:#e6f3f2;
+  border:1px solid #78AFAC;
+  border-radius:22px;
+  text-decoration:none;
+  font-size:16px;
+  color:#338877;
+  transition:all 0.2s ease;
+}
+.link-buttonh:hover{
+  background:#d4ecea;
+  border-color:#5a8d8a;
+  transform:translateY(-2px);
+  color:#006633;
+}
+
+/* ===== MAIN WRAPPER ===== */
+.main-wrapper{
+  max-width:1180px;
+  width:100%;
+  margin:14px auto 0;
+  background:#ffffff;
+  border:1px solid #78AFAC;
+  border-radius:25px;
+  padding:24px 26px 28px;
+  box-shadow:0 10px 30px rgba(120,175,172,0.15);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+/* ===== FOOTER ===== */
+.olisoft-footer{
+  margin-top:14px;
+  margin-bottom:10px;
+  font-size:12px;
+  color:#78AFAC;
+  font-family:Cambria,serif;
+  font-style:italic;
+  text-align:center;
+}
+
+/* ===== PAGE TITLE ===== */
+.card-header{
+  text-align:center;
+  margin-bottom:18px;
+  font-family:"Trebuchet MS",Arial,sans-serif;
+}
+.card-header h1{
+  margin:0 0 6px;
+  color:var(--ink);
+  font-size:clamp(1.75rem,3.6vw,2.4rem);
+  line-height:1.15;
+}
+.card-header .subtitle{
+  margin:0;
+  color:var(--accent);
+  font-size:clamp(0.95rem,2vw,1.15rem);
+}
+
+/* ===== 3-COLUMN LAYOUT ===== */
+.geo-layout{
+  display:grid;
+  grid-template-columns: minmax(220px, 1fr) minmax(300px, 520px) minmax(240px, 1fr);
+  gap:22px;
+  width:100%;
+  align-items:start;
+  font-family:"Trebuchet MS",Arial,sans-serif;
+}
+
+.info-panel{
+  background:#f4fbfa;
+  border:1.5px solid #c7e3df;
+  border-radius:20px;
+  padding:18px 18px 20px;
+  text-align:left;
+}
+.info-panel h2{
+  margin:0 0 10px;
+  color:var(--ink);
+  font-size:1.25rem;
+  border-bottom:1px solid #d4ebe7;
+  padding-bottom:6px;
+}
+.info-panel h3{
+  margin:14px 0 6px;
+  color:#338877;
+  font-size:0.98rem;
+}
+.info-panel p{
+  margin:0 0 8px;
+  font-size:0.94rem;
+  line-height:1.45;
+  color:#2b5450;
+}
+.info-panel ul{
+  margin:0;
+  padding-left:18px;
+  font-size:0.91rem;
+  line-height:1.48;
+  color:#2b5450;
+}
+.info-panel li{
+  margin-bottom:4px;
+}
+
+/* Live classification badge */
+.shape-badge{
+  margin-top:14px;
+  padding:10px 12px;
+  border-radius:14px;
+  background:#e6f3f2;
+  border:1.5px solid #78AFAC;
+  color:#214744;
+  font-size:0.91rem;
+  line-height:1.35;
+}
+.shape-badge strong{
+  display:block;
+  font-size:1.05rem;
+  color:var(--ink);
+  margin-bottom:2px;
+}
+.shape-badge.special{
+  background:#fff4df;
+  border-color:#e5a94e;
+}
+.shape-badge.special strong{
+  color:#c06614;
+}
+.shape-badge.warning{
+  background:#fdeceb;
+  border-color:#e07a72;
+}
+.shape-badge.warning strong{
+  color:#b33a30;
+}
+
+/* ===== CENTRE BOARD (12x12) ===== */
+.board-col{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  width:100%;
+}
+.frame{
+  width:100%;
+  padding:32px 34px;
+  border:6px solid var(--frame);
+  border-radius:28px;
+  background:#d8eee6;
+  box-shadow:0 2px 0 #cccccc, 0 12px 24px rgba(120,175,172,0.18);
+}
+.board-shell{
+  position:relative;
+  width:100%;
+  margin:0 auto;
+}
+.board{
+  position:relative;
+  width:100%;
+  aspect-ratio:1;
+  background-color:var(--board);
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size:8.333333% 8.333333%;
+  border:2px solid var(--grid-border);
+  overflow:visible;
+  touch-action:none;
+}
+#geoSvg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  overflow:visible;
+  display:block;
+  user-select:none;
+  -webkit-user-select:none;
+}
+
+.axis-label{
+  position:absolute;
+  color:#39998d;
+  font-weight:400;
+  font-size:clamp(10px, 1.3vw, 12px);
+  line-height:1;
+  pointer-events:none;
+  user-select:none;
+}
+.axis-bottom{
+  bottom:-20px;
+  left:calc(var(--pos) * 100% / 12);
+  transform:translateX(-50%);
+}
+.axis-left{
+  left:-20px;
+  top:calc((12 - var(--pos)) * 100% / 12);
+  transform:translateY(-50%);
+}
+
+/* Interactive SVG elements */
+.handle{
+  cursor:grab;
+}
+.handle:active{
+  cursor:grabbing;
+}
+.hover-hit{
+  cursor:pointer;
+  transition:stroke-opacity 0.15s ease;
+}
+.hover-hit:hover{
+  stroke-opacity:0.25;
+}
+
+/* Floating Tooltip */
+.geo-tooltip{
+  position:fixed;
+  z-index:1000;
+  pointer-events:none;
+  background:#1f4441;
+  color:#ffffff;
+  font-family:"Trebuchet MS",Arial,sans-serif;
+  font-size:0.86rem;
+  line-height:1.35;
+  padding:8px 12px;
+  border-radius:10px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.22);
+  border:1px solid #78AFAC;
+  opacity:0;
+  transform:translate(-50%, -115%);
+  transition:opacity 0.12s ease;
+  max-width:240px;
+  white-space:normal;
+}
+.geo-tooltip.visible{
+  opacity:1;
+}
+.geo-tooltip strong{
+  color:#FECC76;
+  display:block;
+  margin-bottom:2px;
+  font-size:0.9rem;
+}
+
+/* Toggle & Preset Controls */
+.toggle-row{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:14px;
+  margin-top:14px;
+  font-family:"Trebuchet MS",Arial,sans-serif;
+  font-size:0.92rem;
+  color:#2b5450;
+}
+.toggle-row label{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  cursor:pointer;
+  background:#f4fbfa;
+  border:1px solid #c7e3df;
+  border-radius:999px;
+  padding:5px 12px;
+}
+.toggle-row input{
+  accent-color:#39998d;
+  cursor:pointer;
+}
+
+.controls{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:12px;
+}
+.controls button{
+  border:1.5px solid #72bdb2;
+  border-radius:999px;
+  padding:7px 14px;
+  background:#e7f5f1;
+  color:#258982;
+  font-family:"Trebuchet MS",Arial,sans-serif;
+  font-size:0.9rem;
+  font-weight:bold;
+  cursor:pointer;
+  transition:all 0.2s ease;
+}
+.controls button:hover{
+  background:#d4eee7;
+  transform:translateY(-1px);
+}
+.hint-text{
+  margin-top:8px;
+  color:#5b7a75;
+  font-size:0.86rem;
+  text-align:center;
+}
+
+/* ===== RIGHT COLUMN (MEASUREMENTS) ===== */
+.formula-box{
+  background:#ffffff;
+  border:1.5px solid #c7e3df;
+  border-radius:14px;
+  padding:10px 12px;
+  margin-bottom:10px;
+}
+.formula-title{
+  font-size:0.8rem;
+  text-transform:uppercase;
+  letter-spacing:0.04em;
+  color:#5d8b85;
+  margin-bottom:2px;
+}
+.formula-math{
+  font-size:1.32rem;
+  font-weight:bold;
+  color:var(--ink);
+}
+.formula-calc{
+  font-size:0.88rem;
+  color:#5b7a75;
+  margin-top:2px;
+}
+.live-values{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  margin:6px 0 8px;
+}
+.val-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:5px 10px;
+  border-radius:10px;
+  background:#ffffff;
+  border:1px solid #d9ece9;
+  font-size:0.91rem;
+}
+.val-row span.side-a{ color:#267f79; font-weight:bold; }
+.val-row span.side-b{ color:#39998d; font-weight:bold; }
+.val-row span.side-c{ color:#c06614; font-weight:bold; }
+.val-row span.side-d{ color:#ed6938; font-weight:bold; }
+.val-row span.diag{ color:#6d59a8; font-weight:bold; }
+
+.angles-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:5px;
+  margin-top:6px;
+}
+.angle-chip{
+  background:#ffffff;
+  border:1px solid #d9ece9;
+  border-radius:9px;
+  padding:4px 8px;
+  font-size:0.86rem;
+  display:flex;
+  justify-content:space-between;
+}
+.angle-sum{
+  margin-top:5px;
+  font-size:0.83rem;
+  color:#5b7a75;
+  text-align:right;
+}
+.diag-angle-note{
+  margin-top:4px;
+  font-size:0.84rem;
+  color:#6d59a8;
+  font-weight:bold;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 980px){
+  .geo-layout{
+    grid-template-columns: 1fr;
+    max-width:560px;
+    margin:0 auto;
+  }
+  .board-col{ order:1; }
+  .info-right{ order:2; }
+  .info-left{ order:3; }
+}
+@media (max-width: 600px){
+  body{ padding:14px 10px 24px; }
+  .main-title{ font-size:26px; }
+  .main-title img{ width:68px; }
+  .main-wrapper{ padding:16px 12px; }
+  .frame{ padding:26px 26px 26px 28px; border-width:4px; border-radius:18px; }
+  .axis-bottom{ bottom:-17px; }
+  .axis-left{ left:-17px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<div class="main-title">
+  <img src="images/ytmath_logo.png" alt="YarnTale Logo" onerror="this.style.display='none'">
+  YarnTale Math Playground
+</div>
+
+<!-- ===== NAV MENU ===== -->
+<div class="link-grouph">
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math/home/main_en.html" target="_blank">🏡YarnTale</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math/home/playground_en.html" target="_blank">Maths Playground</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math/home/insight_en.html" target="_blank">🎓 Maths Insight</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math/home/children_en.html" target="_blank">🧮 Maths Lab</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math/storytime/" target="_blank">📖 Story Time</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math/home/mathmap_en.html" target="_blank">Maths Map</a>
+</div>
+
+<!-- ===== MAIN FRAME ===== -->
+<div class="main-wrapper">
+  <div class="card-header">
+    <h1>Quadrilateral Explorer</h1>
+    <p class="subtitle">Drag any corner (A, B, C, D) — hover over any side, diagonal, or corner for a live tooltip!</p>
+  </div>
+
+  <div class="geo-layout">
+    <!-- LEFT COLUMN: DEFINITION & PROPERTIES -->
+    <section class="info-panel info-left">
+      <h2 id="defHeading">Quadrilateral</h2>
+      <p id="defText">A <strong>quadrilateral</strong> is any flat four-sided polygon with four corners (vertices) and four straight edges.</p>
+
+      <h3>Properties</h3>
+      <ul id="propsList">
+        <li>It has 4 sides and 4 vertices.</li>
+        <li>The interior angles add up to 360°.</li>
+      </ul>
+
+      <div class="shape-badge" id="shapeBadge">
+        <strong id="shapeBadgeTitle">General Quadrilateral</strong>
+        <span id="shapeBadgeText">Try lining up opposite sides so they are parallel, or make all sides equal!</span>
+      </div>
+    </section>
+
+    <!-- CENTRE COLUMN: INTERACTIVE 12x12 GRID -->
+    <section class="board-col">
+      <div class="frame">
+        <div class="board-shell" id="boardShell">
+          <div class="axis-labels" id="axisLabels" aria-hidden="true"></div>
+          <div class="board" id="board" aria-label="12 by 12 interactive geometry grid">
+            <svg id="geoSvg" viewBox="0 0 12 12" preserveAspectRatio="none"></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="toggle-row">
+        <label><input type="checkbox" id="chkDiagonals" checked> Show diagonals (AC, BD)</label>
+        <label><input type="checkbox" id="chkLabels" checked> Show side labels</label>
+      </div>
+
+      <div class="controls">
+        <button id="btnReset" type="button">Reset</button>
+        <button id="btnSquare" type="button">Square</button>
+        <button id="btnRect" type="button">Rectangle</button>
+        <button id="btnRhombus" type="button">Rhombus</button>
+        <button id="btnPara" type="button">Parallelogram</button>
+        <button id="btnTrap" type="button">Trapezium</button>
+        <button id="btnKite" type="button">Kite</button>
+        <button id="btnIrreg" type="button">Irregular</button>
+      </div>
+      <div class="hint-text">
+        Drag any corner <strong>A, B, C, or D</strong>. Hover over a <strong>side</strong>, <strong>diagonal</strong>, or <strong>corner angle</strong> to see its details.
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: MEASUREMENTS -->
+    <section class="info-panel info-right">
+      <h2>Area &amp; Perimeter</h2>
+
+      <div class="formula-box">
+        <div class="formula-title">Area (S)</div>
+        <div class="formula-math" id="areaVal">S = 24</div>
+        <div class="formula-calc" id="areaNote">Exact area (Shoelace formula)</div>
+      </div>
+
+      <div class="formula-box">
+        <div class="formula-title">Perimeter (P)</div>
+        <div class="formula-math" id="perimVal">P = 20</div>
+        <div class="formula-calc">P = a + b + c + d</div>
+      </div>
+
+      <h3>Side Lengths</h3>
+      <div class="live-values">
+        <div class="val-row"><span class="side-a">a = AB</span><strong id="sideA">6</strong></div>
+        <div class="val-row"><span class="side-b">b = BC</span><strong id="sideB">4</strong></div>
+        <div class="val-row"><span class="side-c">c = CD</span><strong id="sideC">6</strong></div>
+        <div class="val-row"><span class="side-d">d = DA</span><strong id="sideD">4</strong></div>
+      </div>
+
+      <h3>Diagonals</h3>
+      <div class="live-values">
+        <div class="val-row"><span class="diag">d₁ = AC</span><strong id="diagAC">—</strong></div>
+        <div class="val-row"><span class="diag">d₂ = BD</span><strong id="diagBD">—</strong></div>
+      </div>
+      <div class="diag-angle-note" id="diagAngleNote">Angle between diagonals: —</div>
+
+      <h3>Interior Angles</h3>
+      <div class="angles-grid">
+        <div class="angle-chip"><span>∠A</span><strong id="angA">90°</strong></div>
+        <div class="angle-chip"><span>∠B</span><strong id="angB">90°</strong></div>
+        <div class="angle-chip"><span>∠C</span><strong id="angC">90°</strong></div>
+        <div class="angle-chip"><span>∠D</span><strong id="angD">90°</strong></div>
+      </div>
+      <div class="angle-sum" id="angSum">Sum = 360°</div>
+    </section>
+  </div>
+</div>
+
+<!-- ===== FLOATING TOOLTIP ===== -->
+<div class="geo-tooltip" id="geoTooltip" role="tooltip"></div>
+
+<!-- ===== FOOTER ===== -->
+<div class="olisoft-footer">2026 © OliSoft — YarnTale Math Playground</div>
+
+<script>
+(()=>{
+"use strict";
+
+const GRID = 12;
+const EPS = 1e-6;
+
+let pts = {
+  A: { x: 2, y: 2 },
+  B: { x: 9, y: 2 },
+  C: { x: 10, y: 8 },
+  D: { x: 4, y: 7 }
+};
+
+const svg = document.getElementById("geoSvg");
+const board = document.getElementById("board");
+const axisLabels = document.getElementById("axisLabels");
+const tooltip = document.getElementById("geoTooltip");
+const chkDiagonals = document.getElementById("chkDiagonals");
+const chkLabels = document.getElementById("chkLabels");
+
+const defHeading = document.getElementById("defHeading");
+const defText = document.getElementById("defText");
+const propsList = document.getElementById("propsList");
+const shapeBadge = document.getElementById("shapeBadge");
+const shapeBadgeTitle = document.getElementById("shapeBadgeTitle");
+const shapeBadgeText = document.getElementById("shapeBadgeText");
+
+const areaVal = document.getElementById("areaVal");
+const areaNote = document.getElementById("areaNote");
+const perimVal = document.getElementById("perimVal");
+const sideEls = [
+  document.getElementById("sideA"),
+  document.getElementById("sideB"),
+  document.getElementById("sideC"),
+  document.getElementById("sideD")
+];
+const diagACEl = document.getElementById("diagAC");
+const diagBDEl = document.getElementById("diagBD");
+const diagAngleNote = document.getElementById("diagAngleNote");
+const angEls = [
+  document.getElementById("angA"),
+  document.getElementById("angB"),
+  document.getElementById("angC"),
+  document.getElementById("angD")
+];
+const angSumEl = document.getElementById("angSum");
+
+const sx = x => x;
+const sy = y => GRID - y;
+
+function buildAxes(){
+  axisLabels.innerHTML = "";
+  for(let i = 0; i <= GRID; i++){
+    const bx = document.createElement("span");
+    bx.className = "axis-label axis-bottom";
+    bx.style.setProperty("--pos", i);
+    bx.textContent = i;
+    axisLabels.appendChild(bx);
+
+    const ly = document.createElement("span");
+    ly.className = "axis-label axis-left";
+    ly.style.setProperty("--pos", i);
+    ly.textContent = i;
+    axisLabels.appendChild(ly);
+  }
+}
+
+function el(tag, attrs = {}){
+  const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for(const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+  return node;
+}
+
+function vec(p, q){ return { x: q.x - p.x, y: q.y - p.y }; }
+function cross(u, v){ return u.x * v.y - u.y * v.x; }
+function dot(u, v){ return u.x * v.x + u.y * v.y; }
+function len(u){ return Math.hypot(u.x, u.y); }
+function eq(a, b){ return Math.abs(a - b) < EPS; }
+
+function fmt(num){
+  if(Math.abs(num - Math.round(num)) < EPS) return String(Math.round(num));
+  return num.toFixed(2);
+}
+
+function segIntersect(p1, p2, p3, p4){
+  const d1 = cross(vec(p3, p4), vec(p3, p1));
+  const d2 = cross(vec(p3, p4), vec(p3, p2));
+  const d3 = cross(vec(p1, p2), vec(p1, p3));
+  const d4 = cross(vec(p1, p2), vec(p1, p4));
+  return ((d1 > 0 && d2 < 0) || (d1 < 0 && d2 > 0)) &&
+         ((d3 > 0 && d4 < 0) || (d3 < 0 && d4 > 0));
+}
+
+function lineIntersection(p1, p2, p3, p4){
+  const a1 = p2.y - p1.y, b1 = p1.x - p2.x, c1 = a1 * p1.x + b1 * p1.y;
+  const a2 = p4.y - p3.y, b2 = p3.x - p4.x, c2 = a2 * p3.x + b2 * p3.y;
+  const det = a1 * b2 - a2 * b1;
+  if(Math.abs(det) < EPS) return null;
+  return {
+    x: (b2 * c1 - b1 * c2) / det,
+    y: (a1 * c2 - a2 * c1) / det
+  };
+}
+
+function classify(A, B, C, D){
+  const v = [vec(A,B), vec(B,C), vec(C,D), vec(D,A)];
+  const L = v.map(len);
+
+  if(L.some(x => x < EPS)){
+    return {
+      key: "degenerate",
+      kind: "warning",
+      name: "Collapsed Shape",
+      badge: "Two corners are on the same dot",
+      badgeText: "Drag the corners apart to form a four-sided shape.",
+      def: "At least two vertices are sitting on the same grid point, so there are fewer than four distinct sides.",
+      props: ["Move the overlapping vertex to restore 4 distinct sides."],
+      crossed: true
+    };
+  }
+
+  const crossed = segIntersect(A, B, C, D) || segIntersect(B, C, D, A);
+  if(crossed){
+    return {
+      key: "crossed",
+      kind: "warning",
+      name: "Self-intersecting Quadrilateral",
+      badge: "Crossed (Bow-tie) Shape",
+      badgeText: "Two opposite sides cross each other. Untangle them for a simple quadrilateral!",
+      def: "A <strong>self-intersecting</strong> (or crossed) quadrilateral has a pair of opposite edges that cross over each other like a bow-tie.",
+      props: [
+        "Not a simple polygon.",
+        "Area formula for simple polygons does not apply while edges cross."
+      ],
+      crossed: true
+    };
+  }
+
+  const turns = [
+    cross(v[3], v[0]),
+    cross(v[0], v[1]),
+    cross(v[1], v[2]),
+    cross(v[2], v[3])
+  ];
+  const allPos = turns.every(t => t > EPS);
+  const allNeg = turns.every(t => t < -EPS);
+  const hasZero = turns.some(t => Math.abs(t) < EPS);
+
+  if(hasZero && !(allPos || allNeg)){
+    const nonZeroPos = turns.filter(t => t > EPS).length;
+    const nonZeroNeg = turns.filter(t => t < -EPS).length;
+    if(nonZeroPos === 0 || nonZeroNeg === 0){
+      return {
+        key: "triangle",
+        kind: "warning",
+        name: "Degenerate (Straight Corner)",
+        badge: "One corner is 180°",
+        badgeText: "Three corners lie in a straight line — it looks like a triangle!",
+        def: "Because three vertices lie on the same straight line, one interior angle is <strong>180°</strong>.",
+        props: ["Move the middle corner slightly off the line to make a true quadrilateral."],
+        crossed: false
+      };
+    }
+  }
+
+  const isConvex = allPos || allNeg;
+  const parAB_CD = Math.abs(cross(v[0], v[2])) < EPS;
+  const parBC_DA = Math.abs(cross(v[1], v[3])) < EPS;
+  const right = [
+    Math.abs(dot(v[3], v[0])) < EPS,
+    Math.abs(dot(v[0], v[1])) < EPS,
+    Math.abs(dot(v[1], v[2])) < EPS,
+    Math.abs(dot(v[2], v[3])) < EPS
+  ];
+  const allRight = right.every(Boolean);
+  const allEqual = eq(L[0], L[1]) && eq(L[1], L[2]) && eq(L[2], L[3]);
+  const isKite = (eq(L[0], L[1]) && eq(L[2], L[3])) || (eq(L[1], L[2]) && eq(L[3], L[0]));
+
+  if(isConvex && parAB_CD && parBC_DA){
+    if(allRight && allEqual){
+      return {
+        key: "square",
+        kind: "special",
+        name: "Square",
+        badge: "Square!",
+        badgeText: "All 4 sides are equal and all 4 angles are 90°.",
+        def: "A <strong>square</strong> is a regular quadrilateral with four equal sides and four right angles (90°).",
+        props: [
+          "Opposite sides are parallel and all sides are equal (a = b = c = d).",
+          "All four interior angles are 90°.",
+          "Diagonals are equal and cross at 90°."
+        ],
+        crossed: false
+      };
+    }
+    if(allRight){
+      return {
+        key: "rectangle",
+        kind: "special",
+        name: "Rectangle",
+        badge: "Rectangle!",
+        badgeText: "All 4 angles are 90° and opposite sides are equal.",
+        def: "A <strong>rectangle</strong> is a quadrilateral with four right angles (90°).",
+        props: [
+          "Opposite sides are parallel and equal in length.",
+          "All four interior angles are 90°.",
+          "Diagonals are equal in length (d₁ = d₂)."
+        ],
+        crossed: false
+      };
+    }
+    if(allEqual){
+      return {
+        key: "rhombus",
+        kind: "special",
+        name: "Rhombus",
+        badge: "Rhombus!",
+        badgeText: "All 4 sides are equal in length (a = b = c = d).",
+        def: "A <strong>rhombus</strong> is a quadrilateral whose four sides all have the same length.",
+        props: [
+          "All four sides are equal (a = b = c = d).",
+          "Opposite sides are parallel and opposite angles are equal.",
+          "Its diagonals cross at right angles (90°)."
+        ],
+        crossed: false
+      };
+    }
+    return {
+      key: "parallelogram",
+      kind: "special",
+      name: "Parallelogram",
+      badge: "Parallelogram!",
+      badgeText: "Both pairs of opposite sides are parallel.",
+      def: "A <strong>parallelogram</strong> is a quadrilateral with two pairs of parallel opposite sides.",
+      props: [
+        "Opposite sides are parallel and equal in length.",
+        "Opposite angles are equal.",
+        "Diagonals bisect (cut in half) each other."
+      ],
+      crossed: false
+    };
+  }
+
+  if(isConvex && (parAB_CD || parBC_DA)){
+    const isIso = parAB_CD ? eq(L[1], L[3]) : eq(L[0], L[2]);
+    const hasRight = right.some(Boolean);
+    let sub = "";
+    if(isIso) sub = " (Isosceles)";
+    else if(hasRight) sub = " (Right-angled)";
+
+    return {
+      key: "trapezium",
+      kind: "special",
+      name: "Trapezium" + sub,
+      badge: "Trapezium" + sub + "!",
+      badgeText: "Exactly one pair of opposite sides is parallel.",
+      def: `A <strong>trapezium</strong> (British English) is a quadrilateral with exactly one pair of parallel sides.${isIso ? " Its non-parallel legs are equal, so it is <strong>isosceles</strong>." : ""}${hasRight ? " It contains a 90° angle, so it is <strong>right-angled</strong>." : ""}`,
+      props: [
+        "One pair of opposite sides is parallel.",
+        isIso ? "Its diagonals are equal in length (d₁ = d₂)." : "Angles along each non-parallel leg add up to 180°."
+      ],
+      crossed: false
+    };
+  }
+
+  if(isKite){
+    return {
+      key: "kite",
+      kind: "special",
+      name: isConvex ? "Kite" : "Dart (Concave Kite)",
+      badge: isConvex ? "Kite!" : "Dart (Concave Kite)!",
+      badgeText: "Two pairs of adjacent sides are equal in length.",
+      def: isConvex
+        ? "A <strong>kite</strong> is a quadrilateral with two distinct pairs of adjacent sides that are equal in length."
+        : "A <strong>dart</strong> (arrowhead) is a concave kite: it has two pairs of equal adjacent sides and one reflex angle (> 180°).",
+      props: [
+        "Two pairs of neighbouring sides are equal.",
+        "One pair of opposite angles is equal.",
+        "Its diagonals are perpendicular (90°)."
+      ],
+      crossed: false
+    };
+  }
+
+  if(!isConvex){
+    return {
+      key: "concave",
+      kind: "normal",
+      name: "Concave Quadrilateral",
+      badge: "Concave Quadrilateral",
+      badgeText: "One interior angle is greater than 180° (it points inwards).",
+      def: "A <strong>concave quadrilateral</strong> has one interior angle greater than 180°, so one corner caves inwards.",
+      props: [
+        "It still has 4 sides and 4 interior angles summing to 360°.",
+        "One diagonal lies outside the shape."
+      ],
+      crossed: false
+    };
+  }
+
+  return {
+    key: "general",
+    kind: "normal",
+    name: "Irregular Quadrilateral",
+    badge: "General Quadrilateral",
+    badgeText: "No parallel sides and no matching side pairs yet — try dragging a corner!",
+    def: "An <strong>irregular (general) quadrilateral</strong> is a flat four-sided shape with no special symmetry or parallel sides.",
+    props: [
+      "4 sides with no parallel pairs.",
+      "The four interior angles add up to 360°."
+    ],
+    crossed: false
+  };
+}
+
+function interiorAngles(A, B, C, D){
+  const verts = [A, B, C, D];
+  let area2 = 0;
+  for(let i = 0; i < 4; i++){
+    const p = verts[i], q = verts[(i+1)%4];
+    area2 += p.x * q.y - q.x * p.y;
+  }
+  const orient = area2 >= 0 ? 1 : -1;
+
+  const degs = [];
+  for(let i = 0; i < 4; i++){
+    const prev = verts[(i+3)%4];
+    const curr = verts[i];
+    const next = verts[(i+1)%4];
+    const u = vec(curr, prev);
+    const w = vec(curr, next);
+    const lu = len(u), lw = len(w);
+    if(lu < EPS || lw < EPS){ degs.push(0); continue; }
+    let cosA = dot(u, w) / (lu * lw);
+    cosA = Math.max(-1, Math.min(1, cosA));
+    let ang = Math.acos(cosA) * 180 / Math.PI;
+    const cr = cross(vec(prev, curr), vec(curr, next));
+    if(cr * orient < -EPS) ang = 360 - ang;
+    degs.push(ang);
+  }
+  return degs;
+}
+
+function angleKind(deg){
+  if(Math.abs(deg - 90) < 0.05) return "Right angle";
+  if(Math.abs(deg - 180) < 0.05) return "Straight angle";
+  if(deg < 90) return "Acute angle";
+  if(deg < 180) return "Obtuse angle";
+  return "Reflex angle";
+}
+
+function showTooltip(html, clientX, clientY){
+  tooltip.innerHTML = html;
+  tooltip.style.left = clientX + "px";
+  tooltip.style.top = clientY + "px";
+  tooltip.classList.add("visible");
+}
+function hideTooltip(){
+  tooltip.classList.remove("visible");
+}
+
+function bindTooltip(node, html){
+  node.addEventListener("pointerenter", ev => {
+    if(dragging) return;
+    showTooltip(html, ev.clientX, ev.clientY);
+  });
+  node.addEventListener("pointermove", ev => {
+    if(dragging) return;
+    showTooltip(html, ev.clientX, ev.clientY);
+  });
+  node.addEventListener("pointerleave", hideTooltip);
+}
+
+let dragging = null;
+
+function render(){
+  const { A, B, C, D } = pts;
+  const verts = [A, B, C, D];
+  const names = ["A", "B", "C", "D"];
+  const sideNames = ["a", "b", "c", "d"];
+  const sidePairs = ["AB", "BC", "CD", "DA"];
+  const colors = ["#267f79", "#39998d", "#c06614", "#ed6938"];
+
+  const v = [vec(A,B), vec(B,C), vec(C,D), vec(D,A)];
+  const L = v.map(len);
+  const P = L.reduce((s,x)=>s+x, 0);
+
+  // Diagonals
+  const dAC = vec(A, C);
+  const dBD = vec(B, D);
+  const lenAC = len(dAC);
+  const lenBD = len(dBD);
+  let diagAngle = 0;
+  if(lenAC > EPS && lenBD > EPS){
+    const cosD = Math.min(1, Math.abs(dot(dAC, dBD)) / (lenAC * lenBD));
+    diagAngle = Math.acos(cosD) * 180 / Math.PI;
+  }
+  const inter = lineIntersection(A, C, B, D);
+  const diagInterInside = segIntersect(A, C, B, D);
+
+  // Shoelace area
+  let area2 = 0;
+  for(let i = 0; i < 4; i++){
+    const p = verts[i], q = verts[(i+1)%4];
+    area2 += p.x * q.y - q.x * p.y;
+  }
+  const area = Math.abs(area2) / 2;
+
+  const info = classify(A, B, C, D);
+  const angs = interiorAngles(A, B, C, D);
+
+  svg.innerHTML = "";
+
+  // 1) Main polygon
+  const polyPts = verts.map(p => `${sx(p.x)},${sy(p.y)}`).join(" ");
+  svg.appendChild(el("polygon", {
+    points: polyPts,
+    fill: info.crossed ? "rgba(224, 122, 114, 0.25)" : "rgba(57, 153, 141, 0.28)",
+    stroke: info.crossed ? "#c0493e" : "#267f79",
+    "stroke-width": 0.095,
+    "stroke-linejoin": "round",
+    "pointer-events": "none"
+  }));
+
+  // 2) Diagonals (optional toggle)
+  if(chkDiagonals.checked){
+    const diagSpecs = [
+      { label: "d₁ = AC", p: A, q: C, length: lenAC, other: "BD" },
+      { label: "d₂ = BD", p: B, q: D, length: lenBD, other: "AC" }
+    ];
+    diagSpecs.forEach(d => {
+      svg.appendChild(el("line", {
+        x1: sx(d.p.x), y1: sy(d.p.y),
+        x2: sx(d.q.x), y2: sy(d.q.y),
+        stroke: "#6d59a8",
+        "stroke-width": 0.065,
+        "stroke-dasharray": "0.24 0.16",
+        "pointer-events": "none"
+      }));
+      // Invisible wider hit area for hover tooltip
+      const hit = el("line", {
+        x1: sx(d.p.x), y1: sy(d.p.y),
+        x2: sx(d.q.x), y2: sy(d.q.y),
+        stroke: "#6d59a8",
+        "stroke-width": 0.45,
+        "stroke-opacity": 0,
+        class: "hover-hit"
+      });
+      const angleTxt = (lenAC > EPS && lenBD > EPS)
+        ? `Angle with ${d.other}: ${diagAngle.toFixed(1)}°${Math.abs(diagAngle - 90) < 0.1 ? " (perpendicular)" : ""}`
+        : "";
+      bindTooltip(hit, `<strong>Diagonal ${d.label}</strong>Length: ${fmt(d.length)} units<br>${angleTxt}`);
+      svg.appendChild(hit);
+    });
+
+    // Intersection dot if diagonals actually cross inside/on polygon
+    if(inter && diagInterInside){
+      const dotO = el("circle", {
+        cx: sx(inter.x), cy: sy(inter.y), r: 0.14,
+        fill: "#6d59a8",
+        stroke: "#ffffff",
+        "stroke-width": 0.04,
+        class: "hover-hit"
+      });
+      bindTooltip(dotO, `<strong>Diagonals Intersection</strong>Coordinates: (${fmt(inter.x)}; ${fmt(inter.y)})<br>Angle: ${diagAngle.toFixed(1)}°`);
+      svg.appendChild(dotO);
+    }
+  }
+
+  // 3) Side hit areas (tooltips) + optional labels
+  for(let i = 0; i < 4; i++){
+    const p = verts[i], q = verts[(i+1)%4];
+    const hit = el("line", {
+      x1: sx(p.x), y1: sy(p.y),
+      x2: sx(q.x), y2: sy(q.y),
+      stroke: colors[i],
+      "stroke-width": 0.50,
+      "stroke-opacity": 0,
+      class: "hover-hit"
+    });
+    const dx = q.x - p.x, dy = q.y - p.y;
+    bindTooltip(hit, `<strong>Side ${sideNames[i]} = ${sidePairs[i]}</strong>Length: ${fmt(L[i])} units<br>Vector: (${dx}; ${dy})`);
+    svg.appendChild(hit);
+
+    if(chkLabels.checked){
+      const mx = (p.x + q.x) / 2;
+      const my = (p.y + q.y) / 2;
+      const txt = el("text", {
+        x: sx(mx),
+        y: sy(my) - 0.18,
+        "text-anchor": "middle",
+        fill: "#214744",
+        "font-size": 0.42,
+        "font-weight": "bold",
+        "pointer-events": "none"
+      });
+      txt.textContent = sideNames[i];
+      svg.appendChild(txt);
+    }
+  }
+
+  // 4) Draggable corner handles A, B, C, D with angle tooltips
+  for(let i = 0; i < 4; i++){
+    const p = verts[i];
+    const hCircle = el("circle", {
+      cx: sx(p.x), cy: sy(p.y), r: 0.30,
+      fill: colors[i],
+      stroke: "#ffffff",
+      "stroke-width": 0.07,
+      class: "handle",
+      "data-handle": names[i]
+    });
+    const deg = angs[i];
+    bindTooltip(hCircle, `<strong>Corner ${names[i]} (${p.x}; ${p.y})</strong>Interior angle ∠${names[i]}: ${deg.toFixed(1)}°<br>${angleKind(deg)}`);
+    svg.appendChild(hCircle);
+
+    const lbl = el("text", {
+      x: sx(p.x),
+      y: sy(p.y) + 0.13,
+      "text-anchor": "middle",
+      fill: "#ffffff",
+      "font-size": 0.36,
+      "font-weight": "bold",
+      "pointer-events": "none"
+    });
+    lbl.textContent = names[i];
+    svg.appendChild(lbl);
+  }
+
+  // Right panel updates
+  if(info.crossed){
+    areaVal.textContent = "S = —";
+    areaNote.textContent = "Untangle the edges to compute area";
+  } else {
+    areaVal.textContent = `S = ${fmt(area)}`;
+    areaNote.textContent = "Exact area (Shoelace formula)";
+  }
+  perimVal.textContent = `P = ${fmt(P)}`;
+  L.forEach((val, i) => sideEls[i].textContent = fmt(val));
+
+  diagACEl.textContent = fmt(lenAC);
+  diagBDEl.textContent = fmt(lenBD);
+  if(lenAC > EPS && lenBD > EPS){
+    diagAngleNote.textContent = `Angle between diagonals: ${diagAngle.toFixed(1)}°${Math.abs(diagAngle - 90) < 0.1 ? " (90°)" : ""}`;
+  } else {
+    diagAngleNote.textContent = "Angle between diagonals: —";
+  }
+
+  angs.forEach((val, i) => angEls[i].textContent = `${Math.round(val)}°`);
+  const sumDeg = Math.round(angs.reduce((s,x)=>s+x, 0));
+  angSumEl.textContent = info.crossed ? "Sum = — (crossed)" : `Sum = ${sumDeg}°`;
+
+  // Left panel updates
+  defHeading.textContent = info.name;
+  defText.innerHTML = info.def;
+  propsList.innerHTML = info.props.map(pr => `<li>${pr}</li>`).join("");
+  shapeBadgeTitle.textContent = info.badge;
+  shapeBadgeText.textContent = info.badgeText;
+  shapeBadge.classList.toggle("special", info.kind === "special");
+  shapeBadge.classList.toggle("warning", info.kind === "warning");
+}
+
+function clientToGrid(ev){
+  const r = board.getBoundingClientRect();
+  const gx = (ev.clientX - r.left) / r.width * GRID;
+  const gy = GRID - (ev.clientY - r.top) / r.height * GRID;
+  return {
+    x: Math.max(0, Math.min(GRID, Math.round(gx))),
+    y: Math.max(0, Math.min(GRID, Math.round(gy)))
+  };
+}
+
+svg.addEventListener("pointerdown", ev => {
+  const h = ev.target.getAttribute("data-handle");
+  if(!h) return;
+  dragging = h;
+  hideTooltip();
+  svg.setPointerCapture(ev.pointerId);
+  ev.preventDefault();
+});
+
+svg.addEventListener("pointermove", ev => {
+  if(!dragging) return;
+  const p = clientToGrid(ev);
+  if(pts[dragging].x !== p.x || pts[dragging].y !== p.y){
+    pts[dragging] = p;
+    render();
+  }
+});
+
+function stopDrag(){ dragging = null; }
+svg.addEventListener("pointerup", stopDrag);
+svg.addEventListener("pointercancel", stopDrag);
+
+chkDiagonals.addEventListener("change", render);
+chkLabels.addEventListener("change", render);
+
+// Presets
+document.getElementById("btnReset").addEventListener("click", () => {
+  pts = { A:{x:2,y:2}, B:{x:9,y:2}, C:{x:10,y:8}, D:{x:4,y:7} };
+  render();
+});
+document.getElementById("btnSquare").addEventListener("click", () => {
+  pts = { A:{x:3,y:3}, B:{x:8,y:3}, C:{x:8,y:8}, D:{x:3,y:8} };
+  render();
+});
+document.getElementById("btnRect").addEventListener("click", () => {
+  pts = { A:{x:2,y:3}, B:{x:9,y:3}, C:{x:9,y:8}, D:{x:2,y:8} };
+  render();
+});
+document.getElementById("btnRhombus").addEventListener("click", () => {
+  pts = { A:{x:2,y:3}, B:{x:7,y:3}, C:{x:10,y:7}, D:{x:5,y:7} };
+  render();
+});
+document.getElementById("btnPara").addEventListener("click", () => {
+  pts = { A:{x:2,y:3}, B:{x:8,y:3}, C:{x:10,y:7}, D:{x:4,y:7} };
+  render();
+});
+document.getElementById("btnTrap").addEventListener("click", () => {
+  pts = { A:{x:2,y:3}, B:{x:10,y:3}, C:{x:8,y:8}, D:{x:4,y:8} };
+  render();
+});
+document.getElementById("btnKite").addEventListener("click", () => {
+  pts = { A:{x:6,y:2}, B:{x:9,y:6}, C:{x:6,y:10}, D:{x:3,y:6} };
+  render();
+});
+document.getElementById("btnIrreg").addEventListener("click", () => {
+  pts = { A:{x:2,y:2}, B:{x:9,y:3}, C:{x:10,y:9}, D:{x:3,y:7} };
+  render();
+});
+
+buildAxes();
+render();
+})();
+</script>
+</body>
+</html>
