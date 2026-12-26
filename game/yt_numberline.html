@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<title>Adding and Subtracting on the Number Line | YarnTale Math Playground © OliSoft 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="OliSoft">
+<link rel="stylesheet" href="math.css">
+<link rel="icon" type="image/png" href="images/ytmath_icon.png">
+<style>
+:root{--page:#f9fdfd;--board:#fff5d9;--grid:#FECC76;--frame:#39998d;--ink:#267f79;--text:#214744;--accent:#ed6938;--plus:#990000;--minus:#000099;--axis:#14532d}
+*{box-sizing:border-box}
+body{display:flex;flex-direction:column;align-items:center;min-height:100vh;margin:0;padding:20px;background:var(--page);font-family:"Comic Sans MS","Comic Neue",Cambria,Arial,cursive;color:var(--text)}
+.main-title{display:flex;align-items:center;justify-content:center;gap:8px;font-size:34px;font-weight:bold;color:#78AFAC;margin:10px;text-align:center}
+.main-title img{width:90px;margin-top:-10px}
+.link-grouph{display:flex;max-width:960px;width:100%;flex-wrap:wrap;justify-content:center;gap:10px;margin:0}
+.link-buttonh{display:inline-block;padding:5px 15px;background:#e6f3f2;border:1px solid #78AFAC;border-radius:22px;text-decoration:none;font-size:16px;color:#338877}
+.main-wrapper{max-width:1280px;width:100%;margin:14px auto 0;background:#fff;border:1px solid #78AFAC;border-radius:25px;padding:24px 26px 28px;box-shadow:0 10px 30px rgba(120,175,172,.15)}
+.card-header{text-align:center;margin-bottom:18px}
+.card-header h1{margin:0 0 6px;color:var(--ink);font-size:clamp(1.6rem,3.4vw,2.3rem)}
+.subtitle{margin:0;color:var(--accent);font-size:1.1rem}
+.geo-layout{display:grid;grid-template-columns:minmax(220px,1fr) minmax(360px,640px) minmax(220px,1fr);gap:20px;align-items:start}
+.info-panel{background:#f4fbfa;border:1.5px solid #c7e3df;border-radius:20px;padding:18px}
+.info-panel h2{margin:0 0 10px;color:var(--ink);font-size:1.2rem;border-bottom:1px solid #d4ebe7;padding-bottom:6px}
+.info-panel p{margin:0 0 10px;font-size:1rem;line-height:1.45}
+.plus{color:var(--plus);font-weight:bold}.minus{color:var(--minus);font-weight:bold}
+.board-col{display:flex;flex-direction:column;align-items:center;min-width:0}
+.equation{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-bottom:12px;font-size:2rem;font-weight:bold}
+.equation input{width:2.6em;padding:4px;font:inherit;text-align:center;color:var(--text);border:2px solid var(--frame);border-radius:12px;background:#fff}
+button{font-family:inherit;font-weight:bold;cursor:pointer;border:1.5px solid #72bdb2;border-radius:999px;padding:7px 14px;background:#e7f5f1;color:#258982;font-size:.95rem}
+.op{width:1.4em;height:1.4em;padding:0;font-size:1.7rem;line-height:1}
+#plusBtn{color:var(--plus)}#minusBtn{color:var(--minus)}
+#plusBtn.active{background:var(--plus);color:#fff}#minusBtn.active{background:var(--minus);color:#fff}
+#answer{min-width:1.8em;text-align:center;color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+#go{background:var(--ink);color:#fff;padding:9px 28px;font-size:1.1rem}
+.frame{width:100%;padding:18px;border:6px solid var(--frame);border-radius:28px;background:#d8eee6;box-shadow:0 2px 0 #ccc,0 12px 24px rgba(120,175,172,.18)}
+.board{aspect-ratio:1;background-color:var(--board);background-image:linear-gradient(to right,var(--grid) 1px,transparent 1px),linear-gradient(to bottom,var(--grid) 1px,transparent 1px);background-size:4.5454545% 4.5454545%;border:2px solid #65b7a7}
+#svg{display:block;width:100%;height:100%;overflow:hidden;user-select:none}
+#message{min-height:1.5em;margin:8px 0 0;text-align:center;color:#9d4f0e;font-weight:bold}
+.olisoft-footer{margin:14px 0 10px;font-size:12px;color:#78AFAC;font-family:Cambria,serif;font-style:italic}
+@media(max-width:1080px){.geo-layout{grid-template-columns:1fr;max-width:640px;margin:auto}.board-col{order:-1}}
+@media(max-width:600px){body{padding:12px 8px}.main-title{font-size:26px}.main-title img{width:68px}.main-wrapper{padding:14px 8px}.frame{padding:8px;border-width:4px}.equation{font-size:1.5rem}}
+</style>
+</head>
+<body>
+
+<div class="main-title">
+  <img src="images/ytmath_logo.png" alt="YarnTale Logo" onerror="this.style.display='none'">
+  YarnTale Math Playground
+</div>
+<div class="link-grouph">
+  <a class="link-buttonh" href="https://studioyarntale.github.io/yt/" target="_blank">🏡YarnTale</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math1/" target="_blank">🧮Math Playground</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math1/storytime/" target="_blank">📖Story Time</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math1/storytime/mathmap_en.html" target="_blank">🎓Math School</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math1/quiz/" target="_blank">❓Questions and Quizzes</a>
+</div>
+
+<div class="main-wrapper">
+  <div class="card-header">
+    <h1>Walking along the Number Line</h1>
+    <p class="subtitle">Add and subtract with Pippa and Peter!</p>
+  </div>
+
+  <div class="geo-layout">
+    <section class="info-panel">
+      <h2>How it works</h2>
+      <p>The first number shows where we start.</p>
+      <p><span class="plus">Adding (+):</span> Pippa waits at the start and Peter walks. A positive number takes him <span class="plus">right →</span></p>
+      <p><span class="minus">Subtracting (−):</span> Peter waits at the start and Pippa walks. A positive number takes her <span class="minus">← left</span></p>
+      <p><b>A negative second number turns the walker around!</b></p>
+      <p>Use whole numbers. The start and the answer must be from −10 to 10.</p>
+    </section>
+
+    <section class="board-col">
+      <form class="equation" id="form">
+        <input id="a" inputmode="text" value="5" aria-label="First number" autocomplete="off">
+        <button type="button" class="op active" id="plusBtn" aria-label="Add">+</button>
+        <button type="button" class="op" id="minusBtn" aria-label="Subtract">−</button>
+        <input id="b" inputmode="text" value="3" aria-label="Second number" autocomplete="off">
+        <span>=</span><span id="answer" aria-live="polite">?</span>
+        <button type="submit" id="go">Go!</button>
+      </form>
+      <div class="frame"><div class="board"><svg id="svg" viewBox="-11 -11 22 22" aria-label="Number line on a grid"></svg></div></div>
+      <p id="message" role="status"></p>
+      <div class="row" id="examples"></div>
+    </section>
+
+    <section class="info-panel">
+      <h2>What happened?</h2>
+      <p id="story"></p>
+      <p><b>Try it:</b> can you find two different ways to walk from 2 to 6?</p>
+    </section>
+  </div>
+</div>
+
+<div class="olisoft-footer">2026 © OliSoft — YarnTale Math Playground</div>
+
+<script>
+(() => {
+"use strict";
+const LIMIT = 10, PLUS = "#990000", MINUS = "#000099", AXIS = "#14532d";
+const PICTURES = {peter:"images/peter.png", peterRight:"images/peter_right.png", pippa:"images/pippa.png", pippaLeft:"images/pippa_left.png"};
+const $ = id => document.getElementById(id);
+const svg = $("svg");
+let op = "+", run = 0;
+
+function el(tag, attrs = {}, text) {
+  const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+const add = (parent, ...args) => parent.appendChild(el(...args));
+const line = (p, x1, y1, x2, y2, stroke, width) => add(p, "line", {x1, y1, x2, y2, stroke, "stroke-width":width, "stroke-linecap":"round"});
+const label = (p, x, y, text, fill, size) => add(p, "text", {x, y, fill, "font-size":size, "font-weight":"bold", "text-anchor":"middle", stroke:"#fff5d9", "stroke-width":.14, "paint-order":"stroke"}, text);
+const head = (p, x, y, direction, fill) => add(p, "path", {d:`M ${x} ${y} l ${-direction * .55} -.3 v .6 z`, fill});
+const show = n => String(n).replace("-", "−");
+
+/* ---------- fixed drawing: axes, numbers, direction arrows ---------- */
+const fixed = add(svg, "g"), path = add(svg, "g"), people = add(svg, "g");
+
+// y axis: just to get used to it
+line(fixed, 0, 11, 0, -10.5, AXIS, .07);
+add(fixed, "path", {d:"M 0 -11 l .3 .65 h -.6 z", fill:AXIS});
+label(fixed, .6, -10.45, "y", AXIS, .6);
+// x axis
+line(fixed, -11, 0, 10.5, 0, AXIS, .14);
+head(fixed, 11, 0, 1, AXIS);
+label(fixed, 10.7, -.45, "x", AXIS, .6);
+for (let n = -LIMIT; n <= LIMIT; n++) {
+  line(fixed, n, -.2, n, .2, AXIS, .08);
+  if (n) {
+    label(fixed, n, .75, show(n), AXIS, .48);
+    line(fixed, -.14, -n, .14, -n, AXIS, .06);
+    label(fixed, -.55, -n + .15, show(n), "#4b7a5c", .4);
+  }
+}
+label(fixed, -.45, .75, "0", AXIS, .55);
+// direction arrows
+line(fixed, 3, 8.6, 6.6, 8.6, PLUS, .22); head(fixed, 7, 8.6, 1, PLUS); label(fixed, 2.1, 9, "+", PLUS, 1.2);
+line(fixed, -6.6, 8.6, -3, 8.6, MINUS, .22); head(fixed, -7, 8.6, -1, MINUS); label(fixed, -2.1, 8.95, "−", MINUS, 1.2);
+
+/* ---------- characters ---------- */
+// (x, feet) = the point where the character stands
+function character(picture, x, feet, flip) {
+  const g = add(people, "g");
+  const img = add(g, "image", {href:PICTURES[picture], x:-1.6, y:-3.8, width:3.2, height:3.8, preserveAspectRatio:"xMidYMax meet"});
+  const name = picture.startsWith("peter") ? "Peter" : "Pippa";
+  // if a picture is missing, show the name instead
+  img.addEventListener("error", () => { img.remove(); label(g, 0, -.3, name, AXIS, .7); });
+  const place = (px, hop = 0) => g.setAttribute("transform", `translate(${px} ${feet - hop}) scale(${flip ? -1 : 1} 1)`);
+  place(x);
+  return {place};
+}
+
+/* ---------- one calculation ---------- */
+function read(id) {
+  const text = $(id).value.trim().replace("−", "-");
+  return /^-?\d+$/.test(text) ? Number(text) : null;
+}
+
+function setup() {
+  run++;
+  path.textContent = "";
+  people.textContent = "";
+  $("answer").textContent = "?";
+  $("message").textContent = "";
+  $("story").textContent = "Press Go! and watch.";
+  const a = read("a"), b = read("b");
+  if (a === null || b === null) { $("message").textContent = "Please type whole numbers in both boxes."; return null; }
+  const steps = op === "+" ? b : -b;          // signed number of steps along x
+  const end = a + steps;
+  if (Math.abs(a) > LIMIT || Math.abs(end) > LIMIT) {
+    $("message").textContent = "That walk goes off the board. Stay between −10 and 10.";
+    return null;
+  }
+  const adding = op === "+";
+  const direction = Math.sign(steps) || (adding ? 1 : -1);
+  // the one who waits stands below the line, at the start
+  character(adding ? "pippa" : "peter", a, 5, false);
+  // Peter's picture looks right, Pippa's looks left: mirror it when needed
+  const walker = adding ? character("peterRight", a, -1.1, direction < 0)
+                        : character("pippaLeft", a, -1.1, direction > 0);
+  add(path, "circle", {cx:a, cy:0, r:.24, fill:"#ed6938", stroke:"#fff", "stroke-width":.08});
+  return {a, b, end, steps, direction, walker, adding};
+}
+
+function finish({a, b, end, steps, direction, adding}) {
+  const colour = direction > 0 ? PLUS : MINUS;
+  if (steps) {
+    line(path, a, 5.8, end - direction * .4, 5.8, colour, .18);
+    head(path, end, 5.8, direction, colour);
+    label(path, (a + end) / 2, 6.8, (steps > 0 ? "+" : "−") + Math.abs(steps), colour, .8);
+  }
+  add(path, "circle", {cx:end, cy:0, r:.3, fill:colour, stroke:"#fff", "stroke-width":.1});
+  $("answer").textContent = show(end);
+  const who = adding ? "Peter" : "Pippa";
+  const count = Math.abs(steps);
+  let story = `We started at ${show(a)}. `;
+  story += count ? `${who} walked ${count} step${count === 1 ? "" : "s"} to the ${direction > 0 ? "right" : "left"} and reached ${show(end)}.`
+                 : `There are no steps to take, so we stay at ${show(end)}.`;
+  if (b < 0) story += adding ? " Adding a negative number turns Peter around." : " Subtracting a negative number turns Pippa around.";
+  $("story").textContent = story;
+}
+
+function go() {
+  const state = setup();
+  if (!state) return;
+  const mine = run, {a, steps, direction, walker} = state;
+  const total = Math.abs(steps), colour = direction > 0 ? PLUS : MINUS, pace = 550;
+  let drawn = 0, start = null;
+  function frame(time) {
+    if (mine !== run) return;                 // a new calculation has begun
+    if (start === null) start = time;
+    const t = Math.min((time - start) / pace, total);
+    walker.place(a + direction * t, Math.abs(Math.sin(t * Math.PI)) * .45);
+    while (drawn < Math.floor(t)) {           // one arc for every finished step
+      const from = a + direction * drawn, to = from + direction;
+      add(path, "path", {d:`M ${from} -.15 Q ${(from + to) / 2} -1.15 ${to} -.15`, fill:"none", stroke:colour, "stroke-width":.11});
+      label(path, (from + to) / 2, -.75, ++drawn, colour, .42);
+    }
+    if (t < total) requestAnimationFrame(frame); else finish(state);
+  }
+  requestAnimationFrame(frame);
+}
+
+function setOp(next) {
+  op = next;
+  $("plusBtn").classList.toggle("active", op === "+");
+  $("minusBtn").classList.toggle("active", op === "-");
+}
+$("plusBtn").onclick = () => { setOp("+"); setup(); };
+$("minusBtn").onclick = () => { setOp("-"); setup(); };
+$("a").oninput = $("b").oninput = setup;
+$("form").onsubmit = e => { e.preventDefault(); go(); };
+
+[[5,"+",3],[8,"+",-4],[9,"-",2],[3,"-",8],[-1,"+",-2],[-2,"-",-8]].forEach(([a, sign, b]) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = `${show(a)} ${sign === "+" ? "+" : "−"} ${b < 0 ? "(" + show(b) + ")" : b}`;
+  button.onclick = () => { $("a").value = a; $("b").value = b; setOp(sign); go(); };
+  $("examples").appendChild(button);
+});
+
+setup();
+})();
+</script>
+</body>
+</html>

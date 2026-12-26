@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<title>Kitten Powers &amp; Exponents — YT Maths Playground © OliSoft 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Interactive exponents learning card for children: discover powers through generations of adorable kittens.">
+<meta name="author" content="OliSoft">
+<link rel="icon" type="image/png" href="images/ytmath_icon.png">
+
+<style>
+/* ===== общий layout (из math.css / yt_multiply.html) ===== */
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    background: #f9fdfd;
+    font-family: "Comic Sans MS", Cambria, Arial, sans-serif, cursive;
+    box-sizing: border-box;
+}
+
+/* ===== HEADER ===== */
+.main-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 34px;
+    font-weight: bold;
+    color: #78AFAC;
+    margin: 10px;
+    text-align: center;
+}
+.main-title img {
+    width: 90px;
+    margin: 0px;
+    margin-top: -10px;
+}
+
+/* ===== TOP HORIZONTAL MENU ===== */
+.link-grouph {
+    display: flex;
+    max-width: 900px;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 0px;
+    margin-bottom: 0px;
+}
+
+.link-buttonh {
+    display: inline-block;
+    width: auto;
+    padding: 5px 15px;
+    background: #e6f3f2;
+    border: 1px solid #78AFAC;
+    border-radius: 22px;
+    text-decoration: none;
+    font-size: 16px;
+    color: #338877;
+    transition: all 0.2s ease;
+}
+
+.link-buttonh:hover {
+    background: #d4ecea;
+    border-color: #5a8d8a;
+    transform: translateY(-2px);
+    color: #006633;
+}
+
+/* ===== MAIN FRAME ===== */
+.main-wrapper {
+    max-width: 900px;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 14px;
+    background: #ffffff;
+    border: 1px solid #78AFAC;
+    border-radius: 25px;
+    padding: 28px 30px;
+    box-shadow: 0 10px 30px rgba(120, 175, 172, 0.15);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.content-area {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+/* ===== FOOTER ===== */
+.olisoft-footer {
+    margin-top: 14px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: #78AFAC;
+    font-family: Cambria, serif;
+    font-style: italic;
+}
+
+/* ===== KITTEN POWERS STYLES ===== */
+.game-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 14px;
+    width: 100%;
+}
+
+.game-title {
+    color: #5a8d8a;
+    font-size: 28px;
+    font-weight: bold;
+    margin: 0 0 6px 0;
+    text-align: center;
+}
+
+.game-subtitle {
+    color: #6da8a4;
+    font-size: 15px;
+    margin: 0;
+    text-align: center;
+    max-width: 650px;
+}
+
+/* Controls Panel */
+.controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+    padding: 14px 20px;
+    background: #f5f7f7;
+    border: 1px solid #c7dede;
+    border-radius: 18px;
+    width: 100%;
+    max-width: 760px;
+    box-sizing: border-box;
+}
+
+.control-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    color: #338877;
+    font-weight: bold;
+}
+
+.btn-group {
+    display: flex;
+    gap: 6px;
+}
+
+.choice-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    border: 2px solid #78AFAC;
+    background: #ffffff;
+    color: #338877;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.choice-btn:hover {
+    background: #e6f3f2;
+    transform: translateY(-1px);
+}
+
+.choice-btn.active {
+    background: #78AFAC;
+    border-color: #5a8d8a;
+    color: #ffffff;
+    box-shadow: 0 3px 6px rgba(90, 141, 138, 0.28);
+}
+
+.nav-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    margin-top: 2px;
+    padding-top: 10px;
+    border-top: 1px dashed #c7dede;
+}
+
+.game-btn {
+    padding: 7px 18px;
+    background: #e6f3f2;
+    border: 1px solid #78AFAC;
+    border-radius: 18px;
+    color: #338877;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.game-btn:hover:not(:disabled) {
+    background: #d4ecea;
+    border-color: #5a8d8a;
+    color: #006633;
+    transform: translateY(-1px);
+}
+
+.game-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Visual Stage */
+.stage-board {
+    width: 100%;
+    max-width: 780px;
+    min-height: 290px;
+    background: #ffffff;
+    border: 2px solid #c7dede;
+    border-radius: 22px;
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    box-shadow: inset 0 2px 8px rgba(120, 175, 172, 0.08);
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.tree-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 6px;
+}
+
+/* Generation Rows */
+.gen-row-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    animation: fadeInDown 0.3s ease;
+}
+
+.gen-row-wrapper.past {
+    opacity: 0.58;
+}
+
+.gen-row-wrapper.current {
+    opacity: 1;
+}
+
+.gen-label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #5a8d8a;
+    background: #f0f8f7;
+    border: 1px solid #c7dede;
+    border-radius: 999px;
+    padding: 5px 14px;
+    margin-bottom: 6px;
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    gap: 5px 8px;
+    text-align: center;
+    max-width: 96%;
+    box-sizing: border-box;
+}
+
+.gen-label .gen-title {
+    color: #5a8d8a;
+    font-size: 0.92em;
+    white-space: nowrap;
+}
+
+.gen-label .gen-formula {
+    color: #e87932;
+    font-size: 1.22em;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+}
+
+.gen-label .gen-formula sup {
+    font-size: 0.66em;
+    line-height: 0;
+    vertical-align: super;
+}
+
+.gen-label .gen-kittens {
+    color: #278c55;
+    font-size: 1.12em;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.gen-row-wrapper.current .gen-label {
+    background: #f1fbf2;
+    border-color: #8acb96;
+    box-shadow: 0 2px 5px rgba(89, 179, 107, 0.14);
+}
+
+.gen-row-wrapper.current .gen-label .gen-title {
+    color: #4f7f7c;
+}
+
+.gen-row-wrapper.current .gen-label .gen-formula {
+    color: #e87932;
+    font-size: 1.3em;
+}
+
+.gen-row-wrapper.current .gen-label .gen-kittens {
+    color: #1d8a4b;
+}
+
+.gen-row-wrapper.gen-zero .gen-label {
+    background: #fdfbe8;
+    border-color: #d4b982;
+    color: #7c6b4d;
+}
+
+/* Connecting arrows/branches between generations */
+.connector-line {
+    font-size: 16px;
+    color: #78AFAC;
+    line-height: 1;
+    margin: 2px 0;
+    user-select: none;
+    letter-spacing: 6px;
+}
+
+/* Kittens Grid / Groups */
+.kittens-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    max-width: 100%;
+}
+
+.family-cluster {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 4px 8px;
+    border-radius: 14px;
+    border: 1.5px dashed #c7dede;
+    background: #f9fdfd;
+}
+
+.gen-row-wrapper.current .family-cluster {
+    border-color: #78AFAC;
+    background: #eef9f8;
+}
+
+.kitten-emoji {
+    font-size: 32px;
+    line-height: 1.1;
+    display: inline-block;
+    user-select: none;
+    transition: transform 0.2s ease;
+}
+
+.gen-row-wrapper.gen-zero .kitten-emoji {
+    font-size: 40px;
+}
+
+.gen-row-wrapper.current .kitten-emoji {
+    transform: scale(1.06);
+}
+
+/* Slightly smaller emoji when 16 kittens appear in one row on mobile/desktop */
+.kittens-row.dense .kitten-emoji {
+    font-size: 26px;
+}
+
+/* Basket Representation for > 20 kittens */
+.basket-display {
+    position: relative;
+    width: 220px;
+    max-width: 85%;
+    margin: 4px auto 2px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.basket-display img {
+    width: 100%;
+    height: auto;
+    display: block;
+    user-select: none;
+    pointer-events: none;
+}
+
+.basket-number-overlay {
+    position: absolute;
+    left: 50%;
+    top: 66%;
+    transform: translate(-50%, -50%);
+    font-family: "Comic Sans MS", Arial, sans-serif;
+    font-size: 36px;
+    font-weight: bold;
+    color: #5a3818;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85), 0 0 8px rgba(255, 240, 200, 0.9);
+    line-height: 1;
+    text-align: center;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+/* Mathematical Explanation Box */
+.equation-summary {
+    margin-top: 18px;
+    width: 100%;
+    max-width: 760px;
+    padding: 16px 24px;
+    background: #fdfbe8;
+    border: 2px solid #d4b982;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    box-sizing: border-box;
+    gap: 8px;
+}
+
+.formula-line {
+    font-size: 26px;
+    font-weight: bold;
+    color: #3a3222;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.formula-line sup {
+    font-size: 16px;
+    vertical-align: super;
+    color: #c85a32;
+}
+
+.result-highlight {
+    background: #dff6e4;
+    border: 2px solid #59b36b;
+    color: #1d6e2e;
+    padding: 2px 14px;
+    border-radius: 14px;
+    margin-left: 4px;
+}
+
+.story-explanation {
+    font-size: 16px;
+    color: #5c4f37;
+    margin: 0;
+    line-height: 1.45;
+}
+
+.role-badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.role-badge {
+    font-size: 13px;
+    padding: 3px 12px;
+    border-radius: 12px;
+    background: #ffffff;
+    border: 1px solid #d4b982;
+    color: #6b5b3e;
+}
+
+@keyframes fadeInDown {
+    0% {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 600px) {
+    .main-title { font-size: 26px; }
+    .main-title img { width: 68px; }
+    .main-wrapper { padding: 18px 12px; }
+    .game-title { font-size: 23px; }
+    .controls-bar { padding: 12px; gap: 12px; }
+    .kitten-emoji { font-size: 26px; }
+    .kittens-row.dense .kitten-emoji { font-size: 20px; }
+    .family-cluster { padding: 3px 5px; gap: 2px; }
+    .basket-display { width: 175px; }
+    .basket-number-overlay { font-size: 30px; }
+    .formula-line { font-size: 21px; }
+    .formula-line sup { font-size: 14px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<div class="main-title">
+    <img src="images/ytmath_logo.png" alt="YarnTale Logo" onerror="this.style.display='none'">
+    YarnTale Math Playground
+</div>
+
+<!-- ===== NAV MENU ===== -->
+<div class="link-grouph">
+    <a class="link-buttonh" href="https://studioyarntale.github.io/yt/" target="_blank">🏡YarnTale</a>
+    <a class="link-buttonh" href="https://studioyarntale.github.io/math1/" target="_blank">🧮Math Playground</a>
+    <a class="link-buttonh" href="https://studioyarntale.github.io/math1/storytime/" target="_blank">📖Story Time</a>
+    <a class="link-buttonh" href="https://studioyarntale.github.io/math1/storytime/mathmap_en.html" target="_blank">🎓Math School</a>
+    <a class="link-buttonh" href="https://studioyarntale.github.io/math1/quiz/" target="_blank">❓Questions and Quizzes</a>
+</div>
+
+<!-- ===== MAIN FRAME ===== -->
+<div class="main-wrapper">
+    <div class="content-area">
+        <div class="game-header">
+            <h2 class="game-title">Kitten Powers &amp; Exponents</h2>
+            <p class="game-subtitle">
+                Every mother cat has the same number of little female kittens. When each kitten grows up, she becomes a mother too!
+            </p>
+        </div>
+
+        <!-- Interactive Controls -->
+        <div class="controls-bar">
+            <div class="control-group">
+                <span>Kittens per mother (base):</span>
+                <div class="btn-group" id="baseButtons" role="group" aria-label="Kittens per mother">
+                    <button type="button" class="choice-btn" data-base="1">1</button>
+                    <button type="button" class="choice-btn active" data-base="2">2</button>
+                    <button type="button" class="choice-btn" data-base="3">3</button>
+                    <button type="button" class="choice-btn" data-base="4">4</button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <span>Generation (exponent):</span>
+                <div class="btn-group" id="expButtons" role="group" aria-label="Number of generations">
+                    <button type="button" class="choice-btn active" data-exp="1">1</button>
+                    <button type="button" class="choice-btn" data-exp="2">2</button>
+                    <button type="button" class="choice-btn" data-exp="3">3</button>
+                    <button type="button" class="choice-btn" data-exp="4">4</button>
+                </div>
+            </div>
+
+            <div class="nav-controls">
+                <button type="button" id="prevGenBtn" class="game-btn">← Previous Generation</button>
+                <button type="button" id="nextGenBtn" class="game-btn">Next Generation →</button>
+                <button type="button" id="restartBtn" class="game-btn">↺ Restart</button>
+            </div>
+        </div>
+
+        <!-- Visual Generation Tree -->
+        <div class="stage-board">
+            <div class="tree-container" id="treeContainer"></div>
+        </div>
+
+        <!-- Dynamic Mathematical Explanation -->
+        <div class="equation-summary" id="equationSummary">
+            <div class="formula-line" id="formulaLine"></div>
+            <p class="story-explanation" id="storyExplanation"></p>
+            <div class="role-badges" id="roleBadges"></div>
+        </div>
+    </div> <!-- content-area -->
+</div> <!-- main-wrapper -->
+
+<div class="olisoft-footer">2026 © OliSoft — YarnTale Math Playground</div>
+
+<script>
+(() => {
+    // Configuration & state
+    const MIN_VAL = 1;
+    const MAX_VAL = 4;
+    const MAX_INDIVIDUAL_KITTENS = 20;
+    const BASKET_IMAGE_PATH = 'images/kittens_basket.png';
+
+    let base = 2;       // Kittens per mother (default: 2)
+    let generation = 1; // Selected generation / exponent (default: 1)
+
+    // DOM Elements
+    const baseButtons = document.querySelectorAll('#baseButtons .choice-btn');
+    const expButtons = document.querySelectorAll('#expButtons .choice-btn');
+    const prevGenBtn = document.getElementById('prevGenBtn');
+    const nextGenBtn = document.getElementById('nextGenBtn');
+    const restartBtn = document.getElementById('restartBtn');
+
+    const treeContainer = document.getElementById('treeContainer');
+    const formulaLine = document.getElementById('formulaLine');
+    const storyExplanation = document.getElementById('storyExplanation');
+    const roleBadges = document.getElementById('roleBadges');
+
+    /**
+     * Updates active button highlights and disabled states for step buttons.
+     */
+    function updateControlsUI() {
+        baseButtons.forEach(btn => {
+            btn.classList.toggle('active', Number(btn.dataset.base) === base);
+        });
+
+        expButtons.forEach(btn => {
+            btn.classList.toggle('active', Number(btn.dataset.exp) === generation);
+        });
+
+        prevGenBtn.disabled = generation <= MIN_VAL;
+        nextGenBtn.disabled = generation >= MAX_VAL;
+    }
+
+    /**
+     * Creates a single kitten emoji span.
+     */
+    function createKittenSpan() {
+        const span = document.createElement('span');
+        span.className = 'kitten-emoji';
+        span.textContent = '🐱';
+        span.setAttribute('aria-hidden', 'true');
+        return span;
+    }
+
+    /**
+     * Builds the wicker basket representation for generations with > 20 kittens.
+     */
+    function createBasketElement(count) {
+        const basketWrap = document.createElement('div');
+        basketWrap.className = 'basket-display';
+        basketWrap.setAttribute('aria-label', `Basket containing ${count} kittens`);
+
+        const img = document.createElement('img');
+        img.src = BASKET_IMAGE_PATH;
+        img.alt = 'Wicker basket full of identical kittens';
+
+        const numberOverlay = document.createElement('div');
+        numberOverlay.className = 'basket-number-overlay';
+        numberOverlay.textContent = String(count);
+
+        basketWrap.appendChild(img);
+        basketWrap.appendChild(numberOverlay);
+        return basketWrap;
+    }
+
+    /**
+     * Renders the entire kitten family tree from Generation 0 up to the selected generation.
+     */
+    function renderTree() {
+        treeContainer.innerHTML = '';
+
+        // Generation 0: The original mother cat (not counted in the result)
+        const genZeroWrap = document.createElement('div');
+        genZeroWrap.className = 'gen-row-wrapper gen-zero past';
+
+        const genZeroLabel = document.createElement('div');
+        genZeroLabel.className = 'gen-label';
+        genZeroLabel.textContent = 'Generation 0 — Mother Cat (start)';
+        genZeroWrap.appendChild(genZeroLabel);
+
+        const motherRow = document.createElement('div');
+        motherRow.className = 'kittens-row';
+        motherRow.appendChild(createKittenSpan());
+        genZeroWrap.appendChild(motherRow);
+
+        treeContainer.appendChild(genZeroWrap);
+
+        // Render Generations 1 .. selected generation
+        for (let g = 1; g <= generation; g++) {
+            const count = Math.pow(base, g);
+            const isCurrent = g === generation;
+
+            // Connecting branch arrow between generations
+            const connector = document.createElement('div');
+            connector.className = 'connector-line';
+            connector.setAttribute('aria-hidden', 'true');
+            const arrowCount = Math.min(Math.pow(base, g - 1), 6);
+            connector.textContent = Array(arrowCount).fill('↓').join(' ');
+            treeContainer.appendChild(connector);
+
+            const genWrap = document.createElement('div');
+            genWrap.className = 'gen-row-wrapper ' + (isCurrent ? 'current' : 'past');
+
+            const label = document.createElement('div');
+            label.className = 'gen-label';
+
+            // Generation title
+            const titleSpan = document.createElement('span');
+            titleSpan.className = 'gen-title';
+            titleSpan.textContent = `Generation ${g}:`;
+            label.appendChild(titleSpan);
+
+            // Repeated multiplication = power = result
+            const formulaSpan = document.createElement('span');
+            formulaSpan.className = 'gen-formula';
+
+            if (g > 1) {
+                formulaSpan.appendChild(
+                    document.createTextNode(Array(g).fill(base).join(' × ') + ' = ')
+                );
+            }
+
+            formulaSpan.appendChild(document.createTextNode(String(base)));
+
+            const exponentSpan = document.createElement('sup');
+            exponentSpan.textContent = String(g);
+            formulaSpan.appendChild(exponentSpan);
+
+            formulaSpan.appendChild(document.createTextNode(` = ${count}`));
+            label.appendChild(formulaSpan);
+
+            // Unit word in green
+            const kittensSpan = document.createElement('span');
+            kittensSpan.className = 'gen-kittens';
+            kittensSpan.textContent = count === 1 ? 'kitten' : 'kittens';
+            label.appendChild(kittensSpan);
+
+            genWrap.appendChild(label);
+
+            // Display individual emojis for <= 20, or the basket image for > 20
+            if (count <= MAX_INDIVIDUAL_KITTENS) {
+                const row = document.createElement('div');
+                row.className = 'kittens-row' + (count >= 12 ? ' dense' : '');
+
+                const motherCountInPrevGen = Math.pow(base, g - 1);
+                for (let m = 0; m < motherCountInPrevGen; m++) {
+                    const cluster = document.createElement('div');
+                    cluster.className = 'family-cluster';
+                    cluster.title = `Family of mother #${m + 1}`;
+
+                    for (let k = 0; k < base; k++) {
+                        cluster.appendChild(createKittenSpan());
+                    }
+                    row.appendChild(cluster);
+                }
+                genWrap.appendChild(row);
+            } else {
+                genWrap.appendChild(createBasketElement(count));
+            }
+
+            treeContainer.appendChild(genWrap);
+        }
+    }
+
+    /**
+     * Updates the mathematical formula and story explanation below the tree.
+     */
+    function renderExplanation() {
+        const result = Math.pow(base, generation);
+        const multiplicationStr = Array(generation).fill(base).join(' × ');
+        const kittenWord = result === 1 ? 'kitten' : 'kittens';
+        const baseKittenWord = base === 1 ? 'kitten' : 'kittens';
+
+        formulaLine.innerHTML = '';
+
+        // Show repeated multiplication when exponent > 1
+        if (generation > 1) {
+            const multSpan = document.createElement('span');
+            multSpan.textContent = `${multiplicationStr} = `;
+            formulaLine.appendChild(multSpan);
+        }
+
+        const powerSpan = document.createElement('span');
+        powerSpan.textContent = String(base);
+        const supEl = document.createElement('sup');
+        supEl.textContent = String(generation);
+        powerSpan.appendChild(supEl);
+        formulaLine.appendChild(powerSpan);
+
+        const eqSpan = document.createElement('span');
+        eqSpan.textContent = ' = ';
+        formulaLine.appendChild(eqSpan);
+
+        const resultSpan = document.createElement('span');
+        resultSpan.className = 'result-highlight';
+        resultSpan.textContent = `${result} ${kittenWord}`;
+        formulaLine.appendChild(resultSpan);
+
+        // Story explanation tailored to base = 1 vs base > 1
+        if (base === 1) {
+            storyExplanation.textContent =
+                `Each mother cat has 1 kitten. Even as new generations grow up, there is still only 1 kitten in Generation ${generation}.`;
+        } else {
+            storyExplanation.textContent =
+                `Each mother cat has ${base} ${baseKittenWord}. Every kitten grows up and has ${base} ${baseKittenWord} of her own.`;
+        }
+
+        roleBadges.innerHTML = '';
+        const baseBadge = document.createElement('span');
+        baseBadge.className = 'role-badge';
+        baseBadge.textContent = `Base = ${base} (${baseKittenWord} per mother)`;
+
+        const expBadge = document.createElement('span');
+        expBadge.className = 'role-badge';
+        expBadge.textContent = `Exponent = ${generation} (Generation ${generation})`;
+
+        const resBadge = document.createElement('span');
+        resBadge.className = 'role-badge';
+        resBadge.textContent = `Result = ${result} ${kittenWord} in Generation ${generation}`;
+
+        roleBadges.appendChild(baseBadge);
+        roleBadges.appendChild(expBadge);
+        roleBadges.appendChild(resBadge);
+    }
+
+    /**
+     * Master update function called whenever a control changes.
+     */
+    function updateAll() {
+        updateControlsUI();
+        renderTree();
+        renderExplanation();
+    }
+
+    // Event Listeners
+    baseButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            base = Number(btn.dataset.base);
+            updateAll();
+        });
+    });
+
+    expButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            generation = Number(btn.dataset.exp);
+            updateAll();
+        });
+    });
+
+    prevGenBtn.addEventListener('click', () => {
+        if (generation > MIN_VAL) {
+            generation--;
+            updateAll();
+        }
+    });
+
+    nextGenBtn.addEventListener('click', () => {
+        if (generation < MAX_VAL) {
+            generation++;
+            updateAll();
+        }
+    });
+
+    restartBtn.addEventListener('click', () => {
+        base = 2;
+        generation = 1;
+        updateAll();
+    });
+
+    // Initial render
+    updateAll();
+})();
+</script>
+</body>
+</html>

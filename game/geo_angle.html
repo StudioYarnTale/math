@@ -1,0 +1,625 @@
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<title>Circle &amp; Sector — Interactive Geometry | YarnTale Math Playground © OliSoft 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Interactive 12x12 grid geometry card for exploring circles and sectors with snap angles.">
+<meta name="author" content="OliSoft">
+<link rel="stylesheet" href="math.css">
+<link rel="icon" type="image/png" href="images/ytmath_icon.png">
+
+<style>
+:root{
+  --page:#f9fdfd;
+  --board:#fff5d9;
+  --grid:#FECC76;
+  --grid-border:#65b7a7;
+  --frame:#39998d;
+  --ink:#267f79;
+  --text:#214744;
+  --accent:#ed6938;
+  --soft-bg:#e6f3f2;
+  --shape-fill:rgba(57, 153, 141, 0.35);
+  --shape-stroke:#267f79;
+}
+*{box-sizing:border-box}
+body{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  min-height:100vh;
+  margin:0;
+  padding:20px;
+  background:var(--page);
+  font-family:"Comic Sans MS",Cambria,Arial,sans-serif,cursive;
+  color:var(--text);
+}
+
+/* ===== HEADER (from YarnTale template) ===== */
+.main-title{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  font-size:34px;
+  font-weight:bold;
+  color:#78AFAC;
+  margin:10px;
+  text-align:center;
+}
+.main-title img{
+  width:90px;
+  margin:0;
+  margin-top:-10px;
+}
+
+/* ===== TOP HORIZONTAL MENU ===== */
+.link-grouph{
+  display:flex;
+  max-width:960px;
+  width:100%;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:center;
+  gap:10px;
+  margin:0;
+}
+.link-buttonh{
+  display:inline-block;
+  padding:5px 15px;
+  background:#e6f3f2;
+  border:1px solid #78AFAC;
+  border-radius:22px;
+  text-decoration:none;
+  font-size:16px;
+  color:#338877;
+  transition:all 0.2s ease;
+}
+.link-buttonh:hover{
+  background:#d4ecea;
+  border-color:#5a8d8a;
+  transform:translateY(-2px);
+  color:#006633;
+}
+
+/* ===== MAIN WRAPPER ===== */
+.main-wrapper{
+  max-width:1180px;
+  width:100%;
+  margin:14px auto 0;
+  background:#ffffff;
+  border:1px solid #78AFAC;
+  border-radius:25px;
+  padding:24px 26px 28px;
+  box-shadow:0 10px 30px rgba(120,175,172,0.15);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+/* ===== FOOTER ===== */
+.olisoft-footer{
+  margin-top:14px;
+  margin-bottom:10px;
+  font-size:12px;
+  color:#78AFAC;
+  font-family:Cambria,serif;
+  font-style:italic;
+  text-align:center;
+}
+
+/* ===== PAGE TITLE ===== */
+.card-header{
+  text-align:center;
+  margin-bottom:18px;
+  font-family:"Trebuchet MS",Arial,sans-serif;
+}
+.card-header h1{
+  margin:0 0 6px;
+  color:var(--ink);
+  font-size:clamp(1.75rem,3.6vw,2.4rem);
+  line-height:1.15;
+}
+.card-header .subtitle{
+  margin:0;
+  color:var(--accent);
+  font-size:clamp(0.95rem,2vw,1.15rem);
+}
+
+/* ===== 3-COLUMN LAYOUT ===== */
+.geo-layout{
+  display:grid;
+  grid-template-columns: minmax(210px, 1fr) minmax(300px, 520px) minmax(220px, 1fr);
+  gap:22px;
+  width:100%;
+  align-items:start;
+  font-family:"Trebuchet MS",Arial,sans-serif;
+}
+
+.info-panel{
+  background:#f4fbfa;
+  border:1.5px solid #c7e3df;
+  border-radius:20px;
+  padding:18px 18px 20px;
+  text-align:left;
+}
+.info-panel h2{
+  margin:0 0 10px;
+  color:var(--ink);
+  font-size:1.25rem;
+  border-bottom:1px solid #d4ebe7;
+  padding-bottom:6px;
+}
+.info-panel h3{
+  margin:14px 0 6px;
+  color:#338877;
+  font-size:1rem;
+}
+.info-panel p{
+  margin:0 0 8px;
+  font-size:0.95rem;
+  line-height:1.45;
+  color:#2b5450;
+}
+.info-panel ul{
+  margin:0;
+  padding-left:18px;
+  font-size:0.92rem;
+  line-height:1.48;
+  color:#2b5450;
+}
+.info-panel li{
+  margin-bottom:4px;
+}
+
+/* Special-case live badge */
+.shape-badge{
+  margin-top:14px;
+  padding:10px 12px;
+  border-radius:14px;
+  background:#e6f3f2;
+  border:1.5px solid #78AFAC;
+  color:#214744;
+  font-size:0.92rem;
+  line-height:1.35;
+}
+.shape-badge strong{
+  display:block;
+  font-size:1.02rem;
+  color:var(--ink);
+  margin-bottom:2px;
+}
+.shape-badge.special{
+  background:#fff4df;
+  border-color:#e5a94e;
+}
+.shape-badge.special strong{
+  color:#c06614;
+}
+
+/* ===== CENTRE BOARD (12x12) ===== */
+.board-col{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  width:100%;
+}
+.frame{
+  width:100%;
+  padding:32px 34px;
+  border:6px solid var(--frame);
+  border-radius:28px;
+  background:#d8eee6;
+  box-shadow:0 2px 0 #cccccc, 0 12px 24px rgba(120,175,172,0.18);
+}
+.board-shell{
+  position:relative;
+  width:100%;
+  margin:0 auto;
+}
+.board{
+  position:relative;
+  width:100%;
+  aspect-ratio:1;
+  background-color:var(--board);
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size:8.333333% 8.333333%; /* 100 / 12 */
+  border:2px solid var(--grid-border);
+  overflow:visible;
+  touch-action:none;
+}
+#geoSvg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  overflow:visible;
+  display:block;
+  user-select:none;
+  -webkit-user-select:none;
+}
+
+.axis-label{
+  position:absolute;
+  color:#39998d;
+  font-weight:400;
+  font-size:clamp(10px, 1.3vw, 12px);
+  line-height:1;
+  pointer-events:none;
+  user-select:none;
+}
+.axis-bottom{
+  bottom:-20px;
+  left:calc(var(--pos) * 100% / 12);
+  transform:translateX(-50%);
+}
+.axis-left{
+  left:-20px;
+  top:calc((12 - var(--pos)) * 100% / 12);
+  transform:translateY(-50%);
+}
+
+/* Handles */
+.handle{
+  cursor:grab;
+  transition:r 0.12s ease;
+}
+.handle:active{
+  cursor:grabbing;
+}
+
+/* Controls below board */
+.controls{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:16px;
+}
+.controls button{
+  border:1.5px solid #72bdb2;
+  border-radius:999px;
+  padding:8px 16px;
+  background:#e7f5f1;
+  color:#258982;
+  font-family:"Trebuchet MS",Arial,sans-serif;
+  font-size:0.94rem;
+  font-weight:bold;
+  cursor:pointer;
+  transition:all 0.2s ease;
+}
+.controls button:hover{
+  background:#d4eee7;
+  transform:translateY(-1px);
+}
+.hint-text{
+  margin-top:8px;
+  color:#5b7a75;
+  font-size:0.86rem;
+  text-align:center;
+}
+
+/* ===== RIGHT COLUMN (FORMULAS & LIVE CALC) ===== */
+.formula-box{
+  background:#ffffff;
+  border:1.5px solid #c7e3df;
+  border-radius:14px;
+  padding:10px 12px;
+  margin-bottom:12px;
+}
+.formula-box.perimeter-box{
+  margin-top:12px;
+  margin-bottom:0;
+}
+.formula-title{
+  font-size:0.85rem;
+  text-transform:uppercase;
+  letter-spacing:0.04em;
+  color:#5d8b85;
+  margin-bottom:4px;
+}
+.formula-math{
+  font-size:1.22rem;
+  font-weight:bold;
+  color:var(--ink);
+}
+.formula-calc{
+  font-size:0.96rem;
+  color:#214744;
+  margin-top:4px;
+}
+.live-values{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  margin-top:6px;
+}
+.val-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:6px 10px;
+  border-radius:10px;
+  background:#ffffff;
+  border:1px solid #d9ece9;
+  font-size:0.94rem;
+}
+.val-row span.label-r{ color:#267f79; font-weight:bold; }
+.val-row span.label-theta{ color:#ed6938; font-weight:bold; }
+.val-row span.label-arc{ color:#2b5450; font-weight:bold; }
+
+.grownup-note{
+  margin-top:12px;
+  font-size:0.84rem;
+  color:#607d78;
+  font-style:italic;
+  line-height:1.4;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 980px){
+  .geo-layout{
+    grid-template-columns: 1fr;
+    max-width:560px;
+    margin:0 auto;
+  }
+  .board-col{ order:1; }
+  .info-right{ order:2; }
+  .info-left{ order:3; }
+}
+@media (max-width: 600px){
+  body{ padding:14px 10px 24px; }
+  .main-title{ font-size:26px; }
+  .main-title img{ width:68px; }
+  .main-wrapper{ padding:16px 12px; }
+  .frame{ padding:26px 26px 26px 28px; border-width:4px; border-radius:18px; }
+  .axis-bottom{ bottom:-17px; }
+  .axis-left{ left:-17px; }
+}
+</style>
+<style>
+/* Angle lesson additions — retain the original YarnTale frame and palette */
+.main-wrapper{max-width:1320px}
+.geo-layout{grid-template-columns:minmax(205px,1fr) minmax(340px,560px) minmax(205px,1fr)}
+.board{overflow:hidden}
+.protractor{
+  position:absolute; z-index:1; width:100%; height:auto;
+  left:0; top:-1.4%; opacity:.70; pointer-events:none;
+  user-select:none; -webkit-user-drag:none;
+}
+#geoSvg{z-index:2;cursor:crosshair;touch-action:none}
+#geoSvg.is-dragging{cursor:grabbing}
+.protractor{opacity:.70}
+
+.angle-readout{
+  padding:10px 12px; margin:10px 0; border-radius:13px;
+  background:#fff; border:1px solid #d9ece9; color:#214744;
+}
+.angle-readout strong{color:#267f79}
+.angle-slider{width:100%; accent-color:#ed6938}
+.type-card{padding:10px 12px;border-radius:13px;background:#fff;border:1px solid #d9ece9;margin:8px 0}
+.type-card h3{margin:0 0 4px;color:#267f79}
+.type-card p{margin:0}
+.check-good{color:#267f79;font-weight:bold}
+.small-note{font-size:.86rem;color:#607d78;line-height:1.4}
+@media(max-width:980px){
+ .geo-layout{grid-template-columns:1fr;max-width:650px}
+ .board-col{order:1}.info-left{order:2}.info-right{order:3}
+}
+</style>
+
+</head>
+<body>
+<div class="main-title">
+  <img src="images/ytmath_logo.png" alt="YarnTale Logo" onerror="this.style.display='none'">
+  YarnTale Math Playground
+</div>
+<div class="link-grouph">
+  <a class="link-buttonh" href="https://studioyarntale.github.io/yt/" target="_blank">🏡YarnTale</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math1/" target="_blank">🧮Math Playground</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math1/storytime/" target="_blank">📖Story Time</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math1/storytime/mathmap_en.html" target="_blank">🎓Math School</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math1/quiz/" target="_blank">❓Questions and Quizzes</a>
+</div>
+
+<div class="main-wrapper">
+  <div class="card-header">
+    <h1>Measuring Angles</h1>
+    <p class="subtitle">Learn to measure angles with a protractor</p>
+  </div>
+
+  <div class="geo-layout">
+    <section class="info-panel info-left">
+      <h2>How to measure an angle</h2>
+      <ol style="padding-left:20px;color:#2b5450;line-height:1.5">
+        <li>Place the centre mark of the protractor on the vertex.</li>
+        <li>Align the 0° line with one arm of the angle.</li>
+        <li>Read the scale where the other arm crosses it.</li>
+      </ol>
+      <div class="angle-readout">
+        <strong>Angle α</strong>
+        <div id="alphaText">60°</div>
+        <div id="alphaType">Acute angle</div>
+      </div>
+      <div class="type-card">
+        <h3>Acute angle</h3>
+        <p>Greater than 0° and less than 90°.</p>
+      </div>
+      <div class="type-card">
+        <h3>Right angle</h3>
+        <p>Exactly 90°.</p>
+      </div>
+      <div class="type-card">
+        <h3>Obtuse angle</h3>
+        <p>Greater than 90° and less than 180°.</p>
+      </div>
+      <div class="type-card">
+        <h3>Straight angle</h3>
+        <p>Exactly 180° — a straight line.</p>
+      </div>
+    </section>
+
+    <section class="board-col">
+      <div class="frame">
+        <div class="board-shell">
+          <div class="axis-labels" id="axisLabels" aria-hidden="true"></div>
+          <div class="board" id="board" aria-label="Angle measuring grid">
+            <img class="protractor" src="images/transp.webp" alt="Transparent 180 degree protractor">
+            <svg id="geoSvg" viewBox="0 0 12 12" preserveAspectRatio="none"></svg>
+          </div>
+        </div>
+      </div>
+      <div class="controls">
+        <button id="btn45" type="button">45°</button>
+        <button id="btn60" type="button">60°</button>
+        <button id="btn90" type="button">90°</button>
+        <button id="btn120" type="button">120°</button>
+        <button id="btn135" type="button">135°</button>
+        <button id="btn180" type="button">180°</button>
+      </div>
+      <div class="hint-text">Drag the coloured ray with your mouse (or use the slider) to measure different angles. The protractor stays in place.</div>
+      <div class="angle-readout" style="width:100%">
+        <label for="angleSlider"><strong>Choose angle α:</strong> <span id="sliderValue">60°</span></label>
+        <input class="angle-slider" id="angleSlider" type="range" min="0" max="180" step="1" value="60">
+      </div>
+    </section>
+
+    <section class="info-panel info-right">
+      <h2>Adjacent angles</h2>
+      <p>Adjacent angles share one arm. Their other arms lie on the same straight line.</p>
+      <div class="angle-readout">
+        <strong style="color:#267f79">α = <span id="alphaValue">60°</span></strong><br>
+        <strong style="color:#ed6938">β = <span id="betaValue">120°</span></strong>
+      </div>
+      <div class="formula-box">
+        <div class="formula-title">The sum of adjacent angles</div>
+        <div class="formula-math">α + β = 180°</div>
+        <div class="formula-calc" id="sumCheck">60° + 120° = 180°</div>
+        <p class="check-good" id="checkMessage">✓ Correct — the angles form a straight line.</p>
+      </div>
+      <h3>Angle types</h3>
+      <p id="betaType">β is an obtuse angle.</p>
+      <p class="small-note">The two angles always add up to 180°, because together they form a straight angle.</p>
+    </section>
+  </div>
+</div>
+<div class="olisoft-footer">2026 © OliSoft — YarnTale Math Playground</div>
+
+<script>
+(()=>{
+"use strict";
+const GRID=12, CX=6, CY=6;
+const board=document.getElementById('board');
+const svg=document.getElementById('geoSvg');
+const labels=document.getElementById('axisLabels');
+const slider=document.getElementById('angleSlider');
+let alpha=60;
+
+function buildAxes(){
+  labels.innerHTML='';
+  for(let i=0;i<=GRID;i++){
+    const x=document.createElement('span');
+    x.className='axis-label axis-bottom';x.style.setProperty('--pos',i);x.textContent=i;labels.appendChild(x);
+    const y=document.createElement('span');
+    y.className='axis-label axis-left';y.style.setProperty('--pos',i);y.textContent=i;labels.appendChild(y);
+  }
+}
+function node(tag,attrs){
+  const n=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));return n;
+}
+function yScreen(y){return GRID-y}
+function addText(txt,x,y,color,size=.42){
+  const t=node('text',{x,y:yScreen(y),'text-anchor':'middle',fill:color,'font-size':size,
+    'font-weight':'bold','paint-order':'stroke',stroke:'#fff', 'stroke-width':.16,
+    'stroke-linejoin':'round','pointer-events':'none'});
+  t.textContent=txt;svg.appendChild(t);
+}
+function typeName(deg){
+  if(deg===0)return 'Zero angle';
+  if(deg<90)return 'Acute angle';
+  if(deg===90)return 'Right angle';
+  if(deg<180)return 'Obtuse angle';
+  return 'Straight angle';
+}
+function arcPath(startDeg,endDeg,r){
+  const a=startDeg*Math.PI/180,b=endDeg*Math.PI/180;
+  const x1=CX+r*Math.cos(a),y1=CY+r*Math.sin(a);
+  const x2=CX+r*Math.cos(b),y2=CY+r*Math.sin(b);
+  const large=(Math.abs(endDeg-startDeg)>180)?1:0;
+  const sweep=endDeg>=startDeg?0:1;
+  return `M ${x1} ${yScreen(y1)} A ${r} ${r} 0 ${large} ${sweep} ${x2} ${yScreen(y2)}`;
+}
+function render(){
+  svg.innerHTML='';
+  const rad=alpha*Math.PI/180;
+  const rayLength=5.85; // extend the ray beyond the outer protractor scale
+  const bx=CX+rayLength*Math.cos(rad), by=CY+rayLength*Math.sin(rad);
+  // straight baseline
+  svg.appendChild(node('line',{x1:0,y1:yScreen(CY),x2:12,y2:yScreen(CY),stroke:'#267f79','stroke-width':.065,'stroke-linecap':'round'}));
+  // measured ray
+  svg.appendChild(node('line',{x1:CX,y1:yScreen(CY),x2:bx,y2:yScreen(by),stroke:'#267f79','stroke-width':.065}));
+  // endpoint marker
+  svg.appendChild(node('circle',{cx:bx,cy:yScreen(by),r:.09,fill:'#ed6938',stroke:'#fff','stroke-width':.035}));
+  // alpha arc, from baseline to ray
+  if(alpha>0) svg.appendChild(node('path',{d:arcPath(0,alpha,1.15),fill:'none',stroke:'#267f79','stroke-width':.055}));
+  // beta arc on the left side
+  if(alpha<180) svg.appendChild(node('path',{d:arcPath(180,alpha,1.15),fill:'none',stroke:'#ed6938','stroke-width':.055}));
+  // labels
+  addText(`α = ${alpha}°`,CX+1.9*Math.cos(rad/2),CY+1.9*Math.sin(rad/2)+.15,'#267f79',.40);
+  addText(`β = ${180-alpha}°`,CX+1.9*Math.cos((Math.PI+rad)/2),CY+1.9*Math.sin((Math.PI+rad)/2)+.15,'#ed6938',.40);
+  // central vertex
+  svg.appendChild(node('circle',{cx:CX,cy:yScreen(CY),r:.075,fill:'#214744',stroke:'#fff','stroke-width':.035}));
+  const beta=180-alpha;
+  document.getElementById('alphaText').textContent=alpha+'°';
+  document.getElementById('alphaType').textContent=typeName(alpha);
+  document.getElementById('alphaValue').textContent=alpha+'°';
+  document.getElementById('betaValue').textContent=beta+'°';
+  document.getElementById('betaType').textContent='β is '+typeName(beta).toLowerCase()+'.';
+  document.getElementById('sumCheck').textContent=`${alpha}° + ${beta}° = 180°`;
+  document.getElementById('checkMessage').textContent='✓ Correct — the angles form a straight line.';
+  document.getElementById('sliderValue').textContent=alpha+'°';
+  slider.value=alpha;
+}
+slider.addEventListener('input',()=>{alpha=Number(slider.value);render()});
+
+// Drag the ray directly on the grid. The transparent protractor remains stationary.
+let dragging=false;
+function setAngleFromPointer(event){
+  const rect=svg.getBoundingClientRect();
+  const x=(event.clientX-rect.left)/rect.width*GRID;
+  const y=GRID-(event.clientY-rect.top)/rect.height*GRID;
+  const dx=x-CX, dy=y-CY;
+  if(Math.hypot(dx,dy)<0.25) return;
+  let deg=Math.atan2(dy,dx)*180/Math.PI;
+  alpha=Math.max(0,Math.min(180,Math.round(deg)));
+  render();
+}
+svg.addEventListener('pointerdown',event=>{
+  dragging=true;
+  svg.classList.add('is-dragging');
+  if(svg.setPointerCapture) svg.setPointerCapture(event.pointerId);
+  setAngleFromPointer(event);
+});
+svg.addEventListener('pointermove',event=>{
+  if(dragging) setAngleFromPointer(event);
+});
+function stopDragging(){
+  dragging=false;
+  svg.classList.remove('is-dragging');
+}
+svg.addEventListener('pointerup',stopDragging);
+svg.addEventListener('pointercancel',stopDragging);
+svg.addEventListener('lostpointercapture',stopDragging);
+
+[45,60,90,120,135,180].forEach(v=>{
+ document.getElementById('btn'+v).addEventListener('click',()=>{alpha=v;render()});
+});
+buildAxes();render();
+})();
+</script>
+</body>
+</html>

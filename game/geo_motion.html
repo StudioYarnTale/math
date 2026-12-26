@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geometry in Motion | YarnTale Math Playground</title>
+<link rel="stylesheet" href="math.css">
+<style>
+:root{--page:#f9fdfd;--board:#fff5d9;--grid:#FECC76;--grid-border:#65b7a7;--frame:#39998d;--ink:#267f79;--text:#214744;--accent:#ed6938;--soft-bg:#e6f3f2}
+*{box-sizing:border-box}body{margin:0;padding:18px;background:var(--page);color:var(--text);font-family:"Comic Sans MS",Cambria,Arial,sans-serif;display:flex;align-items:center;flex-direction:column;min-height:100vh}
+.main-title{display:flex;align-items:center;justify-content:center;gap:8px;font-size:34px;font-weight:bold;color:#78AFAC;margin:8px;text-align:center}.main-title img{width:90px;margin-top:-10px}
+.link-grouph{display:flex;max-width:960px;width:100%;flex-wrap:wrap;justify-content:center;gap:10px}.link-buttonh{padding:5px 15px;background:#e6f3f2;border:1px solid #78AFAC;border-radius:22px;text-decoration:none;font-size:16px;color:#338877}
+.main-wrapper{max-width:1450px;width:100%;margin:14px auto 0;background:#fff;border:1px solid #78AFAC;border-radius:25px;padding:22px 24px 26px;box-shadow:0 10px 30px rgba(120,175,172,.15);display:flex;flex-direction:column;align-items:center}
+.card-header{text-align:center;margin-bottom:17px;font-family:"Trebuchet MS",Arial,sans-serif}.card-header h1{margin:0 0 6px;color:var(--ink);font-size:clamp(1.7rem,3vw,2.3rem)}.subtitle{margin:0;color:var(--accent);font-size:1.05rem}
+.geo-layout{display:grid;grid-template-columns:minmax(215px,1fr) minmax(380px,610px) minmax(215px,1fr);gap:18px;width:100%;align-items:start;font-family:"Trebuchet MS",Arial,sans-serif}
+.info-panel{background:#f4fbfa;border:1.5px solid #c7e3df;border-radius:20px;padding:17px;text-align:left}.info-panel h2{margin:0 0 10px;color:var(--ink);font-size:1.2rem;border-bottom:1px solid #d4ebe7;padding-bottom:7px}.info-panel h3{margin:15px 0 6px;color:#338877;font-size:1rem}.info-panel p,.info-panel li{font-size:1rem;line-height:1.48;color:#2b5450}.info-panel p{margin:0 0 9px}.info-panel ul{padding-left:19px;margin:5px 0}.info-panel li{margin-bottom:5px}
+.formula-box{background:#fff;border:1.5px solid #c7e3df;border-radius:14px;padding:10px 12px;margin:10px 0}.formula{font-weight:bold;color:var(--ink);font-size:1.05rem;text-align:center;padding:4px}
+.board-col{display:flex;flex-direction:column;align-items:center;width:100%}.frame{width:100%;padding:25px;border:6px solid var(--frame);border-radius:27px;background:#d8eee6;box-shadow:0 2px 0 #ccc,0 12px 24px rgba(120,175,172,.18)}.board{position:relative;width:100%;aspect-ratio:1;background-color:var(--board);background-image:linear-gradient(to right,var(--grid) 1px,transparent 1px),linear-gradient(to bottom,var(--grid) 1px,transparent 1px);background-size:4.5454545% 4.5454545%;border:2px solid var(--grid-border);touch-action:none;overflow:hidden}#geoSvg{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;touch-action:none}
+.controls{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:14px}.controls button,.mode-btn{border:1.5px solid #72bdb2;border-radius:999px;padding:8px 14px;background:#e7f5f1;color:#258982;font: bold .9rem "Trebuchet MS",Arial,sans-serif;cursor:pointer}.controls button:hover,.mode-btn:hover{background:#d4eee7}.mode-btn.active{background:#267f79;color:white;border-color:#267f79}.choice-row{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}.choice-row button{flex:1;min-width:110px}#options button{min-width:60px}.hint{text-align:center;color:#5b7a75;font-size:1rem;line-height:1.4;margin-top:9px}.legend{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:.88rem}.swatch{width:24px;height:4px;background:#e53935;border-radius:3px}.swatch.dash{height:0;border-top:2px dashed #39998d;background:none}.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.gallery button{border:2px solid #c7e3df;border-radius:12px;background:#fff;padding:5px;cursor:pointer;color:var(--text);font-weight:bold}.gallery button.selected{border-color:var(--accent);box-shadow:0 0 0 2px #f8d8c8}.gallery img{width:100%;display:block;aspect-ratio:1;object-fit:contain}.toggleline{display:flex;align-items:center;gap:8px;margin:10px 0;font-size:.9rem}.toggleline input{accent-color:var(--ink);width:17px;height:17px}.status{padding:9px 11px;background:#fff4df;border:1px solid #e5c17b;border-radius:12px;color:#8a5618;font-size:.85rem;line-height:1.4;margin-top:10px}.info-panel summary{cursor:pointer;font-weight:bold;color:var(--ink);font-size:1.1rem;margin:14px 0 8px}.info-left h3:first-child{margin-top:0}.card-header h1{font-family:"Comic Sans MS","Comic Neue",cursive}.footer{margin:14px 0 8px;font-size:12px;color:#78AFAC;font-family:Cambria,serif;font-style:italic}
+@media(max-width:1080px){.geo-layout{grid-template-columns:1fr;max-width:650px;margin:auto}.board-col{order:0}.info-left{order:1}.info-right{order:2}}
+@media(max-width:600px){body{padding:12px 8px}.main-title{font-size:25px}.main-title img{width:65px}.main-wrapper{padding:14px 10px}.frame{padding:14px;border-width:4px;border-radius:18px}.info-panel{padding:14px}}
+</style></head>
+<body>
+<div class="main-title"><img src="images/ytmath_logo.png" alt="YarnTale logo" onerror="this.style.display='none'">YarnTale Math Playground</div>
+<div class="link-grouph"><a class="link-buttonh" href="https://studioyarntale.github.io/yt/" target="_blank">🏡YarnTale</a><a class="link-buttonh" href="https://studioyarntale.github.io/math1/" target="_blank">🧮Math Playground</a><a class="link-buttonh" href="https://studioyarntale.github.io/math1/storytime/" target="_blank">📖Story Time</a><a class="link-buttonh" href="https://studioyarntale.github.io/math1/storytime/mathmap_en.html" target="_blank">🎓Math School</a><a class="link-buttonh" href="https://studioyarntale.github.io/math1/quiz/" target="_blank">❓Questions and Quizzes</a></div>
+<div class="main-wrapper">
+ <div class="card-header"><h1>Geometry in Motion</h1><p class="subtitle">Flip it, turn it, grow it! Discover what happens to the picture.</p></div>
+ <div class="geo-layout">
+  <section class="info-panel info-left">
+   <h3>Choose a transformation</h3><div class="choice-row"><button class="mode-btn active" id="centralBtn">Central</button><button class="mode-btn" id="axialBtn">Axial</button><button class="mode-btn" id="rotationBtn">Rotation</button><button class="mode-btn" id="homothetyBtn">Homothety</button></div><div class="choice-row" id="options"></div>
+   <div class="formula-box"><div class="formula" id="leftFormula">A′ = 2O − A</div><p id="modeExplain">The centre of symmetry O is the midpoint between the centres of the original picture A and its image A′.</p></div>
+   <h3>Choose a picture</h3><p>Drag the original picture by its centre. It moves from one grid point to another.</p>
+   <div class="gallery">
+    <button class="selected" data-image="clover"><img src="images/clover.png" alt="Clover in a triangle">Clover</button>
+    <button data-image="mouse"><img src="images/mouse.png" alt="Mouse in a quadrilateral">Mouse</button>
+    <button data-image="pig"><img src="images/pig.png" alt="Pig in a cloud">Pig</button>
+   </div>
+   <details><summary>What is symmetry?</summary><p>Symmetry is a transformation that creates an image of the same shape and size, by giving a figure a half turn around a point or reflecting it in a line.</p><div class="formula-box"><p><b>In simple words:</b> symmetry makes a matching copy. The copy can be turned upside down or flipped like in a mirror, but it never gets bigger or smaller.</p></div></details>
+   <div class="status" id="status">Drag only the ORIGINAL picture. The faded IMAGE is a non-interactive result.</div>
+  </section>
+  <section class="board-col">
+   <div class="frame"><div class="board" id="board" aria-label="22 by 22 interactive grid"><svg id="geoSvg" viewBox="0 0 22 22" preserveAspectRatio="none"></svg></div></div>
+   <div class="controls"><button id="resetBtn">↺ Reset</button><button id="linesBtn">Construction lines: ON</button><button id="centresBtn">Centres: OFF</button><button id="pointBtn">Points P and Q: ON</button></div>
+   <div class="hint" id="hint">Drag the ORIGINAL picture by its centre. The faded IMAGE cannot be dragged. The red point O can also be moved.</div>
+  </section>
+  <section class="info-panel info-right">
+   <h2>How to explore</h2>
+   <h3 id="helpTitle"></h3><p><b>Definition:</b> <span id="definition"></span></p><p id="helpText"></p><div class="formula-box"><p><b>In simple words:</b> <span id="simple"></span></p></div><p><b>What stays the same?</b> <span id="keeps"></span></p><p><b>In real life:</b> <span id="life"></span></p><p><b>Try it:</b> <span id="task"></span></p>
+   <h3>What do the lines show?</h3><div class="legend"><span class="swatch"></span>Red: centre or axis of the transformation</div><div class="legend"><span class="swatch dash"></span>Dashed: corresponding centres</div><div class="legend"><span class="swatch dash" style="border-top-color:#8e44ad"></span>Purple: point P and its image P′</div><div class="legend"><span class="swatch dash" style="border-top-color:#1e6fd9"></span>Blue: point Q and its image Q′</div>
+   <p style="margin-top:14px">The grid helps you follow each movement one point at a time.</p>
+  </section>
+ </div>
+</div>
+<div class="footer">2026 © OliSoft — YarnTale Math Playground</div>
+<script>
+(()=>{'use strict';
+const NS='http://www.w3.org/2000/svg',N=22,board=document.getElementById('board'),svg=document.getElementById('geoSvg');
+const imgs={clover:'images/clover.png',mouse:'images/mouse.png',pig:'images/pig.png'};
+let mode='central',image='clover',A={x:6,y:8},O={x:12,y:11},axis={x:11,y:11,dir:90},showLines=true,showCentres=false,showPoint=true,drag=null;
+// P and Q: two points on each picture, as fractions of the PNG
+const points={clover:[{x:.9,y:.812},{x:.175,y:.456}],mouse:[{x:.191,y:.529},{x:.681,y:.921}],pig:[{x:.178,y:.46},{x:.819,y:.319}]};
+// visible area of each PNG, used to place the labels: left, top, right, bottom
+const bounds={clover:[.01,.01,.99,.97],mouse:[0,.01,1,.97],pig:[0,.015,1,.975]};
+let angle=90,k=2;
+const size=()=>mode==='homothety'?3.6:5.4;
+// linear part [a,b,c,d] of each transformation (screen y points down)
+function matrix(kind){const rad=v=>v*Math.PI/180;
+ if(kind==='central')return[-1,0,0,-1];
+ if(kind==='axial'){const t=2*rad(axis.dir);return[Math.cos(t),Math.sin(t),Math.sin(t),-Math.cos(t)]}
+ if(kind==='rotation'){const c=Math.round(Math.cos(rad(angle))),n=Math.round(Math.sin(rad(angle)));return[c,-n,n,c]}
+ if(kind==='homothety')return[k,0,0,k];
+ return[1,0,0,1]}
+function el(tag,attrs={}){const e=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));return e}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}function snap(v){return Math.round(v)}
+// image of a point: fixed point F is O, or a point on the axis
+function target(){const [a,b,c,d]=matrix(mode),F=mode==='axial'?axis:O,x=A.x-F.x,y=A.y-F.y;
+ const tidy=v=>Math.round(v*100)/100;return{x:tidy(F.x+a*x+c*y),y:tidy(F.y+b*x+d*y)}}
+function inside(p,h){const m=Math.ceil(h);return p.x>=m&&p.x<=N-m&&p.y>=m&&p.y<=N-m}
+function isValid(){const h=size()/2;return inside(A,h)&&inside(target(),h*(mode==='homothety'?Math.abs(k):1))}
+function addLine(x1,y1,x2,y2,attrs={}){svg.appendChild(el('line',{x1,y1,x2,y2,...attrs}))}
+function render(){svg.innerHTML='';
+ // dashed connector between corresponding centres
+ const B=target();if(showLines&&showCentres){addLine(A.x,A.y,B.x,B.y,{stroke:'#39998d','stroke-width':.055,'stroke-dasharray':'.16 .13','pointer-events':'none'});}
+ drawImage(A,'original',true);drawImage(B,mode,false);
+ if(showCentres){[A,B].forEach(p=>dot(p.x,p.y,.13,'#267f79'));}
+ if(showPoint)points[image].forEach((pt,i)=>drawPoint(A,B,pt,['P','Q'][i],['#8e44ad','#1e6fd9'][i]));
+ if(mode!=='axial'){
+  handle(O.x,O.y,.25,'centre');
+  svg.appendChild(el('text',{x:O.x+.32,y:O.y-.28,fill:'#c62828','font-size':.62,'font-weight':'bold','pointer-events':'none'})).textContent='O';
+ }else{
+  const dx=Math.cos(axis.dir*Math.PI/180),dy=Math.sin(axis.dir*Math.PI/180),L=32,H=8;
+  const x1=axis.x-dx*L,y1=axis.y-dy*L,x2=axis.x+dx*L,y2=axis.y+dy*L;
+  addLine(x1,y1,x2,y2,{stroke:'#e53935','stroke-width':.12,'stroke-linecap':'round','pointer-events':'none'});
+  // invisible wide strip makes the thin axis easy to grab
+  addLine(x1,y1,x2,y2,{stroke:'transparent','stroke-width':.8,'pointer-events':'stroke',cursor:'grab','data-drag':'axisMove'});
+  handle(axis.x,axis.y,.19,'axisMove');
+  [-1,1].forEach(s=>handle(axis.x+dx*H*s,axis.y+dy*H*s,.28,'axisEnd',s));
+ }
+}
+function dot(x,y,r,fill){svg.appendChild(el('circle',{cx:x,cy:y,r,fill,stroke:'#fff','stroke-width':.055,'pointer-events':'none'}))}
+// visible red dot plus a larger invisible circle for fingers
+function handle(x,y,r,type,sign=1){dot(x,y,r,'#e53935');svg.appendChild(el('circle',{cx:x,cy:y,r:.75,fill:'transparent','pointer-events':'all',cursor:'grab','data-drag':type,'data-sign':sign}))}
+function drawPoint(A,B,pt,name,colour){
+ const S=size(),ox=(pt.x-.5)*S,oy=(pt.y-.5)*S,[a,b,c,d]=matrix(mode);
+ const P={x:A.x+ox,y:A.y+oy},R={x:B.x+a*ox+c*oy,y:B.y+b*ox+d*oy};
+ const style={stroke:colour,'stroke-width':.06,'stroke-dasharray':'.16 .13','pointer-events':'none',fill:'none'};
+ if(showLines){
+  if(mode==='rotation'||mode==='homothety'){
+   addLine(O.x,O.y,P.x,P.y,style);addLine(O.x,O.y,R.x,R.y,style);
+   if(mode==='rotation'){const r=Math.hypot(P.x-O.x,P.y-O.y);svg.appendChild(el('path',{d:`M ${P.x} ${P.y} A ${r} ${r} 0 ${angle>180?1:0} 0 ${R.x} ${R.y}`,...style,opacity:.55}))}
+  }else addLine(P.x,P.y,R.x,R.y,style);
+ }
+ [[P,name],[R,name+'′']].forEach(([p,t])=>{dot(p.x,p.y,.15,colour);
+  svg.appendChild(el('text',{x:p.x-.2,y:p.y-.25,'text-anchor':'end',fill:colour,'font-size':.55,'font-weight':'bold',stroke:'#fff','stroke-width':.1,'paint-order':'stroke','pointer-events':'none'})).textContent=t});
+}
+function drawImage(p,kind,isOriginal){
+ const S=size(),x=p.x-S/2,y=p.y-S/2;
+ const [a,b,c,d]=matrix(kind);
+ const e=p.x-a*p.x-c*p.y,f=p.y-b*p.x-d*p.y;
+ // Only the original picture is an interactive drag target.
+ const g=el('g',{transform:`matrix(${a} ${b} ${c} ${d} ${e} ${f})`,
+   ...(isOriginal?{'data-drag':'source'}:{} )});
+ const im=el('image',{href:imgs[image],x,y,width:S,height:S,
+   preserveAspectRatio:'xMidYMid meet',
+   opacity:isOriginal?'1':'0.72',
+   style:isOriginal?'pointer-events:all;cursor:grab;':'pointer-events:none;'});
+ g.appendChild(im);svg.appendChild(g);
+ // Labels are drawn in board coordinates, so they remain upright.
+ const label=isOriginal?'ORIGINAL':'IMAGE';
+ // top of the visible picture after the transformation
+ const [l,t,r,bt]=bounds[image].map(v=>(v-.5)*S);
+ const top=p.y+Math.min(b*l+d*t,b*r+d*t,b*l+d*bt,b*r+d*bt);
+ const ly=clamp(top-0.3,0.3,N-0.3);
+ const w=isOriginal?2.95:2.05;
+ svg.appendChild(el('rect',{x:p.x-w/2,y:ly-0.28,width:w,height:.5,rx:.14,
+   fill:isOriginal?'#F6D0BA':'#FBE7DC',stroke:'#fff','stroke-width':.045,
+   'pointer-events':'none'}));
+ const txt=el('text',{x:p.x,y:ly+.075,'text-anchor':'middle',
+   'font-size':.32,'font-weight':'bold',fill:'#9B4D32',
+   'letter-spacing':'.025','pointer-events':'none'});
+ txt.textContent=label;svg.appendChild(txt);
+}
+function update(){render();const ok=isValid();document.getElementById('status').textContent=ok?'Both pictures are inside the board.':'This position would move a picture outside the board. Move the control back inside.';}
+function pointerGrid(ev){const r=svg.getBoundingClientRect();return{x:(ev.clientX-r.left)/r.width*N,y:(ev.clientY-r.top)/r.height*N}}
+function tryChange(fn){const old={A:{...A},O:{...O},axis:{...axis}};fn();if(!isValid()){A=old.A;O=old.O;axis=old.axis}update()}
+svg.addEventListener('pointerdown',ev=>{const g=ev.target.closest('[data-drag]');if(!g)return;const type=g.getAttribute('data-drag');drag={type,start:pointerGrid(ev),A:{...A},O:{...O},axis:{...axis},sign:Number(g.getAttribute('data-sign')||1)};svg.setPointerCapture(ev.pointerId);ev.preventDefault()});
+svg.addEventListener('pointermove',ev=>{if(!drag)return;const p=pointerGrid(ev),dx=snap(p.x-drag.start.x),dy=snap(p.y-drag.start.y);tryChange(()=>{if(drag.type==='source'){A={x:drag.A.x+dx,y:drag.A.y+dy}}else if(drag.type==='centre'){O={x:drag.O.x+dx,y:drag.O.y+dy}}else if(drag.type==='axisMove'||drag.type==='axis'){axis.x=clamp(drag.axis.x+dx,3,19);axis.y=clamp(drag.axis.y+dy,3,19)}else if(drag.type==='axisEnd'){const vx=p.x-drag.axis.x,vy=p.y-drag.axis.y;let ang=Math.atan2(vy,vx)*180/Math.PI;axis.dir=((Math.round(ang/45)*45)%180+180)%180;}})});
+function stop(){drag=null}svg.addEventListener('pointerup',stop);svg.addEventListener('pointercancel',stop);
+document.querySelectorAll('[data-image]').forEach(b=>b.addEventListener('click',()=>{image=b.dataset.image;document.querySelectorAll('[data-image]').forEach(x=>x.classList.toggle('selected',x===b));update()}));
+const info={
+ central:{definition:"Central symmetry with centre O takes each point P to the point P′ such that O is the midpoint of PP′.",keeps:"Lengths, angles, shape and size. Every segment becomes a parallel segment of the same length. Only the point O stays in its place.",life:"many playing cards look the same when you turn them upside down.",title:'Central symmetry',formula:'A′ = 2O − A',explain:'O is the midpoint of the segment joining the centres A and A′.',
+  help:'Point O is the centre of symmetry. The image is on the opposite side of O, at the same distance.',
+  simple:'it is a half turn. The picture turns upside down around O.',task:'Where must O be to make the two pictures touch?'},
+ axial:{definition:"Axial symmetry in a line l takes each point P to the point P′ such that l is the perpendicular bisector of PP′. Points on l stay where they are.",keeps:"Lengths, angles, shape and size. But left and right swap places, as in a mirror.",life:"the two wings of a butterfly, or trees reflected in a still lake.",title:'Axial symmetry',formula:'d(P, l) = d(P′, l)',explain:'The axis l is the perpendicular bisector of the segment joining P and P′.',
+  help:'The red line l is the axis of symmetry. Drag it to move it, or drag an end handle to turn it.',
+  simple:'the red line works like a mirror.',task:'Bring the picture close to the mirror. What happens to its image?'},
+ rotation:{definition:"A rotation turns every point around the centre O through the same angle, without changing its distance from O.",keeps:"Lengths, angles, shape and size. Left and right do not swap. Only the point O stays in its place (unless the angle is a full turn).",life:"the hands of a clock, a merry-go-round, the sails of a windmill.",title:'Rotation',formula:'OP = OP′',explain:'Every point turns around O through the same angle.',
+  help:'Choose an angle. The picture turns anticlockwise around point O.',
+  simple:'the picture goes round O, like the hand of a clock going backwards.',task:'Which angle gives the same result as central symmetry?'},
+ homothety:{definition:"A homothety with centre O and scale factor k (k is not 0) takes each point P to the point P′ such that OP′ = k · OP, on the straight line through O and P.",keeps:"Angles and shape. All lengths are multiplied by the size of k (without its minus sign), and areas by k².",life:"a shadow puppet growing on the wall, or a picture from a projector.",title:'Homothety',formula:'OP′ = k · OP',explain:'O, P and P′ lie on one straight line. The number k is the scale factor. When k is negative, P′ is on the other side of O.',
+  help:'Choose k and move O. Homothety keeps the shape but can change the size, so it is not a symmetry (except k = −1).',
+  simple:'it makes the picture bigger or smaller, like a shadow or a zoom.',task:'Which k gives the same result as central symmetry?'}};
+const starts={central:[{x:6,y:8},{x:12,y:11}],axial:[{x:6,y:8},{x:12,y:11}],rotation:[{x:6,y:8},{x:11,y:11}],homothety:[{x:7,y:9},{x:2,y:11}]};
+function setOptions(){const box=document.getElementById('options');box.innerHTML='';
+ const list=mode==='rotation'?[[90,'90°'],[180,'180°'],[270,'270°']]:mode==='homothety'?[[0.5,'k = ½'],[2,'k = 2'],[-1,'k = −1']]:[];
+ list.forEach(([v,text])=>{const b=document.createElement('button');b.className='mode-btn'+(v===(mode==='rotation'?angle:k)?' active':'');b.textContent=text;
+  b.onclick=()=>{if(mode==='rotation')angle=v;else k=v;if(!isValid())place();setOptions();update()};box.appendChild(b)})}
+function place(){const [a,o]=starts[mode==='homothety'&&k<0?'central':mode];A={...a};O={...o};axis={x:11,y:11,dir:90}}
+function setMode(m){mode=m;place();
+ ['central','axial','rotation','homothety'].forEach(n=>document.getElementById(n+'Btn').classList.toggle('active',n===m));
+ const t=info[m];[['leftFormula',t.formula],['modeExplain',t.explain],['helpTitle',t.title],['helpText',t.help],['simple',t.simple],['definition',t.definition],['keeps',t.keeps],['life',t.life],['task',t.task]].forEach(([id,v])=>document.getElementById(id).textContent=v);
+ document.getElementById('hint').textContent=m==='axial'?'Drag the ORIGINAL picture, the red axis or its end handles.':'Drag the ORIGINAL picture or the red point O.';
+ setOptions();update()}
+document.getElementById('centralBtn').onclick=()=>setMode('central');document.getElementById('axialBtn').onclick=()=>setMode('axial');
+['rotation','homothety'].forEach(n=>document.getElementById(n+'Btn').onclick=()=>setMode(n));
+document.getElementById('linesBtn').onclick=()=>{showLines=!showLines;document.getElementById('linesBtn').textContent='Construction lines: '+(showLines?'ON':'OFF');update()};document.getElementById('centresBtn').onclick=()=>{showCentres=!showCentres;document.getElementById('centresBtn').textContent='Centres: '+(showCentres?'ON':'OFF');update()};
+document.getElementById('pointBtn').onclick=()=>{showPoint=!showPoint;document.getElementById('pointBtn').textContent='Points P and Q: '+(showPoint?'ON':'OFF');update()};
+document.getElementById('resetBtn').onclick=()=>{image='clover';angle=90;k=2;document.querySelectorAll('[data-image]').forEach(b=>b.classList.toggle('selected',b.dataset.image==='clover'));setMode('central')};
+setMode('central');
+})();
+</script></body></html>

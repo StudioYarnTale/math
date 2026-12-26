@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<title>Arrows Puzzle — YT Maths Playground © OliSoft 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Minimalist black-and-white Arrows logic puzzle with cumulative error counter.">
+<meta name="author" content="OliSoft">
+<link rel="icon" type="image/png" href="images/ytmath_icon.png">
+
+<style>
+/* ===== общий layout (из math.css) ===== */
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    background: #f9fdfd;
+    font-family: "Comic Sans MS", Cambria, Arial, sans-serif, cursive;
+    box-sizing: border-box;
+}
+
+/* ===== HEADER ===== */
+.main-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 34px;
+    font-weight: bold;
+    color: #78AFAC;
+    margin: 10px;
+    text-align: center;
+}
+.main-title img {
+    width: 90px;
+    margin: 0px;
+    margin-top: -10px;
+}
+
+/* ===== TOP HORIZONTAL MENU ===== */
+.link-grouph {
+    display: flex;
+    max-width: 900px;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 0px;
+    margin-bottom: 0px;
+}
+
+.link-buttonh {
+    display: inline-block;
+    width: auto;
+    padding: 5px 15px;
+    background: #e6f3f2;
+    border: 1px solid #78AFAC;
+    border-radius: 22px;
+    text-decoration: none;
+    font-size: 16px;
+    color: #338877;
+    transition: all 0.2s ease;
+}
+
+.link-buttonh:hover {
+    background: #d4ecea;
+    border-color: #5a8d8a;
+    transform: translateY(-2px);
+    color: #006633;
+}
+
+/* ===== MAIN FRAME ===== */
+.main-wrapper {
+    max-width: 900px;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 14px;
+    background: #ffffff;
+    border: 1px solid #78AFAC;
+    border-radius: 25px;
+    padding: 28px 30px;
+    box-shadow: 0 10px 30px rgba(120, 175, 172, 0.15);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.content-area {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+/* ===== FOOTER ===== */
+.olisoft-footer {
+    margin-top: 14px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: #78AFAC;
+    font-family: Cambria, serif;
+    font-style: italic;
+}
+
+/* ===== ARROWS GAME STYLES ===== */
+.game-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 16px;
+    width: 100%;
+}
+
+.game-title {
+    color: #5a8d8a;
+    font-size: 28px;
+    font-weight: bold;
+    margin: 0 0 6px 0;
+    text-align: center;
+}
+
+.game-subtitle {
+    color: #6da8a4;
+    font-size: 15px;
+    margin: 0;
+    text-align: center;
+}
+
+.controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding: 10px 18px;
+    background: #f5f7f7;
+    border: 1px solid #c7dede;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 680px;
+    box-sizing: border-box;
+}
+
+.control-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 15px;
+    color: #338877;
+}
+
+.game-select, .game-input {
+    padding: 5px 10px;
+    border: 1px solid #78AFAC;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #338877;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.game-input {
+    width: 95px;
+    text-transform: uppercase;
+    text-align: center;
+    letter-spacing: 0.5px;
+}
+
+.game-btn {
+    padding: 6px 16px;
+    background: #e6f3f2;
+    border: 1px solid #78AFAC;
+    border-radius: 18px;
+    color: #338877;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.game-btn:hover {
+    background: #d4ecea;
+    border-color: #5a8d8a;
+    color: #006633;
+    transform: translateY(-1px);
+}
+
+.game-btn:active {
+    transform: translateY(0);
+}
+
+.stats-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 16px;
+    width: 100%;
+    max-width: 680px;
+}
+
+.stat-pill {
+    padding: 7px 18px;
+    border-radius: 20px;
+    background: #ffffff;
+    border: 1px solid #c7dede;
+    font-size: 16px;
+    color: #5a8d8a;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.stat-pill strong {
+    font-size: 19px;
+    color: #111111;
+}
+
+.stat-pill.errors-pill.has-errors {
+    border-color: #d9534f;
+    background: #fff8f8;
+}
+
+.stat-pill.errors-pill.has-errors strong {
+    color: #c9302c;
+}
+
+/* Soft pale-yellow game board container */
+.board-container {
+    position: relative;
+    background: #fdfbe8;
+    border: 2px solid #78AFAC;
+    border-radius: 18px;
+    padding: 12px;
+    box-shadow: inset 0 2px 8px rgba(180, 165, 110, 0.12);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+canvas#arrowsCanvas {
+    display: block;
+    background: #fdfbe8;
+    cursor: pointer;
+    touch-action: manipulation;
+    max-width: 100%;
+    height: auto;
+}
+
+/* Victory Overlay inside board */
+.victory-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(253, 251, 232, 0.95);
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    border-radius: 16px;
+    z-index: 10;
+}
+
+.victory-overlay.visible {
+    display: flex;
+    animation: fadeIn 0.3s ease;
+}
+
+.victory-title {
+    font-size: 28px;
+    font-weight: bold;
+    color: #5a8d8a;
+    margin: 0 0 10px 0;
+}
+
+.victory-summary {
+    font-size: 18px;
+    color: #333333;
+    margin: 0 0 20px 0;
+    line-height: 1.5;
+}
+
+.victory-badge {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 14px;
+    background: #e6f3f2;
+    border: 1px solid #78AFAC;
+    color: #338877;
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@media (max-width: 600px) {
+    .main-title { font-size: 26px; }
+    .main-title img { width: 68px; }
+    .main-wrapper { padding: 18px 14px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<div class="main-title">
+    <img src="images/ytmath_logo.png" alt="YarnTale Logo" onerror="this.style.display='none'">
+    YarnTale Math Playground
+</div>
+
+<!-- ===== NAV MENU ===== -->
+<div class="link-grouph">
+    <a class="link-buttonh" href="https://studioyarntale.github.io/yt/" target="_blank">🏡YarnTale</a>
+    <a class="link-buttonh" href="https://studioyarntale.github.io/math1/" target="_blank">🧮Math Playground</a>
+    <a class="link-buttonh" href="https://studioyarntale.github.io/math1/storytime/" target="_blank">📖Story Time</a>
+    <a class="link-buttonh" href="https://studioyarntale.github.io/math1/storytime/mathmap_en.html" target="_blank">🎓Math School</a>
+    <a class="link-buttonh" href="https://studioyarntale.github.io/math1/quiz/" target="_blank">❓Questions and Quizzes</a>
+</div>
+
+<!-- ===== MAIN FRAME ===== -->
+<div class="main-wrapper">
+    <div class="content-area">
+        <div class="game-header">
+            <h2 class="game-title">Arrows Puzzle</h2>
+            <p class="game-subtitle">Clear all black arrows from the board. Each blocked move adds +1 error.</p>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls-bar">
+            <div class="control-group">
+                <label for="gridSizeSelect">Grid:</label>
+                <select id="gridSizeSelect" class="game-select">
+                    <option value="8">8 × 8 (Easy)</option>
+                    <option value="10" selected>10 × 10 (Medium)</option>
+                    <option value="12">12 × 12 (Challenging)</option>
+                    <option value="15">15 × 15 (Master)</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label for="seedInput">Level Code:</label>
+                <input type="text" id="seedInput" class="game-input" maxlength="8" title="Share this code to play the exact same board">
+                <button id="loadSeedBtn" class="game-btn" title="Load board by code">Load</button>
+            </div>
+
+            <button id="newGameBtn" class="game-btn">New Board</button>
+            <button id="hintBtn" class="game-btn" title="Highlight one free arrow (adds +1 error)">Hint (+1)</button>
+        </div>
+
+        <!-- Live Scoreboard -->
+        <div class="stats-bar">
+            <div class="stat-pill errors-pill" id="errorsPill">
+                <span>Errors:</span>
+                <strong id="errorCount">0</strong>
+            </div>
+            <div class="stat-pill">
+                <span>Arrows Left:</span>
+                <strong id="arrowsLeft">0</strong>
+            </div>
+            <div class="stat-pill">
+                <span>Time:</span>
+                <strong id="timerDisplay">00:00</strong>
+            </div>
+        </div>
+
+        <!-- Pale Yellow Game Board -->
+        <div class="board-container">
+            <canvas id="arrowsCanvas" width="540" height="540"></canvas>
+
+            <div class="victory-overlay" id="victoryOverlay">
+                <h3 class="victory-title">Board Cleared!</h3>
+                <div class="victory-badge" id="victoryBadge">Flawless — 0 Errors!</div>
+                <p class="victory-summary" id="victorySummary"></p>
+                <button id="playAgainBtn" class="game-btn">Play Next Board</button>
+            </div>
+        </div>
+    </div> <!-- content-area -->
+</div> <!-- main-wrapper -->
+
+<div class="olisoft-footer">2026 © OliSoft — YarnTale Math Playground</div>
+
+<script>
+(() => {
+    const canvas = document.getElementById('arrowsCanvas');
+    const ctx = canvas.getContext('2d');
+
+    const gridSizeSelect = document.getElementById('gridSizeSelect');
+    const seedInput = document.getElementById('seedInput');
+    const loadSeedBtn = document.getElementById('loadSeedBtn');
+    const newGameBtn = document.getElementById('newGameBtn');
+    const hintBtn = document.getElementById('hintBtn');
+    const playAgainBtn = document.getElementById('playAgainBtn');
+
+    const errorCountEl = document.getElementById('errorCount');
+    const errorsPillEl = document.getElementById('errorsPill');
+    const arrowsLeftEl = document.getElementById('arrowsLeft');
+    const timerDisplayEl = document.getElementById('timerDisplay');
+    const victoryOverlay = document.getElementById('victoryOverlay');
+    const victoryBadge = document.getElementById('victoryBadge');
+    const victorySummary = document.getElementById('victorySummary');
+
+    // Directions: Up, Right, Down, Left
+    const DIRS = [
+        { dx: 0, dy: -1, name: 'U' },
+        { dx: 1, dy: 0,  name: 'R' },
+        { dx: 0, dy: 1,  name: 'D' },
+        { dx: -1, dy: 0, name: 'L' }
+    ];
+
+    let gridSize = 10;
+    let cellSize = 50;
+    let padding = 20;
+    let currentSeed = '';
+    let arrows = [];
+    let hoveredArrowId = null;
+    let hintedArrowId = null;
+    let errorCount = 0;
+    let startTime = null;
+    let timerInterval = null;
+    let isGameOver = false;
+
+    // Seeded PRNG (Mulberry32)
+    function hashSeed(str) {
+        let h = 1779033703 ^ str.length;
+        for (let i = 0; i < str.length; i++) {
+            h = Math.imul(h ^ str.charCodeAt(i), 3432918353);
+            h = (h << 13) | (h >>> 19);
+        }
+        return function() {
+            h = Math.imul(h ^ (h >>> 16), 2246822507);
+            h = Math.imul(h ^ (h >>> 13), 3266489909);
+            return ((h ^= h >>> 16) >>> 0) / 4294967296;
+        };
+    }
+
+    function generateRandomSeed() {
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        let res = '';
+        for (let i = 0; i < 6; i++) {
+            res += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        return res;
+    }
+
+    // Strict check: does arrow's own ray collide with any of its own cells?
+    function isSelfIntersecting(cells, dir, N) {
+        const head = cells[cells.length - 1];
+        const ownSet = new Set(cells.map(c => `${c.x},${c.y}`));
+        let cx = head.x + dir.dx;
+        let cy = head.y + dir.dy;
+        while (cx >= 0 && cx < N && cy >= 0 && cy < N) {
+            if (ownSet.has(`${cx},${cy}`)) {
+                return true;
+            }
+            cx += dir.dx;
+            cy += dir.dy;
+        }
+        return false;
+    }
+
+    // Reverse constructive generator:
+    // Every arrow added has a 100% unobstructed ray to the border at the moment of placement,
+    // guaranteeing both zero self-shooting and 100% solvability.
+    function generateSolvableBoard(N, seedStr) {
+        const rng = hashSeed(seedStr + '_' + N);
+        const occupied = Array.from({ length: N }, () => Array(N).fill(null));
+        const generatedArrows = [];
+        let idCounter = 1;
+
+        function randInt(max) {
+            return Math.floor(rng() * max);
+        }
+
+        function shuffle(arr) {
+            const copy = arr.slice();
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = randInt(i + 1);
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function getClearRayCells(hx, hy, dir) {
+            const rayCells = [];
+            let cx = hx + dir.dx;
+            let cy = hy + dir.dy;
+            while (cx >= 0 && cx < N && cy >= 0 && cy < N) {
+                if (occupied[cy][cx] !== null) {
+                    return null;
+                }
+                rayCells.push(`${cx},${cy}`);
+                cx += dir.dx;
+                cy += dir.dy;
+            }
+            return rayCells;
+        }
+
+        function tryBuildArrowAt(hx, hy, dir) {
+            if (occupied[hy][hx] !== null) return null;
+
+            const rayCells = getClearRayCells(hx, hy, dir);
+            if (rayCells === null) return null;
+
+            // Block the arrow's own exit ray so its tail can never cross its line of fire
+            const forbiddenRaySet = new Set(rayCells);
+
+            const maxLen = Math.min(N + 2, 3 + randInt(Math.max(3, Math.floor(N * 0.7))));
+            const cells = [{ x: hx, y: hy }];
+            const localSet = new Set([`${hx},${hy}`]);
+
+            // First step behind the head goes strictly opposite to dir
+            let prevX = hx - dir.dx;
+            let prevY = hy - dir.dy;
+
+            if (
+                prevX < 0 || prevX >= N || prevY < 0 || prevY >= N ||
+                occupied[prevY][prevX] !== null ||
+                localSet.has(`${prevX},${prevY}`) ||
+                forbiddenRaySet.has(`${prevX},${prevY}`)
+            ) {
+                return null;
+            }
+
+            cells.unshift({ x: prevX, y: prevY });
+            localSet.add(`${prevX},${prevY}`);
+
+            let curX = prevX;
+            let curY = prevY;
+            let lastStepDir = { dx: -dir.dx, dy: -dir.dy };
+
+            while (cells.length < maxLen) {
+                const candidates = [];
+                for (const d of DIRS) {
+                    const nx = curX + d.dx;
+                    const ny = curY + d.dy;
+                    const key = `${nx},${ny}`;
+                    if (
+                        nx >= 0 && nx < N && ny >= 0 && ny < N &&
+                        occupied[ny][nx] === null &&
+                        !localSet.has(key) &&
+                        !forbiddenRaySet.has(key)
+                    ) {
+                        const weight = (d.dx === lastStepDir.dx && d.dy === lastStepDir.dy) ? 3 : 1;
+                        for (let w = 0; w < weight; w++) candidates.push(d);
+                    }
+                }
+                if (candidates.length === 0) break;
+                const chosen = candidates[randInt(candidates.length)];
+                curX += chosen.dx;
+                curY += chosen.dy;
+                cells.unshift({ x: curX, y: curY });
+                localSet.add(`${curX},${curY}`);
+                lastStepDir = chosen;
+            }
+
+            // Double-check invariant: arrow never shoots itself
+            if (isSelfIntersecting(cells, dir, N)) {
+                return null;
+            }
+
+            return {
+                id: idCounter++,
+                cells: cells,
+                dir: dir,
+                state: 'idle',
+                animProgress: 0,
+                removed: false
+            };
+        }
+
+        const totalPasses = 6;
+        for (let pass = 0; pass < totalPasses; pass++) {
+            const coords = [];
+            for (let y = 0; y < N; y++) {
+                for (let x = 0; x < N; x++) {
+                    if (occupied[y][x] === null) coords.push({ x, y });
+                }
+            }
+            const shuffledCoords = shuffle(coords);
+            for (const { x, y } of shuffledCoords) {
+                if (occupied[y][x] !== null) continue;
+                const shuffledDirs = shuffle(DIRS);
+                for (const d of shuffledDirs) {
+                    const arrow = tryBuildArrowAt(x, y, d);
+                    if (arrow) {
+                        for (const c of arrow.cells) {
+                            occupied[c.y][c.x] = arrow.id;
+                        }
+                        generatedArrows.push(arrow);
+                        break;
+                    }
+                }
+            }
+        }
+
+        return generatedArrows;
+    }
+
+    function isArrowFree(arrow) {
+        const head = arrow.cells[arrow.cells.length - 1];
+        let cx = head.x + arrow.dir.dx;
+        let cy = head.y + arrow.dir.dy;
+
+        const blockedCells = new Set();
+        for (const other of arrows) {
+            if (other.id === arrow.id || other.removed || other.state === 'flying') continue;
+            for (const c of other.cells) {
+                blockedCells.add(`${c.x},${c.y}`);
+            }
+        }
+
+        while (cx >= 0 && cx < gridSize && cy >= 0 && cy < gridSize) {
+            if (blockedCells.has(`${cx},${cy}`)) {
+                return false;
+            }
+            cx += arrow.dir.dx;
+            cy += arrow.dir.dy;
+        }
+        return true;
+    }
+
+    function updateStatsUI() {
+        errorCountEl.textContent = errorCount;
+        if (errorCount > 0) {
+            errorsPillEl.classList.add('has-errors');
+        } else {
+            errorsPillEl.classList.remove('has-errors');
+        }
+        const remaining = arrows.filter(a => !a.removed && a.state !== 'flying').length;
+        arrowsLeftEl.textContent = remaining;
+    }
+
+    function formatTime(seconds) {
+        const mins = Math.floor(seconds / 60);
+        const secs = seconds % 60;
+        return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function startTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+        startTime = Date.now();
+        timerDisplayEl.textContent = '00:00';
+        timerInterval = setInterval(() => {
+            if (!isGameOver) {
+                const elapsed = Math.floor((Date.now() - startTime) / 1000);
+                timerDisplayEl.textContent = formatTime(elapsed);
+            }
+        }, 500);
+    }
+
+    function startNewGame(customSeed = null) {
+        gridSize = parseInt(gridSizeSelect.value, 10);
+        currentSeed = (customSeed || generateRandomSeed()).toUpperCase();
+        seedInput.value = currentSeed;
+
+        const targetCanvasPx = 540;
+        padding = 22;
+        cellSize = Math.floor((targetCanvasPx - padding * 2) / gridSize);
+        const actualSize = cellSize * gridSize + padding * 2;
+        canvas.width = actualSize;
+        canvas.height = actualSize;
+
+        arrows = generateSolvableBoard(gridSize, currentSeed);
+        hoveredArrowId = null;
+        hintedArrowId = null;
+        errorCount = 0;
+        isGameOver = false;
+        victoryOverlay.classList.remove('visible');
+
+        updateStatsUI();
+        startTimer();
+    }
+
+    function checkVictory() {
+        const allCleared = arrows.every(a => a.removed);
+        if (allCleared && !isGameOver) {
+            isGameOver = true;
+            clearInterval(timerInterval);
+            const elapsed = Math.floor((Date.now() - startTime) / 1000);
+
+            if (errorCount === 0) {
+                victoryBadge.textContent = 'Flawless Victory — 0 Errors!';
+            } else if (errorCount === 1) {
+                victoryBadge.textContent = 'Completed with 1 Error';
+            } else {
+                victoryBadge.textContent = `Completed with ${errorCount} Errors`;
+            }
+
+            victorySummary.innerHTML =
+                `Grid: <strong>${gridSize} × ${gridSize}</strong> &nbsp;|&nbsp; ` +
+                `Code: <strong>${currentSeed}</strong><br>` +
+                `Time: <strong>${formatTime(elapsed)}</strong>`;
+
+            victoryOverlay.classList.add('visible');
+        }
+    }
+
+    function cellCenter(gx, gy) {
+        return {
+            x: padding + gx * cellSize + cellSize / 2,
+            y: padding + gy * cellSize + cellSize / 2
+        };
+    }
+
+    function drawBoard() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Soft pale-yellow background
+        ctx.fillStyle = '#fdfbe8';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Warm visible grid dots
+        ctx.fillStyle = '#cfc7a3';
+        const dotRadius = Math.max(1.7, cellSize * 0.058);
+        for (let y = 0; y < gridSize; y++) {
+            for (let x = 0; x < gridSize; x++) {
+                const pt = cellCenter(x, y);
+                ctx.beginPath();
+                ctx.arc(pt.x, pt.y, dotRadius, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        // Draw arrows
+        const lineWidth = Math.max(3, Math.round(cellSize * 0.14));
+        const headLength = Math.max(8, cellSize * 0.34);
+        const headWidth = Math.max(7, cellSize * 0.28);
+
+        for (const arrow of arrows) {
+            if (arrow.removed) continue;
+
+            ctx.save();
+
+            let offsetX = 0;
+            let offsetY = 0;
+            let alpha = 1;
+
+            if (arrow.state === 'flying') {
+                const travelDist = canvas.width * 1.15 * arrow.animProgress;
+                offsetX = arrow.dir.dx * travelDist;
+                offsetY = arrow.dir.dy * travelDist;
+                alpha = Math.max(0, 1 - arrow.animProgress * 0.85);
+            } else if (arrow.state === 'blocked') {
+                const bump = Math.sin(arrow.animProgress * Math.PI) * (cellSize * 0.22);
+                offsetX = arrow.dir.dx * bump;
+                offsetY = arrow.dir.dy * bump;
+            }
+
+            ctx.globalAlpha = alpha;
+            ctx.translate(offsetX, offsetY);
+
+            let strokeColor = '#111111';
+            if (arrow.state === 'blocked') {
+                strokeColor = '#d93829';
+            } else if (arrow.id === hintedArrowId) {
+                strokeColor = '#338877';
+            } else if (arrow.id === hoveredArrowId && arrow.state === 'idle') {
+                strokeColor = '#3a3a3a';
+            }
+
+            ctx.strokeStyle = strokeColor;
+            ctx.fillStyle = strokeColor;
+            ctx.lineWidth = (arrow.id === hoveredArrowId && arrow.state === 'idle') ? lineWidth + 1 : lineWidth;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+
+            const pts = arrow.cells.map(c => cellCenter(c.x, c.y));
+            const headPt = pts[pts.length - 1];
+
+            const tipX = headPt.x + arrow.dir.dx * (cellSize * 0.16);
+            const tipY = headPt.y + arrow.dir.dy * (cellSize * 0.16);
+            const shaftEndX = tipX - arrow.dir.dx * (headLength * 0.65);
+            const shaftEndY = tipY - arrow.dir.dy * (headLength * 0.65);
+
+            ctx.beginPath();
+            ctx.moveTo(pts[0].x, pts[0].y);
+            for (let i = 1; i < pts.length - 1; i++) {
+                ctx.lineTo(pts[i].x, pts[i].y);
+            }
+            ctx.lineTo(shaftEndX, shaftEndY);
+            ctx.stroke();
+
+            const angle = Math.atan2(arrow.dir.dy, arrow.dir.dx);
+            ctx.beginPath();
+            ctx.moveTo(tipX, tipY);
+            ctx.lineTo(
+                tipX - headLength * Math.cos(angle) + (headWidth / 2) * Math.sin(angle),
+                tipY - headLength * Math.sin(angle) - (headWidth / 2) * Math.cos(angle)
+            );
+            ctx.lineTo(
+                tipX - headLength * Math.cos(angle) - (headWidth / 2) * Math.sin(angle),
+                tipY - headLength * Math.sin(angle) + (headWidth / 2) * Math.cos(angle)
+            );
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.restore();
+        }
+    }
+
+    function updateAnimations() {
+        let needsVictoryCheck = false;
+        for (const arrow of arrows) {
+            if (arrow.removed) continue;
+            if (arrow.state === 'flying') {
+                arrow.animProgress += 0.055;
+                if (arrow.animProgress >= 1) {
+                    arrow.removed = true;
+                    needsVictoryCheck = true;
+                }
+            } else if (arrow.state === 'blocked') {
+                arrow.animProgress += 0.08;
+                if (arrow.animProgress >= 1) {
+                    arrow.state = 'idle';
+                    arrow.animProgress = 0;
+                }
+            }
+        }
+        if (needsVictoryCheck) {
+            updateStatsUI();
+            checkVictory();
+        }
+    }
+
+    function gameLoop() {
+        updateAnimations();
+        drawBoard();
+        requestAnimationFrame(gameLoop);
+    }
+
+    function distToSegment(px, py, x1, y1, x2, y2) {
+        const l2 = (x2 - x1) ** 2 + (y2 - y1) ** 2;
+        if (l2 === 0) return Math.hypot(px - x1, py - y1);
+        let t = ((px - x1) * (x2 - x1) + (py - y1) * (y2 - y1)) / l2;
+        t = Math.max(0, Math.min(1, t));
+        return Math.hypot(px - (x1 + t * (x2 - x1)), py - (y1 + t * (y2 - y1)));
+    }
+
+    function findArrowAtCanvasPos(cx, cy) {
+        const hitRadius = cellSize * 0.42;
+        let bestArrow = null;
+        let bestDist = hitRadius;
+
+        for (let i = arrows.length - 1; i >= 0; i--) {
+            const arrow = arrows[i];
+            if (arrow.removed || arrow.state === 'flying') continue;
+            const pts = arrow.cells.map(c => cellCenter(c.x, c.y));
+            for (let j = 0; j < pts.length - 1; j++) {
+                const d = distToSegment(cx, cy, pts[j].x, pts[j].y, pts[j + 1].x, pts[j + 1].y);
+                if (d < bestDist) {
+                    bestDist = d;
+                    bestArrow = arrow;
+                }
+            }
+        }
+        return bestArrow;
+    }
+
+    function getCanvasCoords(evt) {
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = canvas.width / rect.width;
+        const scaleY = canvas.height / rect.height;
+        const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+        const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+        return {
+            x: (clientX - rect.left) * scaleX,
+            y: (clientY - rect.top) * scaleY
+        };
+    }
+
+    canvas.addEventListener('mousemove', (evt) => {
+        if (isGameOver) return;
+        const pos = getCanvasCoords(evt);
+        const found = findArrowAtCanvasPos(pos.x, pos.y);
+        hoveredArrowId = found ? found.id : null;
+        canvas.style.cursor = found ? 'pointer' : 'default';
+    });
+
+    canvas.addEventListener('mouseleave', () => {
+        hoveredArrowId = null;
+    });
+
+    canvas.addEventListener('click', (evt) => {
+        if (isGameOver) return;
+        const pos = getCanvasCoords(evt);
+        const clicked = findArrowAtCanvasPos(pos.x, pos.y);
+        if (!clicked || clicked.state !== 'idle') return;
+
+        if (clicked.id === hintedArrowId) {
+            hintedArrowId = null;
+        }
+
+        if (isArrowFree(clicked)) {
+            clicked.state = 'flying';
+            clicked.animProgress = 0;
+            updateStatsUI();
+        } else {
+            clicked.state = 'blocked';
+            clicked.animProgress = 0;
+            errorCount += 1;
+            updateStatsUI();
+        }
+    });
+
+    // Event bindings
+    newGameBtn.addEventListener('click', () => startNewGame());
+    playAgainBtn.addEventListener('click', () => startNewGame());
+    gridSizeSelect.addEventListener('change', () => startNewGame());
+
+    loadSeedBtn.addEventListener('click', () => {
+        const val = seedInput.value.trim().replace(/[^a-zA-Z0-9]/g, '');
+        if (val.length > 0) {
+            startNewGame(val);
+        }
+    });
+
+    seedInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') loadSeedBtn.click();
+    });
+
+    hintBtn.addEventListener('click', () => {
+        if (isGameOver) return;
+        const freeArrow = arrows.find(a => !a.removed && a.state === 'idle' && isArrowFree(a));
+        if (freeArrow) {
+            hintedArrowId = freeArrow.id;
+            errorCount += 1;
+            updateStatsUI();
+        }
+    });
+
+    // Boot
+    startNewGame();
+    requestAnimationFrame(gameLoop);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<title>Mendeleev’s Periodic Table of the Elements — YarnTale Math Playground © OliSoft 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Interactive Mendeleev's Periodic Table of the Elements with accurate atomic masses and common compounds.">
+<meta name="author" content="OliSoft">
+<link rel="icon" type="image/png" href="images/ytmath_icon.png">
+<style>
+:root{
+  --forest:#304E3D;
+  --orange:#A94F03;
+  --brown:#805A3F;
+  --ink:#34483d;
+  --teal:#78AFAC;
+  --teal-dark:#338877;
+  --gap:5px;
+  --cell-h:82px;
+  --cell-w:60px;
+}
+*{box-sizing:border-box}
+body{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  min-height:100vh;
+  margin:0;
+  padding:20px;
+  background:#f9fdfd;
+  color:var(--ink);
+  font-family:"Comic Sans MS",Cambria,Arial,sans-serif,cursive;
+}
+
+/* ===== HEADER (from pie36YT.html) ===== */
+.main-title{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  font-size:34px;
+  font-weight:bold;
+  color:#78AFAC;
+  margin:10px;
+  text-align:center;
+}
+.main-title img{
+  width:90px;
+  margin:0;
+  margin-top:-10px;
+}
+
+/* ===== TOP HORIZONTAL MENU (from pie36YT.html) ===== */
+.link-grouph{
+  display:flex;
+  max-width:900px;
+  width:100%;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:center;
+  gap:10px;
+  margin-top:0;
+  margin-bottom:0;
+}
+.link-buttonh{
+  display:inline-block;
+  width:auto;
+  padding:5px 15px;
+  background:#e6f3f2;
+  border:1px solid #78AFAC;
+  border-radius:22px;
+  text-decoration:none;
+  font-size:16px;
+  color:#338877;
+  transition:all 0.2s ease;
+}
+.link-buttonh:hover{
+  background:#d4ecea;
+  border-color:#5a8d8a;
+  transform:translateY(-2px);
+  color:#006633;
+}
+
+/* ===== MAIN FRAME (expanded to 1400px) ===== */
+.main-wrapper{
+  max-width:1400px;
+  width:100%;
+  margin:14px auto 0;
+  background:#ffffff;
+  border:1px solid #78AFAC;
+  border-radius:25px;
+  padding:24px 26px 26px;
+  box-shadow:0 10px 30px rgba(120,175,172,0.15);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+.content-area{
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  font-family:Georgia,'Times New Roman',serif;
+}
+
+/* ===== PERIODIC TABLE (fixed non-shrinking width) ===== */
+.table-wrap{
+  width:100%;
+  overflow-x:auto;
+  padding:46px 10px 14px 40px;
+}
+.periodic{
+  position:relative;
+  display:grid;
+  grid-template-columns:repeat(18,var(--cell-w));
+  grid-template-rows:repeat(7,var(--cell-h)) 14px repeat(2,var(--cell-h));
+  gap:var(--gap);
+  width:max-content;
+  margin:0 auto;
+  overflow:visible;
+}
+
+/* Title inside the open upper area (like yt_periodic.jpg) */
+.inner-title{
+  grid-column:3 / 13;
+  grid-row:1 / 2;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:0 8px;
+  pointer-events:none;
+}
+.inner-title h1{
+  margin:0;
+  font-weight:500;
+  color:var(--forest);
+  font-size:31px;
+  line-height:1.08;
+  letter-spacing:.01em;
+}
+.inner-title p{
+  margin:3px 0 0;
+  font:12px Arial,sans-serif;
+  color:#7b756b;
+}
+
+/* Legend & sample cell key inside the table */
+.legend{
+  grid-column:3 / 8;
+  grid-row:2 / 4;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-content:center;
+  gap:8px 14px;
+  margin:0;
+  padding:6px 10px;
+  font:12px/1.2 Arial,sans-serif;
+  color:#70695f;
+}
+.legend span{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  white-space:normal;
+}
+.swatch{
+  width:13px;
+  height:13px;
+  border-radius:3px;
+  flex:0 0 13px;
+  display:inline-block;
+}
+.cell-key{
+  grid-column:8 / 13;
+  grid-row:2 / 4;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  margin:0;
+  padding:6px;
+  font:11px/1.55 Arial,sans-serif;
+  color:#70695f;
+}
+.cell-key .labels{
+  text-align:right;
+  white-space:nowrap;
+}
+.cell-key .labels span{display:block}
+.cell-key .sample{
+  width:66px;
+  min-width:66px;
+  height:82px;
+  border-radius:9px;
+  background:#D9E8E7;
+  border:1px solid rgba(48,78,61,.16);
+  padding:5px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  text-align:center;
+  color:var(--forest);
+}
+.cell-key .sample .sample-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font:9px Arial,sans-serif;
+  color:var(--brown);
+}
+.cell-key .sample .sample-num{
+  background:var(--forest);
+  color:#fff;
+  border-radius:5px;
+  padding:2px 4px;
+  font-size:9px;
+  font-weight:700;
+}
+.cell-key .sample b{
+  font:29px/1 Georgia,serif;
+}
+.cell-key .sample em{
+  font:9px Arial,sans-serif;
+  color:var(--orange);
+  font-style:normal;
+}
+
+/* Axes */
+.axis-groups{
+  position:absolute;
+  left:0;
+  right:0;
+  top:-27px;
+  height:24px;
+  display:grid;
+  grid-template-columns:repeat(18,var(--cell-w));
+  column-gap:var(--gap);
+  background:#DCE8D9;
+  border-radius:4px;
+  overflow:hidden;
+  pointer-events:none;
+}
+.axis-groups span{
+  text-align:center;
+  font:12px Arial,sans-serif;
+  color:var(--forest);
+  font-weight:700;
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-right:1px solid rgba(255,255,255,.95);
+}
+.axis-groups span:last-child{border-right:0}
+.axis-groups:before{
+  content:'Groups  →';
+  position:absolute;
+  left:2px;
+  top:-18px;
+  color:#8da68a;
+  font:bold 11px Arial,sans-serif;
+}
+
+.axis-periods{
+  position:absolute;
+  left:-32px;
+  top:0;
+  width:25px;
+  display:grid;
+  grid-template-rows:repeat(7,var(--cell-h)) 14px repeat(2,var(--cell-h));
+  row-gap:var(--gap);
+  background:transparent;
+  overflow:visible;
+  pointer-events:none;
+}
+.axis-periods span:nth-child(-n+7){
+  background:#DCE8D9;
+}
+.axis-periods span:nth-child(1){border-radius:4px 4px 0 0}
+.axis-periods span:nth-child(7){border-radius:0 0 4px 4px;border-bottom:0}
+.axis-periods span{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  font:12px Arial,sans-serif;
+  font-weight:700;
+  color:var(--forest);
+  border-bottom:1px solid rgba(255,255,255,.95);
+}
+.axis-periods span:nth-child(8){background:transparent;border:0;pointer-events:none}
+.axis-periods span:nth-child(n+9){background:transparent;border:0;color:transparent;font-size:0;pointer-events:none}
+.axis-periods:before{
+  content:'Periods  ⇨';
+  position:absolute;
+  left:3px;
+  top:-100px;
+  height:100%;
+  color:#8da68a;
+  font:bold 14px Arial,sans-serif;
+  writing-mode:vertical-rl;
+  transform:rotate(180deg);
+  letter-spacing:.04em;
+}
+
+/* Cells */
+.cell{
+  position:relative;
+  min-width:0;
+  height:var(--cell-h);
+  border:1px solid rgba(48,78,61,.16);
+  border-radius:10px;
+  padding:5px 4px 4px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  text-align:center;
+  overflow:hidden;
+  color:var(--forest);
+  transition:transform .15s,box-shadow .15s;
+  cursor:pointer;
+  font-family:Arial,sans-serif;
+}
+.cell:hover,.cell:focus-visible{
+  transform:translateY(-2px);
+  box-shadow:0 3px 10px rgba(48,78,61,.18);
+  outline:2px solid #78927e;
+  outline-offset:1px;
+  z-index:2;
+}
+.cell.disabled{
+  cursor:default;
+  filter:saturate(.72);
+  opacity:.78;
+}
+.cell.disabled:hover{
+  transform:none;
+  box-shadow:none;
+  outline:none;
+}
+.top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:2px;
+}
+.num{
+  background:var(--forest);
+  color:#fff;
+  border-radius:6px;
+  padding:2px 4px;
+  font-size:10px;
+  font-weight:700;
+  line-height:1.1;
+}
+.mass{
+  font:10px Arial,sans-serif;
+  color:var(--brown);
+  white-space:nowrap;
+}
+.symbol{
+  font:32px/1 Georgia,serif;
+  color:var(--forest);
+  margin:0;
+}
+.name{
+  font:10.5px/1.05 "Arial Narrow",Arial,sans-serif;
+  font-stretch:condensed;
+  letter-spacing:-.02em;
+  color:var(--orange);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:clip;
+}
+.config{
+  font:8.5px/1.05 Arial,sans-serif;
+  color:var(--brown);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:clip;
+}
+
+.cell[data-cat="alkali"]{background:#E8D5D4}
+.cell[data-cat="alkaline"]{background:#E9DCC6}
+.cell[data-cat="transition"]{background:#DCE8D9}
+.cell[data-cat="post"]{background:#D9E5EB}
+.cell[data-cat="metalloid"]{background:#E8E6C9}
+.cell[data-cat="nonmetal"]{background:#D9E8E7}
+.cell[data-cat="halogen"]{background:#E4DDEF}
+.cell[data-cat="noble"]{background:#E8DDE8}
+.cell[data-cat="lanth"]{background:#EAD8C2}
+.cell[data-cat="act"]{background:#EBD8E0}
+
+.series-label{
+  grid-column:1 / 4;
+  align-self:stretch;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#DCE8D9;
+  color:var(--forest);
+  border-radius:6px;
+  padding:0 12px;
+  font:700 13px Arial,sans-serif;
+  letter-spacing:.03em;
+  white-space:nowrap;
+}
+
+.note{
+  font:13px/1.5 Arial,sans-serif;
+  color:#7b756b;
+  text-align:center;
+  margin:10px 0 6px;
+}
+.pdf-link-wrap{
+  margin-top:8px;
+  text-align:center;
+  font-family:Arial,sans-serif;
+}
+.pdf-download{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:7px 16px;
+  background:#e6f3f2;
+  border:1px solid #78AFAC;
+  border-radius:18px;
+  color:#338877;
+  text-decoration:none;
+  font-size:14px;
+  font-weight:bold;
+  transition:all .2s ease;
+}
+.pdf-download:hover{
+  background:#d4ecea;
+  color:#006633;
+  transform:translateY(-1px);
+}
+
+/* ===== HOVER TIP ===== */
+.hover-tip{
+  position:fixed;
+  z-index:20;
+  display:none;
+  pointer-events:none;
+  background:#fffdf8;
+  border:1px solid #d9d2c4;
+  border-radius:9px;
+  padding:8px 11px;
+  box-shadow:0 5px 18px rgba(38,56,45,.15);
+  color:#4d5b50;
+  font:12px/1.5 Arial,sans-serif;
+  white-space:nowrap;
+}
+.hover-tip strong{color:var(--forest)}
+
+/* ===== POPUP ===== */
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(30,48,43,.35);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  z-index:30;
+}
+.overlay.show{display:flex}
+.popup{
+  position:relative;
+  width:min(480px,100%);
+  max-height:90vh;
+  overflow:auto;
+  border-radius:18px;
+  background:#fff;
+  padding:24px;
+  box-shadow:0 14px 50px rgba(23,37,29,.22);
+  border:1px solid #e8e4dc;
+  font-family:Arial,sans-serif;
+}
+.close{
+  position:absolute;
+  right:13px;
+  top:10px;
+  border:0;
+  background:transparent;
+  color:#6f786f;
+  font-size:26px;
+  cursor:pointer;
+}
+.pop-head{
+  display:flex;
+  align-items:center;
+  gap:15px;
+  margin-bottom:15px;
+}
+.pop-symbol{
+  width:76px;
+  height:76px;
+  border-radius:15px;
+  display:grid;
+  place-items:center;
+  font:46px Georgia,serif;
+  color:var(--forest);
+  flex:none;
+}
+.pop-meta small{
+  display:block;
+  color:var(--brown);
+  font:12px Arial,sans-serif;
+}
+.pop-meta h2{
+  margin:4px 0;
+  color:var(--orange);
+  font:25px Arial,sans-serif;
+}
+.pop-meta p{
+  margin:0;
+  color:#8a7a68;
+  font:14px Arial,sans-serif;
+}
+.tag{
+  display:inline-block;
+  background:#edf1eb;
+  color:#506a55;
+  border-radius:20px;
+  padding:4px 9px;
+  font:11px Arial,sans-serif;
+  margin-top:8px;
+}
+.facts{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
+  margin-top:14px;
+}
+.fact{
+  background:#f7f5f0;
+  border-radius:9px;
+  padding:9px;
+}
+.fact b{
+  display:block;
+  font:10px Arial,sans-serif;
+  color:#8c806f;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+}
+.fact span{
+  font:13px Arial,sans-serif;
+  color:#45564a;
+}
+.pop-info{
+  font:14px/1.6 Arial,sans-serif;
+  color:#4f5d52;
+}
+.pop-info h3{
+  font:15px Arial,sans-serif;
+  color:var(--forest);
+  margin:16px 0 6px;
+}
+.compound-list{
+  margin:4px 0 0;
+  padding-left:18px;
+}
+.compound-list li{
+  margin-bottom:4px;
+}
+.compound-formula{
+  font-weight:700;
+  color:var(--forest);
+}
+
+/* ===== FOOTER (from pie36YT.html) ===== */
+.olisoft-footer{
+  margin-top:14px;
+  margin-bottom:10px;
+  font-size:12px;
+  color:#78AFAC;
+  font-family:Cambria,serif;
+  font-style:italic;
+  text-align:center;
+}
+
+@media(max-width:600px){
+  .main-title{font-size:26px}
+  .main-title img{width:68px}
+  .main-wrapper{padding:16px 12px}
+}
+@media print{
+  body{padding:0;background:#fff}
+  .main-title,.link-grouph,.pdf-link-wrap,.olisoft-footer,.overlay{display:none!important}
+  .main-wrapper{border:0;box-shadow:none;padding:0;max-width:none}
+  .table-wrap{overflow:visible;padding:34px 8px 8px 34px}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<div class="main-title">
+  <img src="images/ytmath_logo.png" alt="YarnTale Logo" onerror="this.style.display='none'">
+  YarnTale Math Playground
+</div>
+
+<!-- ===== NAV MENU ===== -->
+<div class="link-grouph">
+  <a class="link-buttonh" href="https://studioyarntale.github.io/yt/" target="_blank">🏡YarnTale</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math1/" target="_blank">🧮Math Playground</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math1/storytime/" target="_blank">📖Story Time</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math1/storytime/mathmap_en.html" target="_blank">🎓Math School</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math1/quiz/" target="_blank">❓Questions and Quizzes</a>
+</div>
+
+<!-- ===== MAIN FRAME ===== -->
+<div class="main-wrapper">
+  <div class="content-area">
+    <div class="table-wrap">
+      <div class="periodic" id="periodic" aria-label="Interactive Mendeleev's periodic table">
+        <div class="inner-title">
+          <h1>Mendeleev’s Periodic Table of the Elements</h1>
+          <!--<p>A little universe of elements · YarnTale</p>-->
+        </div>
+      </div>
+    </div>
+
+    <p class="note">Select a highlighted element to explore its exact atomic mass, properties, and common compounds. Rare or short-lived elements are shown for completeness.</p>
+    <div class="pdf-link-wrap">
+      <a class="pdf-download" href="periodic.pdf" download>📄 Download PDF (periodic.pdf)</a>
+    </div>
+  </div>
+</div>
+
+<div class="olisoft-footer">2026 © OliSoft — YarnTale Math Playground</div>
+
+<div class="hover-tip" id="hoverTip"></div>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="popTitle">
+  <section class="popup">
+    <button class="close" id="close" aria-label="Close">×</button>
+    <div id="popupContent"></div>
+  </section>
+</div>
+
+<script>
+const rows = [
+// [number, symbol, name, massDisplay, category, period, group, config, interactive]
+[1,'H','Hydrogen','1.0080','nonmetal',1,1,'1s¹',1],[2,'He','Helium','4.0026','noble',1,18,'1s²',1],
+[3,'Li','Lithium','6.9400','alkali',2,1,'[He] 2s¹',1],[4,'Be','Beryllium','9.0122','alkaline',2,2,'[He] 2s²',1],[5,'B','Boron','10.8100','metalloid',2,13,'[He] 2s² 2p¹',1],[6,'C','Carbon','12.0110','nonmetal',2,14,'[He] 2s² 2p²',1],[7,'N','Nitrogen','14.0070','nonmetal',2,15,'[He] 2s² 2p³',1],[8,'O','Oxygen','15.9990','nonmetal',2,16,'[He] 2s² 2p⁴',1],[9,'F','Fluorine','18.9984','halogen',2,17,'[He] 2s² 2p⁵',1],[10,'Ne','Neon','20.1797','noble',2,18,'[He] 2s² 2p⁶',1],
+[11,'Na','Sodium','22.9898','alkali',3,1,'[Ne] 3s¹',1],[12,'Mg','Magnesium','24.3050','alkaline',3,2,'[Ne] 3s²',1],[13,'Al','Aluminium','26.9815','post',3,13,'[Ne] 3s² 3p¹',1],[14,'Si','Silicon','28.0850','metalloid',3,14,'[Ne] 3s² 3p²',1],[15,'P','Phosphorus','30.9738','nonmetal',3,15,'[Ne] 3s² 3p³',1],[16,'S','Sulfur','32.0600','nonmetal',3,16,'[Ne] 3s² 3p⁴',1],[17,'Cl','Chlorine','35.4500','halogen',3,17,'[Ne] 3s² 3p⁵',1],[18,'Ar','Argon','39.9480','noble',3,18,'[Ne] 3s² 3p⁶',1],
+[19,'K','Potassium','39.0983','alkali',4,1,'[Ar] 4s¹',1],[20,'Ca','Calcium','40.0780','alkaline',4,2,'[Ar] 4s²',1],[21,'Sc','Scandium','44.9559','transition',4,3,'[Ar] 3d¹ 4s²',1],[22,'Ti','Titanium','47.8670','transition',4,4,'[Ar] 3d² 4s²',1],[23,'V','Vanadium','50.9415','transition',4,5,'[Ar] 3d³ 4s²',1],[24,'Cr','Chromium','51.9961','transition',4,6,'[Ar] 3d⁵ 4s¹',1],[25,'Mn','Manganese','54.9380','transition',4,7,'[Ar] 3d⁵ 4s²',1],[26,'Fe','Iron','55.8450','transition',4,8,'[Ar] 3d⁶ 4s²',1],[27,'Co','Cobalt','58.9332','transition',4,9,'[Ar] 3d⁷ 4s²',1],[28,'Ni','Nickel','58.6934','transition',4,10,'[Ar] 3d⁸ 4s²',1],[29,'Cu','Copper','63.5460','transition',4,11,'[Ar] 3d¹⁰ 4s¹',1],[30,'Zn','Zinc','65.3800','transition',4,12,'[Ar] 3d¹⁰ 4s²',1],[31,'Ga','Gallium','69.7230','post',4,13,'[Ar] 3d¹⁰ 4s² 4p¹',1],[32,'Ge','Germanium','72.6300','metalloid',4,14,'[Ar] 3d¹⁰ 4s² 4p²',1],[33,'As','Arsenic','74.9216','metalloid',4,15,'[Ar] 3d¹⁰ 4s² 4p³',1],[34,'Se','Selenium','78.9710','nonmetal',4,16,'[Ar] 3d¹⁰ 4s² 4p⁴',1],[35,'Br','Bromine','79.9040','halogen',4,17,'[Ar] 3d¹⁰ 4s² 4p⁵',1],[36,'Kr','Krypton','83.7980','noble',4,18,'[Ar] 3d¹⁰ 4s² 4p⁶',1],
+[37,'Rb','Rubidium','85.4678','alkali',5,1,'[Kr] 5s¹',1],[38,'Sr','Strontium','87.6200','alkaline',5,2,'[Kr] 5s²',1],[39,'Y','Yttrium','88.9058','transition',5,3,'[Kr] 4d¹ 5s²',1],[40,'Zr','Zirconium','91.2240','transition',5,4,'[Kr] 4d² 5s²',1],[41,'Nb','Niobium','92.9064','transition',5,5,'[Kr] 4d⁴ 5s¹',0],[42,'Mo','Molybdenum','95.95','transition',5,6,'[Kr] 4d⁵ 5s¹',0],[43,'Tc','Technetium','[98]','transition',5,7,'[Kr] 4d⁵ 5s²',0],[44,'Ru','Ruthenium','101.07','transition',5,8,'[Kr] 4d⁷ 5s¹',0],[45,'Rh','Rhodium','102.91','transition',5,9,'[Kr] 4d⁸ 5s¹',0],[46,'Pd','Palladium','106.42','transition',5,10,'[Kr] 4d¹⁰',0],[47,'Ag','Silver','107.8682','transition',5,11,'[Kr] 4d¹⁰ 5s¹',1],[48,'Cd','Cadmium','112.41','transition',5,12,'[Kr] 4d¹⁰ 5s²',0],[49,'In','Indium','114.82','post',5,13,'[Kr] 4d¹⁰ 5s² 5p¹',0],[50,'Sn','Tin','118.7100','post',5,14,'[Kr] 4d¹⁰ 5s² 5p²',1],[51,'Sb','Antimony','121.76','metalloid',5,15,'[Kr] 4d¹⁰ 5s² 5p³',0],[52,'Te','Tellurium','127.60','metalloid',5,16,'[Kr] 4d¹⁰ 5s² 5p⁴',0],[53,'I','Iodine','126.9045','halogen',5,17,'[Kr] 4d¹⁰ 5s² 5p⁵',1],[54,'Xe','Xenon','131.2930','noble',5,18,'[Kr] 4d¹⁰ 5s² 5p⁶',1],
+[55,'Cs','Caesium','132.9055','alkali',6,1,'[Xe] 6s¹',1],[56,'Ba','Barium','137.33','alkaline',6,2,'[Xe] 6s²',0],[57,'La','Lanthanum','138.91','lanth',8,4,'[Xe] 5d¹ 6s²',0],[58,'Ce','Cerium','140.12','lanth',8,5,'[Xe] 4f¹ 5d¹ 6s²',0],[59,'Pr','Praseodymium','140.91','lanth',8,6,'[Xe] 4f³ 6s²',0],[60,'Nd','Neodymium','144.24','lanth',8,7,'[Xe] 4f⁴ 6s²',0],[61,'Pm','Promethium','[145]','lanth',8,8,'[Xe] 4f⁵ 6s²',0],[62,'Sm','Samarium','150.36','lanth',8,9,'[Xe] 4f⁶ 6s²',0],[63,'Eu','Europium','151.96','lanth',8,10,'[Xe] 4f⁷ 6s²',0],[64,'Gd','Gadolinium','157.25','lanth',8,11,'[Xe] 4f⁷ 5d¹ 6s²',0],[65,'Tb','Terbium','158.93','lanth',8,12,'[Xe] 4f⁹ 6s²',0],[66,'Dy','Dysprosium','162.50','lanth',8,13,'[Xe] 4f¹⁰ 6s²',0],[67,'Ho','Holmium','164.93','lanth',8,14,'[Xe] 4f¹¹ 6s²',0],[68,'Er','Erbium','167.26','lanth',8,15,'[Xe] 4f¹² 6s²',0],[69,'Tm','Thulium','168.93','lanth',8,16,'[Xe] 4f¹³ 6s²',0],[70,'Yb','Ytterbium','173.05','lanth',8,17,'[Xe] 4f¹⁴ 6s²',0],[71,'Lu','Lutetium','174.97','lanth',8,18,'[Xe] 4f¹⁴ 5d¹ 6s²',0],
+[72,'Hf','Hafnium','178.49','transition',6,4,'[Xe] 4f¹⁴ 5d² 6s²',0],[73,'Ta','Tantalum','180.95','transition',6,5,'[Xe] 4f¹⁴ 5d³ 6s²',0],[74,'W','Tungsten','183.84','transition',6,6,'[Xe] 4f¹⁴ 5d⁴ 6s²',0],[75,'Re','Rhenium','186.21','transition',6,7,'[Xe] 4f¹⁴ 5d⁵ 6s²',0],[76,'Os','Osmium','190.23','transition',6,8,'[Xe] 4f¹⁴ 5d⁶ 6s²',0],[77,'Ir','Iridium','192.22','transition',6,9,'[Xe] 4f¹⁴ 5d⁷ 6s²',0],[78,'Pt','Platinum','195.0840','transition',6,10,'[Xe] 4f¹⁴ 5d⁹ 6s¹',1],[79,'Au','Gold','196.9666','transition',6,11,'[Xe] 4f¹⁴ 5d¹⁰ 6s¹',1],[80,'Hg','Mercury','200.5920','transition',6,12,'[Xe] 4f¹⁴ 5d¹⁰ 6s²',1],[81,'Tl','Thallium','204.38','post',6,13,'[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p¹',0],[82,'Pb','Lead','207.2000','post',6,14,'[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p²',1],[83,'Bi','Bismuth','208.98','post',6,15,'[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p³',0],[84,'Po','Polonium','[209]','post',6,16,'[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁴',0],[85,'At','Astatine','[210]','halogen',6,17,'[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁵',0],[86,'Rn','Radon','[222]','noble',6,18,'[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁶',0],
+[87,'Fr','Francium','[223]','alkali',7,1,'[Rn] 7s¹',0],[88,'Ra','Radium','[226]','alkaline',7,2,'[Rn] 7s²',0],[89,'Ac','Actinium','[227]','act',9,4,'[Rn] 6d¹ 7s²',0],[90,'Th','Thorium','232.04','act',9,5,'[Rn] 6d² 7s²',0],[91,'Pa','Protactinium','231.04','act',9,6,'[Rn] 5f² 6d¹ 7s²',0],[92,'U','Uranium','238.03','act',9,7,'[Rn] 5f³ 6d¹ 7s²',0],[93,'Np','Neptunium','[237]','act',9,8,'[Rn] 5f⁴ 6d¹ 7s²',0],[94,'Pu','Plutonium','[244]','act',9,9,'[Rn] 5f⁶ 7s²',0],[95,'Am','Americium','[243]','act',9,10,'[Rn] 5f⁷ 7s²',0],[96,'Cm','Curium','[247]','act',9,11,'[Rn] 5f⁷ 6d¹ 7s²',0],[97,'Bk','Berkelium','[247]','act',9,12,'[Rn] 5f⁹ 7s²',0],[98,'Cf','Californium','[251]','act',9,13,'[Rn] 5f¹⁰ 7s²',0],[99,'Es','Einsteinium','[252]','act',9,14,'[Rn] 5f¹¹ 7s²',0],[100,'Fm','Fermium','[257]','act',9,15,'[Rn] 5f¹² 7s²',0],[101,'Md','Mendelevium','[258]','act',9,16,'[Rn] 5f¹³ 7s²',0],[102,'No','Nobelium','[259]','act',9,17,'[Rn] 5f¹⁴ 7s²',0],[103,'Lr','Lawrencium','[266]','act',9,18,'[Rn] 5f¹⁴ 7s² 7p¹',0],
+[104,'Rf','Rutherfordium','[267]','transition',7,4,'[Rn] 5f¹⁴ 6d² 7s²',0],[105,'Db','Dubnium','[268]','transition',7,5,'[Rn] 5f¹⁴ 6d³ 7s²',0],[106,'Sg','Seaborgium','[269]','transition',7,6,'[Rn] 5f¹⁴ 6d⁴ 7s²',0],[107,'Bh','Bohrium','[270]','transition',7,7,'[Rn] 5f¹⁴ 6d⁵ 7s²',0],[108,'Hs','Hassium','[277]','transition',7,8,'[Rn] 5f¹⁴ 6d⁶ 7s²',0],[109,'Mt','Meitnerium','[278]','transition',7,9,'[Rn] 5f¹⁴ 6d⁷ 7s²',0],[110,'Ds','Darmstadtium','[281]','transition',7,10,'[Rn] 5f¹⁴ 6d⁸ 7s²',0],[111,'Rg','Roentgenium','[282]','transition',7,11,'[Rn] 5f¹⁴ 6d⁹ 7s²',0],[112,'Cn','Copernicium','[285]','transition',7,12,'[Rn] 5f¹⁴ 6d¹⁰ 7s²',0],[113,'Nh','Nihonium','[286]','post',7,13,'[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p¹',0],[114,'Fl','Flerovium','[289]','post',7,14,'[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p²',0],[115,'Mc','Moscovium','[290]','post',7,15,'[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p³',0],[116,'Lv','Livermorium','[293]','post',7,16,'[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁴',0],[117,'Ts','Tennessine','[294]','halogen',7,17,'[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁵',0],[118,'Og','Oganesson','[294]','noble',7,18,'[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁶',0]
+];
+
+const details = {
+H:{type:'Non-metal · non-toxic gas',state:'Gas',exactMass:'1.0080 u',density:'0.0899 g/L (0 °C)',melt:'−259.16 °C',boil:'−252.87 °C',nature:'The most abundant element in the universe. On Earth it occurs mainly in water and in compounds such as hydrocarbons.',shells:'1',oxidation:'+1, −1',uses:'Water, fuels, ammonia production and many biological molecules.',compounds:[['H₂O','water'],['HCl','hydrochloric acid'],['NH₃','ammonia'],['CH₄','methane']]},
+He:{type:'Noble gas',state:'Gas',exactMass:'4.0026 u',density:'0.1786 g/L (0 °C)',melt:'−272.2 °C (under pressure)',boil:'−268.93 °C',nature:'Found in natural gas deposits and produced by radioactive decay in rocks. It is very scarce in Earth’s atmosphere.',shells:'2',oxidation:'0',uses:'Cryogenics, leak detection, balloons and protective atmospheres.',compounds:[]},
+Li:{type:'Alkali metal',state:'Solid',exactMass:'6.9400 u',density:'0.534 g/cm³',melt:'180.5 °C',boil:'1342 °C',nature:'Occurs in minerals and saline brines; never found as a free metal in nature.',shells:'2, 1',oxidation:'+1',uses:'Rechargeable batteries, specialist glass and lightweight alloys.',compounds:[['Li₂CO₃','lithium carbonate'],['LiOH','lithium hydroxide'],['LiCl','lithium chloride']]},
+Be:{type:'Alkaline-earth metal',state:'Solid',exactMass:'9.0122 u',density:'1.85 g/cm³',melt:'1287 °C',boil:'2469 °C',nature:'Occurs in minerals such as beryl. Its dust and compounds are toxic.',shells:'2, 2',oxidation:'+2',uses:'Specialist aerospace alloys and X-ray windows; handled under strict controls.',compounds:[['BeO','beryllium oxide'],['BeCl₂','beryllium chloride']]},
+C:{type:'Non-metal',state:'Solid',exactMass:'12.0110 u',density:'2.267 g/cm³ (graphite)',melt:'Sublimes at ~3642 °C (1 atm)',boil:'—',nature:'Occurs in living organisms, carbon dioxide, carbonate rocks, coal, graphite and diamond.',shells:'2, 4',oxidation:'−4 to +4',uses:'The chemical basis of life; graphite, diamond, fuels, polymers and carbon materials.',compounds:[['CO₂','carbon dioxide'],['CO','carbon monoxide'],['CH₄','methane'],['CaCO₃','calcium carbonate']]},
+N:{type:'Non-metal',state:'Gas',exactMass:'14.0070 u',density:'1.251 g/L (0 °C)',melt:'−210.0 °C',boil:'−195.8 °C',nature:'Makes up about 78% of Earth’s atmosphere; also occurs in proteins, nitrates and other compounds.',shells:'2, 5',oxidation:'−3 to +5',uses:'Fertilisers, inert atmospheres and liquid-nitrogen cooling.',compounds:[['NH₃','ammonia'],['HNO₃','nitric acid'],['NO₂','nitrogen dioxide']]},
+O:{type:'Non-metal',state:'Gas',exactMass:'15.9990 u',density:'1.429 g/L (0 °C)',melt:'−218.79 °C',boil:'−182.96 °C',nature:'About 21% of Earth’s atmosphere; abundant in water, minerals and living organisms.',shells:'2, 6',oxidation:'−2 (usually)',uses:'Respiration, medicine, steelmaking and water treatment.',compounds:[['H₂O','water'],['O₂','dioxygen'],['H₂O₂','hydrogen peroxide'],['CO₂','carbon dioxide']]},
+Na:{type:'Alkali metal',state:'Solid',exactMass:'22.9898 u',density:'0.968 g/cm³',melt:'97.79 °C',boil:'883 °C',nature:'Common in seawater and minerals such as halite (rock salt); never found free in nature.',shells:'2, 8, 1',oxidation:'+1',uses:'Sodium compounds are important in food, glass, chemicals and biology.',compounds:[['NaCl','sodium chloride (table salt)'],['NaOH','sodium hydroxide (caustic soda)'],['NaHCO₃','sodium bicarbonate (baking soda)']]},
+Mg:{type:'Alkaline-earth metal',state:'Solid',exactMass:'24.3050 u',density:'1.738 g/cm³',melt:'650 °C',boil:'1091 °C',nature:'Found in seawater and minerals including dolomite and magnesite; central to chlorophyll.',shells:'2, 8, 2',oxidation:'+2',uses:'Lightweight alloys, flares and essential biological compounds.',compounds:[['MgO','magnesium oxide'],['MgSO₄','magnesium sulfate (Epsom salt)'],['MgCl₂','magnesium chloride']]},
+Al:{type:'Post-transition metal',state:'Solid',exactMass:'26.9815 u',density:'2.70 g/cm³',melt:'660.32 °C',boil:'2519 °C',nature:'Very abundant in Earth’s crust, mainly in bauxite and aluminosilicate minerals.',shells:'2, 8, 3',oxidation:'+3',uses:'Aircraft, transport, packaging, construction and electrical applications.',compounds:[['Al₂O₃','aluminium oxide (alumina)'],['Al(OH)₃','aluminium hydroxide']]},
+Si:{type:'Metalloid',state:'Solid',exactMass:'28.0850 u',density:'2.329 g/cm³',melt:'1414 °C',boil:'3265 °C',nature:'A major component of sand, quartz and silicate minerals; abundant in Earth’s crust.',shells:'2, 8, 4',oxidation:'−4, +2, +4',uses:'Semiconductors, solar cells, glass and silicones.',compounds:[['SiO₂','silicon dioxide (quartz / silica)'],['SiC','silicon carbide']]},
+P:{type:'Non-metal',state:'Solid',exactMass:'30.9738 u',density:'1.82 g/cm³ (white)',melt:'44.1 °C (white)',boil:'280.5 °C (white)',nature:'Occurs in phosphate minerals and is essential in DNA, ATP, bones and teeth.',shells:'2, 8, 5',oxidation:'−3, +3, +5',uses:'Fertilisers, matches and biological molecules.',compounds:[['H₃PO₄','phosphoric acid'],['P₂O₅','phosphorus pentoxide']]},
+S:{type:'Non-metal',state:'Solid',exactMass:'32.0600 u',density:'2.07 g/cm³',melt:'115.2 °C',boil:'444.6 °C',nature:'Found near volcanic regions and in sulfide and sulfate minerals; also present in proteins.',shells:'2, 8, 6',oxidation:'−2, +4, +6',uses:'Sulfuric acid, fertilisers, rubber processing and pharmaceuticals.',compounds:[['H₂SO₄','sulfuric acid'],['SO₂','sulfur dioxide'],['H₂S','hydrogen sulfide']]},
+Cl:{type:'Halogen · non-metal',state:'Gas',exactMass:'35.4500 u',density:'3.2 g/L (0 °C)',melt:'−101.5 °C',boil:'−34.04 °C',nature:'Occurs as chloride salts, especially dissolved in seawater and in rock salt; not free in nature.',shells:'2, 8, 7',oxidation:'−1, +1, +3, +5, +7',uses:'Water disinfection and manufacture of many chemicals and polymers.',compounds:[['NaCl','sodium chloride'],['HCl','hydrochloric acid'],['NaClO','sodium hypochlorite']]},
+K:{type:'Alkali metal',state:'Solid',exactMass:'39.0983 u',density:'0.862 g/cm³',melt:'63.38 °C',boil:'759 °C',nature:'Occurs in minerals such as sylvite and in soils; essential in cells and never found free in nature.',shells:'2, 8, 8, 1',oxidation:'+1',uses:'Fertilisers and essential electrolyte in living organisms.',compounds:[['KCl','potassium chloride'],['KOH','potassium hydroxide'],['KNO₃','potassium nitrate']]},
+Ca:{type:'Alkaline-earth metal',state:'Solid',exactMass:'40.0780 u',density:'1.55 g/cm³',melt:'842 °C',boil:'1484 °C',nature:'Abundant in limestone, chalk, gypsum, shells, bones and teeth.',shells:'2, 8, 8, 2',oxidation:'+2',uses:'Cement, lime, metallurgy and biological structures.',compounds:[['CaCO₃','calcium carbonate (chalk / limestone)'],['CaO','calcium oxide (quicklime)'],['Ca(OH)₂','calcium hydroxide']]},
+Fe:{type:'Transition metal',state:'Solid',exactMass:'55.8450 u',density:'7.874 g/cm³',melt:'1538 °C',boil:'2862 °C',nature:'One of the most abundant elements in Earth’s core; in the crust it occurs in ores such as hematite and magnetite.',shells:'2, 8, 14, 2',oxidation:'+2, +3 (common)',uses:'Steel and construction; iron is also essential in haemoglobin.',compounds:[['Fe₂O₃','iron(III) oxide (rust / hematite)'],['Fe₃O₄','magnetite'],['FeSO₄','iron(II) sulfate']]},
+Cu:{type:'Transition metal',state:'Solid',exactMass:'63.5460 u',density:'8.96 g/cm³',melt:'1084.62 °C',boil:'2562 °C',nature:'Occurs in copper ores and, sometimes, as native copper.',shells:'2, 8, 18, 1',oxidation:'+1, +2',uses:'Electrical wiring, plumbing, alloys and heat exchangers.',compounds:[['CuSO₄','copper(II) sulfate'],['CuO','copper(II) oxide']]},
+Zn:{type:'Transition metal',state:'Solid',exactMass:'65.3800 u',density:'7.14 g/cm³',melt:'419.5 °C',boil:'907 °C',nature:'Obtained mainly from sphalerite (zinc sulfide) ores.',shells:'2, 8, 18, 2',oxidation:'+2',uses:'Galvanising steel, brass, batteries and biological enzymes.',compounds:[['ZnO','zinc oxide'],['ZnSO₄','zinc sulfate']]},
+Ag:{type:'Transition metal',state:'Solid',exactMass:'107.8682 u',density:'10.49 g/cm³',melt:'961.78 °C',boil:'2162 °C',nature:'Occurs in ores and occasionally as native silver.',shells:'2, 8, 18, 18, 1',oxidation:'+1 (common)',uses:'Jewellery, electronics, mirrors and specialist antimicrobial applications.',compounds:[['AgNO₃','silver nitrate'],['AgCl','silver chloride']]},
+Sn:{type:'Post-transition metal',state:'Solid',exactMass:'118.7100 u',density:'7.31 g/cm³ (white)',melt:'231.93 °C',boil:'2602 °C',nature:'Extracted mainly from cassiterite (tin oxide).',shells:'2, 8, 18, 18, 4',oxidation:'+2, +4',uses:'Solder, tinplate and bronze.',compounds:[['SnO₂','tin(IV) oxide'],['SnCl₂','tin(II) chloride']]},
+I:{type:'Halogen · non-metal',state:'Solid',exactMass:'126.9045 u',density:'4.93 g/cm³',melt:'113.7 °C',boil:'184.3 °C',nature:'Occurs as iodide and iodate in seawater, brines and minerals; concentrated in some seaweeds.',shells:'2, 8, 18, 18, 7',oxidation:'−1, +1, +5, +7',uses:'Iodised salt, antiseptics and thyroid hormones.',compounds:[['KI','potassium iodide'],['NaI','sodium iodide']]},
+Au:{type:'Transition metal',state:'Solid',exactMass:'196.9666 u',density:'19.32 g/cm³',melt:'1064.18 °C',boil:'2856 °C',nature:'Occurs in native form in veins and alluvial deposits.',shells:'2, 8, 18, 32, 18, 1',oxidation:'+1, +3',uses:'Jewellery, electronics, dentistry and investment.',compounds:[['AuCl₃','gold(III) chloride']]},
+Hg:{type:'Transition metal',state:'Liquid',exactMass:'200.5920 u',density:'13.53 g/cm³',melt:'−38.83 °C',boil:'356.73 °C',nature:'Occurs mainly in cinnabar (mercury sulfide) ore. Mercury and many of its compounds are toxic.',shells:'2, 8, 18, 32, 18, 2',oxidation:'+1, +2',uses:'Historically used in instruments; use is now restricted because of toxicity.',compounds:[['HgS','mercury(II) sulfide (cinnabar)'],['HgCl₂','mercury(II) chloride']]},
+Pb:{type:'Post-transition metal',state:'Solid',exactMass:'207.2000 u',density:'11.34 g/cm³',melt:'327.46 °C',boil:'1749 °C',nature:'Occurs in galena (lead sulfide) and other ores. Lead is toxic and accumulates in the body.',shells:'2, 8, 18, 32, 18, 4',oxidation:'+2, +4',uses:'Lead-acid batteries and radiation shielding; many uses are restricted.',compounds:[['PbO','lead(II) oxide'],['PbS','lead(II) sulfide (galena)'],['PbSO₄','lead(II) sulfate']]},
+Pt:{type:'Transition metal',state:'Solid',exactMass:'195.0840 u',density:'21.45 g/cm³',melt:'1768.3 °C',boil:'3825 °C',nature:'Occurs in native platinum and in nickel-copper ores.',shells:'2, 8, 18, 32, 17, 1',oxidation:'+2, +4',uses:'Catalytic converters, laboratory equipment, jewellery and catalysts.',compounds:[['PtCl₂','platinum(II) chloride'],['H₂PtCl₆','chloroplatinic acid']]}
+};
+
+const cats = [
+  ['alkali','Alkali metals'],['alkaline','Alkaline-earth metals'],
+  ['transition','Transition metals'],['post','Post-transition metals'],
+  ['metalloid','Metalloids'],['nonmetal','Other non-metals'],
+  ['halogen','Halogens'],['noble','Noble gases'],
+  ['lanth','Lanthanides'],['act','Actinides']
+];
+const colors = {
+  alkali:'#E8D5D4',alkaline:'#E9DCC6',transition:'#DCE8D9',post:'#D9E5EB',
+  metalloid:'#E8E6C9',nonmetal:'#D9E8E7',halogen:'#E4DDEF',noble:'#E8DDE8',
+  lanth:'#EAD8C2',act:'#EBD8E0'
+};
+const catNames = {
+  alkali:'Alkali metal',alkaline:'Alkaline-earth metal',transition:'Transition metal',
+  post:'Post-transition metal',metalloid:'Metalloid',nonmetal:'Non-metal',
+  halogen:'Halogen',noble:'Noble gas',lanth:'Lanthanide',act:'Actinide'
+};
+
+const root = document.getElementById('periodic');
+const tip = document.getElementById('hoverTip');
+
+function cellMass(m){
+  const v = Number(m);
+  return Number.isFinite(v) ? v.toFixed(2) : m;
+}
+function exactMassDisplay(m){
+  const v = Number(m);
+  return Number.isFinite(v) ? v.toFixed(4) : m;
+}
+function outerElectrons(config, period){
+  const sup = {'¹':1,'²':2,'³':3,'⁴':4,'⁵':5,'⁶':6,'⁷':7,'⁸':8,'⁹':9};
+  const terms = [...config.matchAll(/(\d)[spdf]([¹²³⁴⁵⁶⁷⁸⁹])/g)];
+  return terms.filter(t => Number(t[1]) === period).reduce((a,t) => a + sup[t[2]], 0);
+}
+
+// Axes
+const groups = document.createElement('div');
+groups.className = 'axis-groups';
+groups.setAttribute('aria-hidden','true');
+for(let g = 1; g <= 18; g++){
+  const x = document.createElement('span');
+  x.textContent = g;
+  groups.appendChild(x);
+}
+root.appendChild(groups);
+
+const periods = document.createElement('div');
+periods.className = 'axis-periods';
+periods.setAttribute('aria-hidden','true');
+['I','II','III','IV','V','VI','VII','','',''].forEach(v => {
+  const x = document.createElement('span');
+  x.textContent = v;
+  periods.appendChild(x);
+});
+root.appendChild(periods);
+
+// f-block labels
+[['Lanthanides',9],['Actinides',10]].forEach(([label,row]) => {
+  const tag = document.createElement('div');
+  tag.className = 'series-label';
+  tag.textContent = label;
+  tag.style.gridColumn = '1 / 4';
+  tag.style.gridRow = String(row);
+  root.appendChild(tag);
+});
+
+// Legend & cell key inside table
+const legend = document.createElement('div');
+legend.className = 'legend';
+legend.id = 'legend';
+cats.forEach(([key,label]) => {
+  const item = document.createElement('span');
+  const sw = document.createElement('i');
+  sw.className = 'swatch';
+  sw.style.background = colors[key];
+  item.appendChild(sw);
+  item.appendChild(document.createTextNode(label));
+  legend.appendChild(item);
+});
+root.appendChild(legend);
+
+const cellKey = document.createElement('div');
+cellKey.className = 'cell-key';
+cellKey.innerHTML = `<div class="labels"><span>Atomic number</span><span>Atomic mass</span><span>Symbol</span><span>Element name</span><span>Electron configuration</span></div><div class="sample"><div class="sample-top"><span class="sample-num">1</span><span>1.01</span></div><b>H</b><em>Hydrogen</em><span style="font-size:8px;color:#805A3F">1s¹</span></div>`;
+root.appendChild(cellKey);
+
+// Elements
+rows.forEach(e => {
+  const [n,sym,name,mass,cat,period,group,config,active] = e;
+  const truePeriod = period >= 8 ? (period === 8 ? 6 : 7) : period;
+  const cell = document.createElement('button');
+  cell.className = 'cell' + (active ? '' : ' disabled');
+  cell.type = 'button';
+  cell.dataset.cat = cat;
+  cell.style.gridColumn = group;
+  cell.style.gridRow = period >= 8 ? period + 1 : period;
+  cell.innerHTML = `<div class="top"><span class="num">${n}</span><span class="mass">${cellMass(mass)}</span></div><div class="symbol">${sym}</div><div class="name">${name}</div><div class="config">${config}</div>`;
+  const outer = outerElectrons(config, truePeriod);
+  const tipText = `<strong>Period ${truePeriod} · Group ${group}</strong><br>${truePeriod} electron shells · ${outer} outer-shell electron${outer === 1 ? '' : 's'}`;
+  cell.setAttribute('aria-label', `${name}, atomic number ${n}. Period ${truePeriod}, group ${group}.`);
+  cell.addEventListener('mouseenter', ev => { tip.innerHTML = tipText; tip.style.display = 'block'; positionTip(ev); });
+  cell.addEventListener('mousemove', positionTip);
+  cell.addEventListener('mouseleave', () => tip.style.display = 'none');
+  cell.addEventListener('focus', () => {
+    tip.innerHTML = tipText;
+    tip.style.display = 'block';
+    const r = cell.getBoundingClientRect();
+    tip.style.left = `${Math.min(r.left, innerWidth - tip.offsetWidth - 8)}px`;
+    tip.style.top = `${Math.max(8, r.top - tip.offsetHeight - 8)}px`;
+  });
+  cell.addEventListener('blur', () => tip.style.display = 'none');
+  if (active) cell.addEventListener('click', () => openElement(e));
+  else cell.title = 'Reference cell · detailed information not included yet';
+  root.appendChild(cell);
+});
+
+function positionTip(ev){
+  tip.style.left = `${Math.min(ev.clientX + 14, innerWidth - tip.offsetWidth - 8)}px`;
+  tip.style.top = `${Math.min(ev.clientY + 14, innerHeight - tip.offsetHeight - 8)}px`;
+}
+
+function openElement(e){
+  const [n,sym,name,mass,cat,period,group,config] = e;
+  const truePeriod = period >= 8 ? (period === 8 ? 6 : 7) : period;
+  const d = details[sym] || {
+    type: catNames[cat],
+    state: 'See reference data',
+    exactMass: exactMassDisplay(mass),
+    density: '—',
+    melt: '—',
+    boil: '—',
+    nature: 'A detailed natural-occurrence note has not yet been added for this element.',
+    shells: '—',
+    oxidation: '—',
+    uses: 'A detailed applications note has not yet been added.',
+    compounds: []
+  };
+  const compoundsHtml = (d.compounds && d.compounds.length)
+    ? `<h3><b>Common compounds</b></h3><ul class="compound-list">${d.compounds.map(([f,desc]) => `<li><span class="compound-formula">${f}</span> — ${desc}</li>`).join('')}</ul>`
+    : (cat === 'noble' ? `<h3>Common compounds</h3><p style="margin:0">Inert under ordinary conditions; forms practically no stable everyday compounds.</p>` : '');
+  const exactMassLabel = d.exactMass || exactMassDisplay(mass);
+
+  document.getElementById('popupContent').innerHTML = `
+    <div class="pop-head">
+      <div class="pop-symbol" style="background:${colors[cat]}">${sym}</div>
+      <div class="pop-meta">
+        <small>ATOMIC NUMBER ${n} · ATOMIC MASS ${exactMassLabel}</small>
+        <h2 id="popTitle">${name}</h2>
+        <p>${d.type}</p>
+        <span class="tag">${d.state}</span>
+      </div>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>Symbol</b><span>${sym}</span></div>
+      <div class="fact"><b>Name</b><span>${name}</span></div>
+      <div class="fact"><b>Period</b><span>${truePeriod}</span></div>
+      <div class="fact"><b>Group</b><span>${group}</span></div>
+      <div class="fact"><b>Exact atomic mass</b><span>${exactMassLabel}</span></div>
+      <div class="fact"><b>Density</b><span>${d.density}</span></div>
+      <div class="fact"><b>Melting point</b><span>${d.melt}</span></div>
+      <div class="fact"><b>Boiling point</b><span>${d.boil}</span></div>
+      <div class="fact"><b>Electron shells</b><span>${d.shells}</span></div>
+      <div class="fact"><b>Electron configuration</b><span>${config}</span></div>
+      <div class="fact" style="grid-column:1 / -1"><b>Common oxidation states</b><span>${d.oxidation}</span></div>
+    </div>
+    <div class="pop-info">
+      ${compoundsHtml}
+      <h3><b>Occurrence in nature</b></h3>
+      ${d.nature}
+      <h3><b>Uses and significance</b></h3>
+      ${d.uses}
+    </div>`;
+  document.getElementById('overlay').classList.add('show');
+}
+
+function closePopup(){
+  document.getElementById('overlay').classList.remove('show');
+}
+document.getElementById('close').addEventListener('click', closePopup);
+document.getElementById('overlay').addEventListener('click', e => {
+  if (e.target.id === 'overlay') closePopup();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closePopup();
+});
+</script>
+</body>
+</html>

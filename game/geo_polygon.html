@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<title>Regular n-gon — Interactive Geometry | YarnTale Math Playground © OliSoft 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Interactive 22x22 grid geometry card for exploring regular n-gons, inscribed and circumscribed circles, and limits.">
+<meta name="author" content="OliSoft">
+<link rel="stylesheet" href="math.css">
+<link rel="icon" type="image/png" href="images/ytmath_icon.png">
+
+<style>
+:root{
+  --page:#f9fdfd;
+  --board:#fff5d9;
+  --grid:#FECC76;
+  --grid-border:#65b7a7;
+  --frame:#39998d;
+  --ink:#267f79;
+  --text:#214744;
+  --accent:#ed6938;
+  --soft-bg:#e6f3f2;
+  --shape-fill:rgba(57, 153, 141, 0.25);
+  --shape-stroke:#267f79;
+}
+*{box-sizing:border-box}
+body{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  min-height:100vh;
+  margin:0;
+  padding:20px;
+  background:var(--page);
+  font-family:"Comic Sans MS",Cambria,Arial,sans-serif,cursive;
+  color:var(--text);
+}
+
+/* ===== HEADER (from YarnTale template) ===== */
+.main-title{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  font-size:34px;
+  font-weight:bold;
+  color:#78AFAC;
+  margin:10px;
+  text-align:center;
+}
+.main-title img{
+  width:90px;
+  margin:0;
+  margin-top:-10px;
+}
+
+/* ===== TOP HORIZONTAL MENU ===== */
+.link-grouph{
+  display:flex;
+  max-width:960px;
+  width:100%;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:center;
+  gap:10px;
+  margin:0;
+}
+.link-buttonh{
+  display:inline-block;
+  padding:5px 15px;
+  background:#e6f3f2;
+  border:1px solid #78AFAC;
+  border-radius:22px;
+  text-decoration:none;
+  font-size:16px;
+  color:#338877;
+  transition:all 0.2s ease;
+}
+.link-buttonh:hover{
+  background:#d4ecea;
+  border-color:#5a8d8a;
+  transform:translateY(-2px);
+  color:#006633;
+}
+
+/* ===== MAIN WRAPPER ===== */
+.main-wrapper{
+  max-width:1280px;
+  width:100%;
+  margin:14px auto 0;
+  background:#ffffff;
+  border:1px solid #78AFAC;
+  border-radius:25px;
+  padding:24px 26px 28px;
+  box-shadow:0 10px 30px rgba(120,175,172,0.15);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+/* ===== FOOTER ===== */
+.olisoft-footer{
+  margin-top:14px;
+  margin-bottom:10px;
+  font-size:12px;
+  color:#78AFAC;
+  font-family:Cambria,serif;
+  font-style:italic;
+  text-align:center;
+}
+
+/* ===== PAGE TITLE ===== */
+.card-header{
+  text-align:center;
+  margin-bottom:18px;
+  font-family:"Trebuchet MS",Arial,sans-serif;
+}
+.card-header h1{
+  margin:0 0 6px;
+  color:var(--ink);
+  font-size:clamp(1.75rem,3.6vw,2.4rem);
+  line-height:1.15;
+}
+.card-header .subtitle{
+  margin:0;
+  color:var(--accent);
+  font-size:clamp(0.95rem,2vw,1.15rem);
+}
+
+/* ===== 3-COLUMN LAYOUT ===== */
+.geo-layout{
+  display:grid;
+  grid-template-columns: minmax(220px, 1fr) minmax(360px, 600px) minmax(240px, 1fr);
+  gap:22px;
+  width:100%;
+  align-items:start;
+  font-family:"Trebuchet MS",Arial,sans-serif;
+}
+
+.info-panel{
+  background:#f4fbfa;
+  border:1.5px solid #c7e3df;
+  border-radius:20px;
+  padding:18px 18px 20px;
+  text-align:left;
+}
+.info-panel h2{
+  margin:0 0 10px;
+  color:var(--ink);
+  font-size:1.22rem;
+  border-bottom:1px solid #d4ebe7;
+  padding-bottom:6px;
+}
+.info-panel h3{
+  margin:14px 0 6px;
+  color:#338877;
+  font-size:1rem;
+}
+.info-panel p{
+  margin:0 0 8px;
+  font-size:0.93rem;
+  line-height:1.45;
+  color:#2b5450;
+}
+.info-panel ul{
+  margin:0;
+  padding-left:18px;
+  font-size:0.9rem;
+  line-height:1.48;
+  color:#2b5450;
+}
+.info-panel li{
+  margin-bottom:4px;
+}
+
+/* n input box */
+.n-control{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  background:#ffffff;
+  border:1.5px solid #78AFAC;
+  border-radius:14px;
+  padding:10px 12px;
+  margin-top:12px;
+}
+.n-control label{
+  font-weight:bold;
+  color:var(--ink);
+  font-size:0.95rem;
+}
+.n-control input[type="number"]{
+  width:78px;
+  padding:6px 8px;
+  font-size:1.1rem;
+  font-weight:bold;
+  text-align:center;
+  color:var(--text);
+  background:#f9fdfd;
+  border:1.5px solid var(--frame);
+  border-radius:10px;
+  outline:none;
+}
+.n-control input[type="number"]:focus{
+  border-color:var(--accent);
+  box-shadow:0 0 0 2px rgba(237,105,56,0.2);
+}
+
+/* Special-case live badge */
+.shape-badge{
+  margin-top:14px;
+  padding:10px 12px;
+  border-radius:14px;
+  background:#e6f3f2;
+  border:1.5px solid #78AFAC;
+  color:#214744;
+  font-size:0.9rem;
+  line-height:1.35;
+}
+.shape-badge strong{
+  display:block;
+  font-size:1rem;
+  color:var(--ink);
+  margin-bottom:2px;
+}
+.shape-badge.special{
+  background:#fff4df;
+  border-color:#e5a94e;
+}
+.shape-badge.special strong{
+  color:#c06614;
+}
+
+/* ===== CENTRE BOARD (22x22) ===== */
+.board-col{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  width:100%;
+}
+.frame{
+  width:100%;
+  padding:30px 32px;
+  border:6px solid var(--frame);
+  border-radius:28px;
+  background:#d8eee6;
+  box-shadow:0 2px 0 #cccccc, 0 12px 24px rgba(120,175,172,0.18);
+}
+.board-shell{
+  position:relative;
+  width:100%;
+  margin:0 auto;
+}
+.board{
+  position:relative;
+  width:100%;
+  aspect-ratio:1;
+  background-color:var(--board);
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size:4.5454545% 4.5454545%; /* 100 / 22 */
+  border:2px solid var(--grid-border);
+  overflow:visible;
+  touch-action:none;
+}
+#geoSvg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  overflow:visible;
+  display:block;
+  user-select:none;
+  -webkit-user-select:none;
+}
+
+.axis-label{
+  position:absolute;
+  color:#39998d;
+  font-weight:400;
+  font-size:clamp(8px, 1vw, 10px);
+  line-height:1;
+  pointer-events:none;
+  user-select:none;
+}
+.axis-bottom{
+  bottom:-18px;
+  left:calc(var(--pos) * 100% / 22);
+  transform:translateX(-50%);
+}
+.axis-left{
+  left:-20px;
+  top:calc((22 - var(--pos)) * 100% / 22);
+  transform:translateY(-50%);
+}
+
+/* Handles */
+.handle{
+  cursor:grab;
+  transition:r 0.12s ease;
+}
+.handle:active{
+  cursor:grabbing;
+}
+
+/* Controls below board */
+.controls{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:16px;
+}
+.controls button{
+  border:1.5px solid #72bdb2;
+  border-radius:999px;
+  padding:7px 14px;
+  background:#e7f5f1;
+  color:#258982;
+  font-family:"Trebuchet MS",Arial,sans-serif;
+  font-size:0.9rem;
+  font-weight:bold;
+  cursor:pointer;
+  transition:all 0.2s ease;
+}
+.controls button:hover{
+  background:#d4eee7;
+  transform:translateY(-1px);
+}
+.controls button.toggle-on{
+  background:#267f79;
+  color:#ffffff;
+  border-color:#267f79;
+}
+.hint-text{
+  margin-top:8px;
+  color:#5b7a75;
+  font-size:0.86rem;
+  text-align:center;
+}
+
+/* ===== RIGHT COLUMN (FORMULAS & LIVE CALC) ===== */
+.formula-box{
+  background:#ffffff;
+  border:1.5px solid #c7e3df;
+  border-radius:14px;
+  padding:10px 12px;
+  margin-bottom:10px;
+}
+.formula-title{
+  font-size:0.8rem;
+  text-transform:uppercase;
+  letter-spacing:0.04em;
+  color:#5d8b85;
+  margin-bottom:4px;
+}
+.formula-math{
+  font-size:1.08rem;
+  font-weight:bold;
+  color:var(--ink);
+}
+.formula-calc{
+  font-size:0.92rem;
+  color:#214744;
+  margin-top:4px;
+}
+.live-values{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  margin:8px 0 10px;
+}
+.val-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:5px 10px;
+  border-radius:10px;
+  background:#ffffff;
+  border:1px solid #d9ece9;
+  font-size:0.9rem;
+}
+.val-row span.label-R{ color:#ed6938; font-weight:bold; }
+.val-row span.label-r{ color:#267f79; font-weight:bold; }
+.val-row span.label-a{ color:#2b5450; font-weight:bold; }
+
+.ineq-box{
+  margin-top:10px;
+  padding:8px 10px;
+  border-radius:12px;
+  background:#fff4df;
+  border:1.5px solid #e5a94e;
+  font-size:0.88rem;
+  text-align:center;
+  color:#9d4f0e;
+  font-weight:bold;
+}
+
+.grownup-note{
+  margin-top:10px;
+  font-size:0.82rem;
+  color:#607d78;
+  font-style:italic;
+  line-height:1.38;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1080px){
+  .geo-layout{
+    grid-template-columns: 1fr;
+    max-width:620px;
+    margin:0 auto;
+  }
+  .board-col{ order:1; }
+  .info-right{ order:2; }
+  .info-left{ order:3; }
+}
+@media (max-width: 600px){
+  body{ padding:14px 10px 24px; }
+  .main-title{ font-size:26px; }
+  .main-title img{ width:68px; }
+  .main-wrapper{ padding:16px 12px; }
+  .frame{ padding:22px 22px 22px 24px; border-width:4px; border-radius:18px; }
+  .axis-bottom{ bottom:-15px; }
+  .axis-left{ left:-17px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<div class="main-title">
+  <img src="images/ytmath_logo.png" alt="YarnTale Logo" onerror="this.style.display='none'">
+  YarnTale Math Playground
+</div>
+
+<!-- ===== NAV MENU ===== -->
+<div class="link-grouph">
+  <a class="link-buttonh" href="https://studioyarntale.github.io/yt/" target="_blank">🏡YarnTale</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math1/" target="_blank">🧮Math Playground</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math1/storytime/" target="_blank">📖Story Time</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math1/storytime/mathmap_en.html" target="_blank">🎓Math School</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math1/quiz/" target="_blank">❓Questions and Quizzes</a>
+</div>
+
+<!-- ===== MAIN FRAME ===== -->
+<div class="main-wrapper">
+  <div class="card-header">
+    <h1 id="cardTitle">Regular n-gon &amp; Circles</h1>
+    <p class="subtitle" id="cardSubtitle">Drag vertex A along the horizontal axis to set R, and change n (3–90) to watch the polygon approach a circle!</p>
+  </div>
+
+  <div class="geo-layout">
+    <!-- LEFT COLUMN: DEFINITION, CONTROLS & PROPERTIES -->
+    <section class="info-panel info-left">
+      <h2>Definition</h2>
+      <p>A <strong>regular n-gon</strong> is a polygon with <em>n</em> equal sides and <em>n</em> equal angles. Every vertex lies on the <strong>circumscribed circle (R)</strong>, and every side touches the <strong>inscribed circle (r)</strong>.</p>
+
+      <div class="n-control">
+        <label for="inputN">Sides (n: 3–90)</label>
+        <input id="inputN" type="number" min="3" max="90" step="1" value="6">
+      </div>
+
+      <h3>Properties</h3>
+      <ul>
+        <li>Centre <strong>O(11;11)</strong> is fixed.</li>
+        <li>Point <strong>A</strong> moves horizontally right from <em>O</em>, setting <strong>R = OA</strong> (1 to 10).</li>
+        <li>Central angle: <strong id="valAngle">60.00°</strong></li>
+        <li>Apothem <strong>r</strong> is perpendicular to a side.</li>
+      </ul>
+
+      <div class="shape-badge special" id="shapeBadge">
+        <strong id="shapeBadgeTitle">Hexagon (n = 6)</strong>
+        <span id="shapeBadgeText">Each side equals the circumscribed radius R!</span>
+      </div>
+    </section>
+
+    <!-- CENTRE COLUMN: INTERACTIVE 22x22 GRID -->
+    <section class="board-col">
+      <div class="frame">
+        <div class="board-shell" id="boardShell">
+          <div class="axis-labels" id="axisLabels" aria-hidden="true"></div>
+          <div class="board" id="board" aria-label="22 by 22 interactive geometry grid">
+            <svg id="geoSvg" viewBox="0 0 22 22" preserveAspectRatio="none"></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button type="button" data-n="3">3</button>
+        <button type="button" data-n="4">4</button>
+        <button type="button" data-n="6">6 (Reset)</button>
+        <button type="button" data-n="12">12</button>
+        <button type="button" data-n="36">36</button>
+        <button type="button" data-n="90">90</button>
+        <button type="button" id="btnRays" class="toggle-on">Radial lines: ON</button>
+        <button type="button" id="btnApothem" class="toggle-on">Apothem r: ON</button>
+      </div>
+      <div class="hint-text">
+        Drag the <strong>orange handle A</strong> right or left to change radius <em>R</em>. Enter any integer <em>n</em> from <strong>3</strong> to <strong>90</strong>.
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: LIVE CALCULATIONS -->
+    <section class="info-panel info-right">
+      <h2>Measurements</h2>
+
+      <div class="live-values">
+        <div class="val-row">
+          <span class="label-R">Circumradius (R)</span>
+          <strong id="valR">7</strong>
+        </div>
+        <div class="val-row">
+          <span class="label-r">Inradius / Apothem (r)</span>
+          <strong id="valr">6.06</strong>
+        </div>
+        <div class="val-row">
+          <span class="label-a">Side length (a)</span>
+          <strong id="valA">7.00</strong>
+        </div>
+        <div class="val-row">
+          <span>Polygon perimeter (P)</span>
+          <strong id="valP">42.00</strong>
+        </div>
+      </div>
+
+      <div class="formula-box">
+        <div class="formula-title">Areas (S<sub>in</sub> ≤ S<sub>n</sub> ≤ S<sub>out</sub>)</div>
+        <div class="formula-calc">Inscribed circle (S<sub>in</sub> = πr²): <strong id="valSin">115.45</strong></div>
+        <div class="formula-calc">Polygon (S<sub>n</sub> = P·r / 2): <strong id="valSn">127.31</strong></div>
+        <div class="formula-calc">Circumscribed circle (S<sub>out</sub> = πR²): <strong id="valSout">153.94</strong></div>
+      </div>
+
+      <div class="formula-box">
+        <div class="formula-title">Circumferences</div>
+        <div class="formula-calc">Inscribed (C<sub>in</sub> = 2πr): <strong id="valCin">38.09</strong></div>
+        <div class="formula-calc">Circumscribed (C<sub>out</sub> = 2πR): <strong id="valCout">43.98</strong></div>
+      </div>
+
+      <div class="formula-box">
+        <div class="formula-title">Limit &amp; Difference</div>
+        <div class="formula-calc">ΔS = S<sub>out</sub> − S<sub>in</sub>: <strong id="valDeltaS">38.48</strong></div>
+        <div class="formula-calc">ΔC = C<sub>out</sub> − C<sub>in</sub>: <strong id="valDeltaC">5.89</strong></div>
+        <div class="formula-calc">Error ε<sub>n</sub> = (S<sub>out</sub> − S<sub>n</sub>) / S<sub>out</sub>: <strong id="valErr">17.30%</strong></div>
+      </div>
+
+      <div class="ineq-box" id="ineqBox">
+        115.45 ≤ 127.31 ≤ 153.94
+      </div>
+
+      <p class="grownup-note">
+        Watch how <strong>r → R</strong>, <strong>P → C<sub>out</sub></strong> and <strong>ε<sub>n</sub> → 0%</strong> as <em>n</em> grows toward 90!
+      </p>
+    </section>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<div class="olisoft-footer">2026 © OliSoft — YarnTale Math Playground</div>
+
+<script>
+(()=>{
+"use strict";
+
+/* =========================================================
+   CONFIG — Regular n-gon on a 22x22 grid
+   ========================================================= */
+const GRID = 22;          // 22x22 cells (usable 20x20 with 1-cell margin)
+const CX = 11;            // fixed centre O = (11, 11)
+const CY = 11;
+const MIN_N = 3;
+const MAX_N = 90;
+const MIN_R = 1;
+const MAX_R = 10;
+
+let state = {
+  n: 6,
+  R: 7,
+  showRays: true,
+  showApothem: true
+};
+
+const svg = document.getElementById("geoSvg");
+const board = document.getElementById("board");
+const axisLabels = document.getElementById("axisLabels");
+const inputN = document.getElementById("inputN");
+
+const valREl = document.getElementById("valR");
+const valrEl = document.getElementById("valr");
+const valAEl = document.getElementById("valA");
+const valPEl = document.getElementById("valP");
+const valAngleEl = document.getElementById("valAngle");
+const valSinEl = document.getElementById("valSin");
+const valSnEl = document.getElementById("valSn");
+const valSoutEl = document.getElementById("valSout");
+const valCinEl = document.getElementById("valCin");
+const valCoutEl = document.getElementById("valCout");
+const valDeltaSEl = document.getElementById("valDeltaS");
+const valDeltaCEl = document.getElementById("valDeltaC");
+const valErrEl = document.getElementById("valErr");
+const ineqBox = document.getElementById("ineqBox");
+
+const shapeBadge = document.getElementById("shapeBadge");
+const shapeBadgeTitle = document.getElementById("shapeBadgeTitle");
+const shapeBadgeText = document.getElementById("shapeBadgeText");
+
+const btnRays = document.getElementById("btnRays");
+const btnApothem = document.getElementById("btnApothem");
+
+const sx = x => x;
+const sy = y => GRID - y;
+
+function buildAxes(){
+  axisLabels.innerHTML = "";
+  for(let i = 0; i <= GRID; i++){
+    if(i % 2 !== 0 && i !== 11) continue; // keep labels clean on 22x22
+    const bx = document.createElement("span");
+    bx.className = "axis-label axis-bottom";
+    bx.style.setProperty("--pos", i);
+    bx.textContent = i;
+    axisLabels.appendChild(bx);
+
+    const ly = document.createElement("span");
+    ly.className = "axis-label axis-left";
+    ly.style.setProperty("--pos", i);
+    ly.textContent = i;
+    axisLabels.appendChild(ly);
+  }
+}
+
+function el(tag, attrs = {}){
+  const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for(const [k, v] of Object.entries(attrs)){
+    node.setAttribute(k, v);
+  }
+  return node;
+}
+
+function describePolygon(n){
+  const names = {
+    3:  ["Equilateral Triangle (n = 3)", "Only 3 sides — big gap between the two circles!"],
+    4:  ["Square (n = 4)", "All four corners touch the outer circle; sides touch the inner circle."],
+    5:  ["Pentagon (n = 5)", "Five equal sides with a 72° central angle."],
+    6:  ["Hexagon (n = 6)", "Each side equals the circumscribed radius R!"],
+    8:  ["Octagon (n = 8)", "Eight sides — a classic stop-sign shape."],
+    10: ["Decagon (n = 10)", "Ten equal sides with a 36° central angle."],
+    12: ["Dodecagon (n = 12)", "Like the 12 hours on a clock face (30° per step)."],
+    36: ["36-gon (n = 36)", "Central angle is 10° — getting very smooth!"],
+    90: ["90-gon (n = 90)", "Central angle is just 4° — visually almost a perfect circle!"]
+  };
+  return names[n] || [`Regular ${n}-gon`, `Central angle is ${(360 / n).toFixed(2)}°.`];
+}
+
+function clampN(val){
+  const num = parseInt(val, 10);
+  if(Number.isNaN(num)) return state.n;
+  return Math.max(MIN_N, Math.min(MAX_N, num));
+}
+
+function render(){
+  const { n, R, showRays, showApothem } = state;
+  const stepRad = (2 * Math.PI) / n;
+  const halfRad = Math.PI / n;
+
+  const r = R * Math.cos(halfRad);
+  const a = 2 * R * Math.sin(halfRad);
+  const P = n * a;
+  const Sn = (P * r) / 2;
+  const Sin = Math.PI * r * r;
+  const Sout = Math.PI * R * R;
+  const Cin = 2 * Math.PI * r;
+  const Cout = 2 * Math.PI * R;
+  const deltaS = Sout - Sin;
+  const deltaC = Cout - Cin;
+  const errPct = ((Sout - Sn) / Sout) * 100;
+
+  svg.innerHTML = "";
+
+  // 1) Circumscribed circle (dashed orange)
+  svg.appendChild(el("circle", {
+    cx: sx(CX), cy: sy(CY), r: R,
+    fill: "rgba(237, 105, 56, 0.05)",
+    stroke: "#ed6938",
+    "stroke-width": 0.11,
+    "stroke-dasharray": "0.38 0.25",
+    "pointer-events": "none"
+  }));
+
+  // 2) Polygon vertices (vertex 0 is always A = (CX + R, CY))
+  const pts = [];
+  for(let i = 0; i < n; i++){
+    const ang = i * stepRad;
+    pts.push({
+      x: CX + R * Math.cos(ang),
+      y: CY + R * Math.sin(ang)
+    });
+  }
+  const polyPoints = pts.map(p => `${sx(p.x)},${sy(p.y)}`).join(" ");
+
+  svg.appendChild(el("polygon", {
+    points: polyPoints,
+    fill: "rgba(57, 153, 141, 0.26)",
+    stroke: "#267f79",
+    "stroke-width": n > 36 ? 0.09 : 0.14,
+    "stroke-linejoin": "round",
+    "pointer-events": "none"
+  }));
+
+  // 3) Inscribed circle (dashed teal)
+  svg.appendChild(el("circle", {
+    cx: sx(CX), cy: sy(CY), r: r,
+    fill: "none",
+    stroke: "#267f79",
+    "stroke-width": 0.10,
+    "stroke-dasharray": "0.28 0.22",
+    "pointer-events": "none"
+  }));
+
+  // 4) Radial lines from O to every vertex
+  if(showRays){
+    const rayWidth = n > 36 ? 0.045 : 0.075;
+    const rayOpacity = n > 36 ? 0.42 : 0.65;
+    for(const p of pts){
+      svg.appendChild(el("line", {
+        x1: sx(CX), y1: sy(CY),
+        x2: sx(p.x), y2: sy(p.y),
+        stroke: "#39998d",
+        "stroke-width": rayWidth,
+        "stroke-opacity": rayOpacity,
+        "pointer-events": "none"
+      }));
+    }
+  }
+
+  // 5) Horizontal base radius OA (solid/stronger highlight)
+  svg.appendChild(el("line", {
+    x1: sx(CX), y1: sy(CY),
+    x2: sx(CX + R), y2: sy(CY),
+    stroke: "#ed6938",
+    "stroke-width": 0.14,
+    "pointer-events": "none"
+  }));
+
+  // 6) Apothem r (perpendicular from O to midpoint of side 0-1)
+  if(showApothem){
+    const mx = (pts[0].x + pts[1].x) / 2;
+    const my = (pts[0].y + pts[1].y) / 2;
+    svg.appendChild(el("line", {
+      x1: sx(CX), y1: sy(CY),
+      x2: sx(mx), y2: sy(my),
+      stroke: "#267f79",
+      "stroke-width": 0.14,
+      "stroke-dasharray": "0.24 0.16",
+      "pointer-events": "none"
+    }));
+    svg.appendChild(el("circle", {
+      cx: sx(mx), cy: sy(my), r: 0.18,
+      fill: "#267f79",
+      stroke: "#ffffff",
+      "stroke-width": 0.05,
+      "pointer-events": "none"
+    }));
+  }
+
+  function addLabel(text, x, y, anchor, fill, size = 0.68){
+    const t = el("text", {
+      x: sx(x),
+      y: sy(y),
+      "text-anchor": anchor,
+      fill,
+      "font-size": size,
+      "font-weight": "bold",
+      "paint-order": "stroke",
+      stroke: "#fff5d9",
+      "stroke-width": 0.2,
+      "stroke-linejoin": "round",
+      "pointer-events": "none"
+    });
+    t.textContent = text;
+    svg.appendChild(t);
+  }
+
+  addLabel(`R = ${R}`, CX + R / 2, CY - 0.85, "middle", "#c05222", 0.68);
+  addLabel("O", CX - 0.45, CY - 0.65, "end", "#214744", 0.65);
+  addLabel("A", CX + R + 0.55, CY - 0.2, "start", "#c05222", 0.68);
+
+  // 7) Fixed centre O(11;11)
+  svg.appendChild(el("circle", {
+    cx: sx(CX), cy: sy(CY), r: 0.24,
+    fill: "#267f79",
+    stroke: "#ffffff",
+    "stroke-width": 0.07
+  }));
+
+  // 8) Draggable horizontal vertex A (sets R)
+  svg.appendChild(el("circle", {
+    cx: sx(CX + R), cy: sy(CY), r: 0.44,
+    fill: "#ed6938",
+    stroke: "#ffffff",
+    "stroke-width": 0.1,
+    class: "handle",
+    "data-handle": "R"
+  }));
+
+  // 9) Live numbers
+  valREl.textContent = R;
+  valrEl.textContent = r.toFixed(2);
+  valAEl.textContent = a.toFixed(2);
+  valPEl.textContent = P.toFixed(2);
+  valAngleEl.textContent = `${(360 / n).toFixed(2)}°`;
+  valSinEl.textContent = Sin.toFixed(2);
+  valSnEl.textContent = Sn.toFixed(2);
+  valSoutEl.textContent = Sout.toFixed(2);
+  valCinEl.textContent = Cin.toFixed(2);
+  valCoutEl.textContent = Cout.toFixed(2);
+  valDeltaSEl.textContent = deltaS.toFixed(2);
+  valDeltaCEl.textContent = deltaC.toFixed(2);
+  valErrEl.textContent = `${errPct.toFixed(2)}%`;
+  ineqBox.textContent = `${Sin.toFixed(2)} ≤ ${Sn.toFixed(2)} ≤ ${Sout.toFixed(2)}`;
+
+  // 10) Badge
+  const [title, text] = describePolygon(n);
+  shapeBadgeTitle.textContent = title;
+  shapeBadgeText.textContent = text;
+  shapeBadge.classList.toggle("special", [3, 4, 6, 12, 36, 90].includes(n));
+}
+
+// Dragging handle A along horizontal ray
+let dragging = false;
+
+function clientToMath(ev){
+  const rect = board.getBoundingClientRect();
+  return {
+    x: (ev.clientX - rect.left) / rect.width * GRID,
+    y: GRID - (ev.clientY - rect.top) / rect.height * GRID
+  };
+}
+
+svg.addEventListener("pointerdown", ev => {
+  if(ev.target.getAttribute("data-handle") !== "R") return;
+  dragging = true;
+  svg.setPointerCapture(ev.pointerId);
+  ev.preventDefault();
+});
+
+svg.addEventListener("pointermove", ev => {
+  if(!dragging) return;
+  const p = clientToMath(ev);
+  const newR = Math.max(MIN_R, Math.min(MAX_R, Math.round(p.x - CX)));
+  if(newR !== state.R){
+    state.R = newR;
+    render();
+  }
+});
+
+function stopDrag(){ dragging = false; }
+svg.addEventListener("pointerup", stopDrag);
+svg.addEventListener("pointercancel", stopDrag);
+
+// Input n (3..90 integers only)
+inputN.addEventListener("input", () => {
+  const v = clampN(inputN.value);
+  if(v !== state.n){
+    state.n = v;
+    render();
+  }
+});
+inputN.addEventListener("change", () => {
+  const v = clampN(inputN.value);
+  inputN.value = v;
+  state.n = v;
+  render();
+});
+
+// Quick preset buttons
+document.querySelectorAll(".controls button[data-n]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const nVal = parseInt(btn.getAttribute("data-n"), 10);
+    state.n = nVal;
+    inputN.value = nVal;
+    render();
+  });
+});
+
+// Toggles
+btnRays.addEventListener("click", () => {
+  state.showRays = !state.showRays;
+  btnRays.textContent = `Radial lines: ${state.showRays ? "ON" : "OFF"}`;
+  btnRays.classList.toggle("toggle-on", state.showRays);
+  render();
+});
+
+btnApothem.addEventListener("click", () => {
+  state.showApothem = !state.showApothem;
+  btnApothem.textContent = `Apothem r: ${state.showApothem ? "ON" : "OFF"}`;
+  btnApothem.classList.toggle("toggle-on", state.showApothem);
+  render();
+});
+
+buildAxes();
+render();
+})();
+</script>
+</body>
+</html>

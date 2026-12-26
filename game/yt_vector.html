@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<title>Vector Lab | YarnTale Math Playground © OliSoft 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="OliSoft">
+<link rel="stylesheet" href="math.css">
+<link rel="icon" type="image/png" href="images/ytmath_icon.png">
+<style>
+:root{--page:#f9fdfd;--board:#fff5d9;--grid:#FECC76;--frame:#39998d;--ink:#267f79;--text:#214744;--accent:#ed6938;--a:#2679D9;--b:#159B68;--result:#cc0000;--axis:#14532d}
+*{box-sizing:border-box}
+body{display:flex;flex-direction:column;align-items:center;min-height:100vh;margin:0;padding:20px;background:var(--page);font-family:"Comic Sans MS","Comic Neue",Cambria,Arial,cursive;color:var(--text)}
+.main-title{display:flex;align-items:center;justify-content:center;gap:8px;font-size:34px;font-weight:bold;color:#78AFAC;margin:10px;text-align:center}
+.main-title img{width:90px;margin-top:-10px}
+.link-grouph{display:flex;max-width:960px;width:100%;flex-wrap:wrap;justify-content:center;gap:10px;margin:0}
+.link-buttonh{display:inline-block;padding:5px 15px;background:#e6f3f2;border:1px solid #78AFAC;border-radius:22px;text-decoration:none;font-size:16px;color:#338877}
+.main-wrapper{max-width:1280px;width:100%;margin:14px auto 0;background:#fff;border:1px solid #78AFAC;border-radius:25px;padding:24px 26px 28px;box-shadow:0 10px 30px rgba(120,175,172,.15)}
+.card-header{text-align:center;margin-bottom:18px}
+.card-header h1{margin:0 0 6px;color:var(--ink);font-size:clamp(1.6rem,3.4vw,2.3rem)}
+.subtitle{margin:0;color:var(--accent);font-size:1.1rem}
+.lab-layout{display:grid;grid-template-columns:minmax(220px,1fr) minmax(360px,640px) minmax(220px,1fr);gap:20px;align-items:start}
+.info-panel{background:#f4fbfa;border:1.5px solid #c7e3df;border-radius:20px;padding:18px}
+.info-panel h2{margin:0 0 10px;color:var(--ink);font-size:1.2rem;border-bottom:1px solid #d4ebe7;padding-bottom:6px}
+.info-panel h3{margin:13px 0 5px;color:var(--ink);font-size:1.03rem}
+.info-panel p{margin:0 0 10px;font-size:1rem;line-height:1.45}
+.info-panel ul{padding-left:20px;margin:6px 0 10px;line-height:1.5}
+.a-colour{color:var(--a);font-weight:bold}.b-colour{color:var(--b);font-weight:bold}.r-colour{color:var(--result);font-weight:bold}
+.board-col{display:flex;flex-direction:column;align-items:center;min-width:0}
+.controls{width:100%;display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.vector-row{display:grid;grid-template-columns:30px 1fr 1fr;gap:7px;align-items:center}
+.vector-tag{font-size:1.35rem;font-weight:bold;text-align:center}
+input,select{font:inherit;color:var(--text);background:#fff;border:1.7px solid var(--frame);border-radius:10px;padding:6px 8px;min-width:0}
+.coord{width:100%;text-align:center;font-weight:bold}
+button{font-family:inherit;font-weight:bold;cursor:pointer;border:1.5px solid #72bdb2;border-radius:999px;padding:7px 14px;background:#e7f5f1;color:#258982;font-size:.95rem}
+button.active{background:var(--ink);color:#fff}
+.mode-row{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+.mode-row button{flex:1 1 42%}
+.expression-row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px}
+.expression-row input{width:3.2em;text-align:center;font-weight:bold}
+.expression-row .expr{font-size:1.35rem;font-weight:bold}
+#calculate{background:var(--ink);color:white;padding:8px 20px}
+.result-readout{text-align:center;font-weight:bold;font-size:1.15rem;min-height:1.6em;color:var(--result)}
+.frame{width:100%;padding:18px;border:6px solid var(--frame);border-radius:28px;background:#d8eee6;box-shadow:0 2px 0 #ccc,0 12px 24px rgba(120,175,172,.18)}
+.board{aspect-ratio:1;background-color:var(--board);background-image:linear-gradient(to right,var(--grid) 1px,transparent 1px),linear-gradient(to bottom,var(--grid) 1px,transparent 1px);background-size:4.5454545% 4.5454545%;border:2px solid #65b7a7}
+#svg{display:block;width:100%;height:100%;overflow:hidden;touch-action:none;user-select:none}
+#message{min-height:1.5em;margin:8px 0 0;text-align:center;color:#9d4f0e;font-weight:bold}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:9px 0 0;font-weight:bold}
+.legend span{white-space:nowrap}
+.tip{background:#fff5df;border:1px solid #f0d8a5;border-radius:12px;padding:10px;color:#80521d;font-size:.92rem;line-height:1.4}
+.olisoft-footer{margin:14px 0 10px;font-size:12px;color:#78AFAC;font-family:Cambria,serif;font-style:italic}
+@media(max-width:1080px){.lab-layout{grid-template-columns:1fr;max-width:680px;margin:auto}.board-col{order:-1}}
+@media(max-width:600px){body{padding:12px 8px}.main-title{font-size:25px}.main-title img{width:68px}.main-wrapper{padding:14px 8px}.frame{padding:8px;border-width:4px}.info-panel{padding:13px}}
+</style>
+</head>
+<body>
+<div class="main-title"><img src="images/ytmath_logo.png" alt="YarnTale Logo" onerror="this.style.display='none'">YarnTale Math Playground</div>
+<div class="link-grouph">
+<a class="link-buttonh" href="https://studioyarntale.github.io/yt/" target="_blank">🏡YarnTale</a>
+<a class="link-buttonh" href="https://studioyarntale.github.io/math1/" target="_blank">🧮Math Playground</a>
+<a class="link-buttonh" href="https://studioyarntale.github.io/math1/storytime/" target="_blank">📖Story Time</a>
+<a class="link-buttonh" href="https://studioyarntale.github.io/math1/storytime/mathmap_en.html" target="_blank">🎓Math School</a>
+<a class="link-buttonh" href="https://studioyarntale.github.io/math1/quiz/" target="_blank">❓Questions and Quizzes</a>
+</div>
+<main class="main-wrapper">
+<header class="card-header"><h1>Vector Lab</h1><p class="subtitle">Draw, explore and combine vectors!</p></header>
+<div class="lab-layout">
+<section class="info-panel">
+<h2>How to use Vector Lab</h2>
+<p>Both vectors start at the origin <b>O (0, 0)</b>. Drag the arrowheads to grid intersections, or enter their coordinates.</p>
+<h3><span class="a-colour">Vector a</span></h3>
+<p>Blue arrow. Its coordinates are written <b>a = (a<sub>x</sub>, a<sub>y</sub>)</b>.</p>
+<h3><span class="b-colour">Vector b</span></h3>
+<p>Green arrow. Its coordinates are written <b>b = (b<sub>x</sub>, b<sub>y</sub>)</b>.</p>
+<h3>What happens?</h3>
+<p>Multiplying by a positive number changes the length. A negative number also reverses the direction.</p>
+<div class="tip">The arrowhead snaps to a grid intersection. All coordinates are whole numbers from −10 to 10.</div>
+</section>
+<section class="board-col">
+<div class="controls">
+<div class="vector-row"><span class="vector-tag a-colour">a</span><input class="coord" id="ax" type="number" min="-10" max="10" step="1" value="2" aria-label="a x coordinate"><input class="coord" id="ay" type="number" min="-10" max="10" step="1" value="1" aria-label="a y coordinate"></div>
+<div class="vector-row"><span class="vector-tag b-colour">b</span><input class="coord" id="bx" type="number" min="-10" max="10" step="1" value="-1" aria-label="b x coordinate"><input class="coord" id="by" type="number" min="-10" max="10" step="1" value="2" aria-label="b y coordinate"></div>
+<div class="mode-row">
+<button type="button" class="active" data-mode="coords">Coordinates</button>
+<button type="button" data-mode="scale">Scalar multiplication</button>
+<button type="button" data-mode="sum">Add / subtract</button>
+<button type="button" data-mode="combo">Linear combination</button>
+</div>
+<div class="expression-row" id="expression">
+<span class="expr" id="formula">r = m a + n b</span>
+<span id="coeffs"><label>m <input id="m" type="number" min="-10" max="10" step="1" value="2"></label> <label>n <input id="n" type="number" min="-10" max="10" step="1" value="3"></label></span><label id="sumControl" style="display:none">Operation <select id="sumSign"><option value="+">a + b</option><option value="-">a − b</option></select></label>
+<button type="button" id="calculate">Show result</button>
+</div>
+<div class="result-readout" id="resultText">Choose an operation to see the result.</div>
+</div>
+<div class="frame"><div class="board"><svg id="svg" viewBox="-11 -11 22 22" role="img" aria-label="Coordinate grid with draggable vector arrows"></svg></div></div>
+<div class="legend"><span class="a-colour">● a</span><span class="b-colour">● b</span><span class="r-colour">● Result</span></div>
+<p id="message" role="status">Drag either arrowhead to change its vector.</p>
+</section>
+<section class="info-panel">
+<h2>Explore the operations</h2>
+<h3>Scalar multiplication</h3>
+<p><b>k a</b> stretches or shortens vector a. If k is negative, the arrow points in the opposite direction.</p>
+<h3>Addition</h3>
+<p><b>a + b</b> combines the horizontal and vertical components: (a<sub>x</sub> + b<sub>x</sub>, a<sub>y</sub> + b<sub>y</sub>).</p>
+<h3>Subtraction</h3>
+<p><b>a − b = a + (−b)</b>. Reverse b, then add it to a.</p>
+<h3>Linear combinations</h3>
+<p><b>r = m a + n b</b>. Change m and n to explore how the result changes.</p>
+<div class="tip">If an answer would end outside the grid, Vector Lab reports that it is outside the board instead of drawing beyond the limits.</div>
+</section>
+</div>
+</main>
+<footer class="olisoft-footer">2026 © OliSoft — YarnTale Math Playground</footer>
+<script>
+(() => {
+"use strict";
+const LIMIT=10, COL_A="#2679D9", COL_B="#159B68", COL_R="#cc0000", AXIS="#14532d";
+const $=id=>document.getElementById(id), svg=$("svg");
+let a={x:2,y:1}, b={x:-1,y:2}, mode="coords", result=null, drag=null;
+const NS="http://www.w3.org/2000/svg";
+function el(tag,attrs={},text){const e=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(text!==undefined)e.textContent=text;return e;}
+function add(p,tag,attrs,text){const e=el(tag,attrs,text);p.appendChild(e);return e;}
+function xy(x,y){return {x,y:-y};}
+function inBounds(v){return Number.isInteger(v.x)&&Number.isInteger(v.y)&&Math.abs(v.x)<=LIMIT&&Math.abs(v.y)<=LIMIT;}
+function fmt(n){return String(n).replace("-","−");}
+function vector(g,v,color,name,width=.13){
+ const end=xy(v.x,v.y);
+ add(g,"line",{x1:0,y1:0,x2:end.x,y2:end.y,stroke:color,"stroke-width":width,"stroke-linecap":"round"});
+ const len=Math.hypot(v.x,v.y)||1, ux=v.x/len, uy=-v.y/len, px=-uy, py=ux;
+ const tip={x:end.x,y:end.y}, base={x:tip.x-ux*.48,y:tip.y-uy*.48};
+ add(g,"path",{d:`M ${tip.x} ${tip.y} L ${base.x+px*.22} ${base.y+py*.22} L ${base.x-px*.22} ${base.y-py*.22} Z`,fill:color});
+ add(g,"circle",{cx:0,cy:0,r:.18,fill:"#214744",stroke:"#fff","stroke-width":.06});
+ add(g,"circle",{cx:end.x,cy:end.y,r:.25,fill:color,stroke:"#fff","stroke-width":.08,class:"handle", "data-vector":name});
+ add(g,"text",{x:end.x+(v.x>=0?.35:-.35),y:end.y-(v.y>=0?.3:-.35),fill:color,"font-size":.62,"font-weight":"bold","text-anchor":v.x>=0?"start":"end",stroke:"#fff5d9","stroke-width":.12,"paint-order":"stroke"},name);
+}
+function axes(g){
+ add(g,"line",{x1:-10.8,y1:0,x2:10.65,y2:0,stroke:AXIS,"stroke-width":.09});
+ add(g,"path",{d:"M 11 0 l -.55 -.28 v .56 z",fill:AXIS});
+ add(g,"line",{x1:0,y1:10.8,x2:0,y2:-10.65,stroke:AXIS,"stroke-width":.09});
+ add(g,"path",{d:"M 0 -11 l -.28 .55 h .56 z",fill:AXIS});
+ for(let i=-10;i<=10;i++){
+  add(g,"line",{x1:i,y1:-.13,x2:i,y2:.13,stroke:AXIS,"stroke-width":.055});
+  add(g,"line",{x1:-.13,y1:-i,x2:.13,y2:-i,stroke:AXIS,"stroke-width":.055});
+  if(i!==0){
+   add(g,"text",{x:i,y:.52,fill:AXIS,"font-size":.38,"text-anchor":"middle"},fmt(i));
+   add(g,"text",{x:-.35,y:-i+.13,fill:"#4b7a5c","font-size":.34,"text-anchor":"end"},fmt(i));
+  }
+ }
+ add(g,"text",{x:-.25,y:.48,fill:AXIS,"font-size":.4,"text-anchor":"end"},"0");
+ add(g,"text",{x:10.65,y:-.35,fill:AXIS,"font-size":.5,"font-weight":"bold"},"x");
+ add(g,"text",{x:.35,y:-10.55,fill:AXIS,"font-size":.5,"font-weight":"bold"},"y");
+ add(g,"circle",{cx:0,cy:0,r:.12,fill:AXIS});
+}
+function render(){
+ svg.textContent="";
+ const fixed=add(svg,"g");axes(fixed);
+ const originals=add(svg,"g");
+ vector(originals,a,COL_A,"a");vector(originals,b,COL_B,"b");
+ if(result){const rg=add(svg,"g");vector(rg,result,COL_R,"r",.17);}
+}
+function setInputs(){
+ $("ax").value=a.x;$("ay").value=a.y;$("bx").value=b.x;$("by").value=b.y;
+}
+function readInputs(){
+ const vals=["ax","ay","bx","by"].map(id=>Number($(id).value));
+ if(vals.some((v,i)=>!Number.isInteger(v)||Math.abs(v)>LIMIT||$(["ax","ay","bx","by"][i]).value.trim()===""))return false;
+ a={x:vals[0],y:vals[1]};b={x:vals[2],y:vals[3]};result=null;render();$("resultText").textContent="";return true;
+}
+function calculate(){
+ result=null;
+ let r;
+ if(mode==="scale"){
+  const k=Number($("m").value);if(!Number.isInteger(k)||Math.abs(k)>10){$("message").textContent="Use a whole-number multiplier from −10 to 10.";return;}
+  r={x:k*a.x,y:k*a.y};$("formula").textContent=`r = ${fmt(k)}a`;
+ }else if(mode==="sum"){
+  const sign=$("sumSign").value==="-"?-1:1;
+  r={x:a.x+sign*b.x,y:a.y+sign*b.y};$("formula").textContent=sign===1?"r = a + b":"r = a − b";
+ }else{
+  const m=Number($("m").value),n=Number($("n").value);
+  if(!Number.isInteger(m)||!Number.isInteger(n)||Math.abs(m)>10||Math.abs(n)>10){$("message").textContent="Use whole-number coefficients from −10 to 10.";return;}
+  r={x:m*a.x+n*b.x,y:m*a.y+n*b.y};$("formula").textContent=`r = ${fmt(m)}a ${n<0?"−":"+"} ${fmt(Math.abs(n))}b`;
+ }
+ if(!inBounds(r)){$("message").textContent=`The result (${fmt(r.x)}, ${fmt(r.y)}) is outside the grid. Change the vectors or coefficients.`;$("resultText").textContent="Result outside the board";render();return;}
+ result=r;render();$("resultText").textContent=`r = (${fmt(r.x)}, ${fmt(r.y)})`;$("message").textContent="The red arrow is the result.";
+}
+function setMode(next){
+ mode=next;document.querySelectorAll("[data-mode]").forEach(btn=>btn.classList.toggle("active",btn.dataset.mode===mode));
+ $("coeffs").style.display=mode==="sum"?"none":"inline";$("sumControl").style.display=mode==="sum"?"inline":"none";
+ $("m").parentElement.style.display=mode==="sum"?"none":"inline";
+ $("n").parentElement.style.display=mode==="sum"?"none":"inline";
+ $("formula").textContent=mode==="scale"?"r = k a":mode==="sum"?"r = a + b":"r = m a + n b";$("m").parentElement.firstChild.textContent=mode==="scale"?"k ":"m ";
+ result=null;render();$("resultText").textContent=mode==="coords"?"Drag the blue and green arrowheads, or edit the coordinates.":"Set the coefficients, then show the result.";
+}
+function snapFromPointer(e){
+ const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;
+ const q=p.matrixTransform(svg.getScreenCTM().inverse());
+ return {x:Math.max(-LIMIT,Math.min(LIMIT,Math.round(q.x))),y:Math.max(-LIMIT,Math.min(LIMIT,Math.round(-q.y)))};
+}
+svg.addEventListener("pointerdown",e=>{
+ const target=e.target.closest("[data-vector]");if(!target)return;
+ drag=target.getAttribute("data-vector");svg.setPointerCapture(e.pointerId);e.preventDefault();
+});
+svg.addEventListener("pointermove",e=>{
+ if(!drag)return;const v=snapFromPointer(e);if(drag==="a")a=v;else b=v;
+ result=null;setInputs();render();$("resultText").textContent="";$("message").textContent=`Vector ${drag} = (${fmt(v.x)}, ${fmt(v.y)}).`;
+});
+svg.addEventListener("pointerup",()=>{drag=null;});
+svg.addEventListener("pointercancel",()=>{drag=null;});
+["ax","ay","bx","by"].forEach(id=>$(id).addEventListener("change",()=>{
+ if(readInputs()){$("message").textContent="Vectors updated.";if(mode!=="coords")calculate();}
+ else{$("message").textContent="Enter whole-number coordinates from −10 to 10.";setInputs();}
+}));
+document.querySelectorAll("[data-mode]").forEach(btn=>btn.addEventListener("click",()=>setMode(btn.dataset.mode)));
+$("calculate").addEventListener("click",()=>{if(mode==="coords"){setMode("combo");}calculate();});
+$("m").addEventListener("change",()=>{if(mode!=="coords")calculate();});
+$("n").addEventListener("change",()=>{if(mode!=="coords")calculate();});$("sumSign").addEventListener("change",()=>{if(mode==="sum")calculate();});
+setInputs();setMode("coords");render();
+})();
+</script>
+</body>
+</html>

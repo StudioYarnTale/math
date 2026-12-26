@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<title>Ellipse — Interactive Geometry | YarnTale Math Playground © OliSoft 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Interactive 12x12 grid geometry card for exploring ellipses and circles: semi-axes, area and perimeter.">
+<meta name="author" content="OliSoft">
+<link rel="stylesheet" href="math.css">
+<link rel="icon" type="image/png" href="images/ytmath_icon.png">
+
+<style>
+:root{
+  --page:#f9fdfd;
+  --board:#fff5d9;
+  --grid:#FECC76;
+  --grid-border:#65b7a7;
+  --frame:#39998d;
+  --ink:#267f79;
+  --text:#214744;
+  --accent:#ed6938;
+  --soft-bg:#e6f3f2;
+  --shape-fill:rgba(57, 153, 141, 0.35);
+  --shape-stroke:#267f79;
+}
+*{box-sizing:border-box}
+body{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  min-height:100vh;
+  margin:0;
+  padding:20px;
+  background:var(--page);
+  font-family:"Comic Sans MS",Cambria,Arial,sans-serif,cursive;
+  color:var(--text);
+}
+
+/* ===== HEADER (from YarnTale template) ===== */
+.main-title{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  font-size:34px;
+  font-weight:bold;
+  color:#78AFAC;
+  margin:10px;
+  text-align:center;
+}
+.main-title img{
+  width:90px;
+  margin:0;
+  margin-top:-10px;
+}
+
+/* ===== TOP HORIZONTAL MENU ===== */
+.link-grouph{
+  display:flex;
+  max-width:960px;
+  width:100%;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:center;
+  gap:10px;
+  margin:0;
+}
+.link-buttonh{
+  display:inline-block;
+  padding:5px 15px;
+  background:#e6f3f2;
+  border:1px solid #78AFAC;
+  border-radius:22px;
+  text-decoration:none;
+  font-size:16px;
+  color:#338877;
+  transition:all 0.2s ease;
+}
+.link-buttonh:hover{
+  background:#d4ecea;
+  border-color:#5a8d8a;
+  transform:translateY(-2px);
+  color:#006633;
+}
+
+/* ===== MAIN WRAPPER ===== */
+.main-wrapper{
+  max-width:1180px;
+  width:100%;
+  margin:14px auto 0;
+  background:#ffffff;
+  border:1px solid #78AFAC;
+  border-radius:25px;
+  padding:24px 26px 28px;
+  box-shadow:0 10px 30px rgba(120,175,172,0.15);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+/* ===== FOOTER ===== */
+.olisoft-footer{
+  margin-top:14px;
+  margin-bottom:10px;
+  font-size:12px;
+  color:#78AFAC;
+  font-family:Cambria,serif;
+  font-style:italic;
+  text-align:center;
+}
+
+/* ===== PAGE TITLE ===== */
+.card-header{
+  text-align:center;
+  margin-bottom:18px;
+  font-family:"Trebuchet MS",Arial,sans-serif;
+}
+.card-header h1{
+  margin:0 0 6px;
+  color:var(--ink);
+  font-size:clamp(1.75rem,3.6vw,2.4rem);
+  line-height:1.15;
+}
+.card-header .subtitle{
+  margin:0;
+  color:var(--accent);
+  font-size:clamp(0.95rem,2vw,1.15rem);
+}
+
+/* ===== 3-COLUMN LAYOUT ===== */
+.geo-layout{
+  display:grid;
+  grid-template-columns: minmax(210px, 1fr) minmax(300px, 520px) minmax(220px, 1fr);
+  gap:22px;
+  width:100%;
+  align-items:start;
+  font-family:"Trebuchet MS",Arial,sans-serif;
+}
+
+.info-panel{
+  background:#f4fbfa;
+  border:1.5px solid #c7e3df;
+  border-radius:20px;
+  padding:18px 18px 20px;
+  text-align:left;
+}
+.info-panel h2{
+  margin:0 0 10px;
+  color:var(--ink);
+  font-size:1.25rem;
+  border-bottom:1px solid #d4ebe7;
+  padding-bottom:6px;
+}
+.info-panel h3{
+  margin:14px 0 6px;
+  color:#338877;
+  font-size:1rem;
+}
+.info-panel p{
+  margin:0 0 8px;
+  font-size:0.95rem;
+  line-height:1.45;
+  color:#2b5450;
+}
+.info-panel ul{
+  margin:0;
+  padding-left:18px;
+  font-size:0.92rem;
+  line-height:1.48;
+  color:#2b5450;
+}
+.info-panel li{
+  margin-bottom:4px;
+}
+
+/* Special-case live badge */
+.shape-badge{
+  margin-top:14px;
+  padding:10px 12px;
+  border-radius:14px;
+  background:#e6f3f2;
+  border:1.5px solid #78AFAC;
+  color:#214744;
+  font-size:0.92rem;
+  line-height:1.35;
+}
+.shape-badge strong{
+  display:block;
+  font-size:1.02rem;
+  color:var(--ink);
+  margin-bottom:2px;
+}
+.shape-badge.special{
+  background:#fff4df;
+  border-color:#e5a94e;
+}
+.shape-badge.special strong{
+  color:#c06614;
+}
+
+/* ===== CENTRE BOARD (12x12) ===== */
+.board-col{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  width:100%;
+}
+.frame{
+  width:100%;
+  padding:32px 34px;
+  border:6px solid var(--frame);
+  border-radius:28px;
+  background:#d8eee6;
+  box-shadow:0 2px 0 #cccccc, 0 12px 24px rgba(120,175,172,0.18);
+}
+.board-shell{
+  position:relative;
+  width:100%;
+  margin:0 auto;
+}
+.board{
+  position:relative;
+  width:100%;
+  aspect-ratio:1;
+  background-color:var(--board);
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size:8.333333% 8.333333%; /* 100 / 12 */
+  border:2px solid var(--grid-border);
+  overflow:visible;
+  touch-action:none;
+}
+#geoSvg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  overflow:visible;
+  display:block;
+  user-select:none;
+  -webkit-user-select:none;
+}
+
+.axis-label{
+  position:absolute;
+  color:#39998d;
+  font-weight:400;
+  font-size:clamp(10px, 1.3vw, 12px);
+  line-height:1;
+  pointer-events:none;
+  user-select:none;
+}
+.axis-bottom{
+  bottom:-20px;
+  left:calc(var(--pos) * 100% / 12);
+  transform:translateX(-50%);
+}
+.axis-left{
+  left:-20px;
+  top:calc((12 - var(--pos)) * 100% / 12);
+  transform:translateY(-50%);
+}
+
+/* Handles */
+.handle{
+  cursor:grab;
+  transition:r 0.12s ease;
+}
+.handle:active{
+  cursor:grabbing;
+}
+
+/* Controls below board */
+.controls{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:16px;
+}
+.controls button{
+  border:1.5px solid #72bdb2;
+  border-radius:999px;
+  padding:8px 18px;
+  background:#e7f5f1;
+  color:#258982;
+  font-family:"Trebuchet MS",Arial,sans-serif;
+  font-size:0.95rem;
+  font-weight:bold;
+  cursor:pointer;
+  transition:all 0.2s ease;
+}
+.controls button:hover{
+  background:#d4eee7;
+  transform:translateY(-1px);
+}
+.hint-text{
+  margin-top:8px;
+  color:#5b7a75;
+  font-size:0.86rem;
+  text-align:center;
+}
+
+/* ===== RIGHT COLUMN (FORMULAS & LIVE CALC) ===== */
+.formula-box{
+  background:#ffffff;
+  border:1.5px solid #c7e3df;
+  border-radius:14px;
+  padding:10px 12px;
+  margin-bottom:12px;
+}
+.formula-box.perimeter-box{
+  margin-top:12px;
+  margin-bottom:0;
+}
+.formula-title{
+  font-size:0.85rem;
+  text-transform:uppercase;
+  letter-spacing:0.04em;
+  color:#5d8b85;
+  margin-bottom:4px;
+}
+.formula-math{
+  font-size:1.25rem;
+  font-weight:bold;
+  color:var(--ink);
+}
+.formula-calc{
+  font-size:0.98rem;
+  color:#214744;
+  margin-top:4px;
+}
+.live-values{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  margin-top:6px;
+}
+.val-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:6px 10px;
+  border-radius:10px;
+  background:#ffffff;
+  border:1px solid #d9ece9;
+  font-size:0.94rem;
+}
+.val-row span.label-a{ color:#267f79; font-weight:bold; }
+.val-row span.label-b{ color:#ed6938; font-weight:bold; }
+
+.grownup-note{
+  margin-top:12px;
+  font-size:0.84rem;
+  color:#607d78;
+  font-style:italic;
+  line-height:1.4;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 980px){
+  .geo-layout{
+    grid-template-columns: 1fr;
+    max-width:560px;
+    margin:0 auto;
+  }
+  .board-col{ order:1; }
+  .info-right{ order:2; }
+  .info-left{ order:3; }
+}
+@media (max-width: 600px){
+  body{ padding:14px 10px 24px; }
+  .main-title{ font-size:26px; }
+  .main-title img{ width:68px; }
+  .main-wrapper{ padding:16px 12px; }
+  .frame{ padding:26px 26px 26px 28px; border-width:4px; border-radius:18px; }
+  .axis-bottom{ bottom:-17px; }
+  .axis-left{ left:-17px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<div class="main-title">
+  <img src="images/ytmath_logo.png" alt="YarnTale Logo" onerror="this.style.display='none'">
+  YarnTale Math Playground
+</div>
+
+<!-- ===== NAV MENU ===== -->
+<div class="link-grouph">
+  <a class="link-buttonh" href="https://studioyarntale.github.io/yt/" target="_blank">🏡YarnTale</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math1/" target="_blank">🧮Math Playground</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math1/storytime/" target="_blank">📖Story Time</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math1/storytime/mathmap_en.html" target="_blank">🎓Math School</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math1/quiz/" target="_blank">❓Questions and Quizzes</a>
+</div>
+
+<!-- ===== MAIN FRAME ===== -->
+<div class="main-wrapper">
+  <div class="card-header">
+    <h1 id="cardTitle">Ellipse</h1>
+    <p class="subtitle" id="cardSubtitle">Drag the handles from the centre (6;6) — make a and b equal to turn it into a circle!</p>
+  </div>
+
+  <div class="geo-layout">
+    <!-- LEFT COLUMN: DEFINITION & PROPERTIES -->
+    <section class="info-panel info-left">
+      <h2>Definition</h2>
+      <p id="defText">An <strong>ellipse</strong> is a smooth oval curve centred at <strong>O(6;6)</strong>, shaped by two perpendicular half-axes: horizontal (<em>a</em>) and vertical (<em>b</em>).</p>
+
+      <h3>Properties</h3>
+      <ul id="propsList">
+        <li>The horizontal half-axis is <strong>a</strong> (full width is 2<em>a</em>).</li>
+        <li>The vertical half-axis is <strong>b</strong> (full height is 2<em>b</em>).</li>
+        <li>When <strong>a = b</strong>, the ellipse becomes a <strong>circle</strong> with radius <em>r</em>.</li>
+      </ul>
+
+      <div class="shape-badge" id="shapeBadge">
+        <strong id="shapeBadgeTitle">Ellipse</strong>
+        <span id="shapeBadgeText">Make a and b equal to turn it into a circle!</span>
+      </div>
+    </section>
+
+    <!-- CENTRE COLUMN: INTERACTIVE 12x12 GRID -->
+    <section class="board-col">
+      <div class="frame">
+        <div class="board-shell" id="boardShell">
+          <div class="axis-labels" id="axisLabels" aria-hidden="true"></div>
+          <div class="board" id="board" aria-label="12 by 12 interactive geometry grid">
+            <svg id="geoSvg" viewBox="0 0 12 12" preserveAspectRatio="none"></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="btnReset" type="button">Reset (4 × 2)</button>
+        <button id="btnCircle" type="button">Make Circle (r = 4)</button>
+      </div>
+      <div class="hint-text">
+        Centre <strong>O(6;6)</strong> is fixed. Drag the <strong>teal right</strong> handle for <em>a</em> and the <strong>orange top</strong> handle for <em>b</em>.
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: AREA, VALUES & PERIMETER -->
+    <section class="info-panel info-right">
+      <h2>Area &amp; Perimeter</h2>
+
+      <div class="formula-box">
+        <div class="formula-title" id="areaTitle">Area Formula</div>
+        <div class="formula-math" id="areaFormula">S = π × a × b</div>
+        <div class="formula-calc" id="areaCalc">S ≈ 3.14 × 4 × 2 = 25.13</div>
+      </div>
+
+      <div class="live-values">
+        <div class="val-row">
+          <span class="label-a" id="labelARow">Semi-axis (a)</span>
+          <strong id="valA">4</strong>
+        </div>
+        <div class="val-row">
+          <span class="label-b" id="labelBRow">Semi-axis (b)</span>
+          <strong id="valB">2</strong>
+        </div>
+      </div>
+
+      <div class="formula-box perimeter-box">
+        <div class="formula-title" id="perimTitle">Perimeter (approx.)</div>
+        <div class="formula-math" id="perimFormula">C ≈ π × [3(a+b) − √((3a+b)(a+3b))]</div>
+        <div class="formula-calc" id="perimCalc">C ≈ 19.38</div>
+      </div>
+
+      <p class="grownup-note">
+        For a circle (when <strong>a = b = r</strong>), the area is simply <strong>π × r²</strong> and the circumference is <strong>2 × π × r</strong>.
+      </p>
+    </section>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<div class="olisoft-footer">2026 © OliSoft — YarnTale Math Playground</div>
+
+<script>
+(()=>{
+"use strict";
+
+/* =========================================================
+   CONFIG — reusable base for Circle, Sector & Segment
+   ========================================================= */
+const GRID = 12;          // 12x12 cells (nodes 0..12)
+const CX = 6;             // fixed centre O = (6, 6)
+const CY = 6;
+const MODE = "ellipse";   // future modes: "circle", "sector", "segment"
+
+// Initial state: horizontal semi-axis a = 4, vertical semi-axis b = 2
+let state = {
+  a: 4,
+  b: 2
+};
+
+const svg = document.getElementById("geoSvg");
+const board = document.getElementById("board");
+const axisLabels = document.getElementById("axisLabels");
+
+const areaFormulaEl = document.getElementById("areaFormula");
+const areaCalcEl = document.getElementById("areaCalc");
+const perimTitleEl = document.getElementById("perimTitle");
+const perimFormulaEl = document.getElementById("perimFormula");
+const perimCalcEl = document.getElementById("perimCalc");
+const labelARowEl = document.getElementById("labelARow");
+const labelBRowEl = document.getElementById("labelBRow");
+const valAEl = document.getElementById("valA");
+const valBEl = document.getElementById("valB");
+
+const shapeBadge = document.getElementById("shapeBadge");
+const shapeBadgeTitle = document.getElementById("shapeBadgeTitle");
+const shapeBadgeText = document.getElementById("shapeBadgeText");
+
+const sx = x => x;
+const sy = y => GRID - y;
+
+function buildAxes(){
+  axisLabels.innerHTML = "";
+  for(let i = 0; i <= GRID; i++){
+    const bx = document.createElement("span");
+    bx.className = "axis-label axis-bottom";
+    bx.style.setProperty("--pos", i);
+    bx.textContent = i;
+    axisLabels.appendChild(bx);
+
+    const ly = document.createElement("span");
+    ly.className = "axis-label axis-left";
+    ly.style.setProperty("--pos", i);
+    ly.textContent = i;
+    axisLabels.appendChild(ly);
+  }
+}
+
+function el(tag, attrs = {}){
+  const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for(const [k, v] of Object.entries(attrs)){
+    node.setAttribute(k, v);
+  }
+  return node;
+}
+
+// Ramanujan approximation for ellipse perimeter (exact when a === b)
+function ellipsePerimeter(a, b){
+  if(a === b) return 2 * Math.PI * a;
+  return Math.PI * (3 * (a + b) - Math.sqrt((3 * a + b) * (a + 3 * b)));
+}
+
+function detectSpecialShape(a, b){
+  if(a === b){
+    return {
+      special: true,
+      title: `Circle! (r = ${a})`,
+      text: `Both half-axes are equal (a = b = ${a}) — every point is the same distance from centre O!`
+    };
+  }
+  return {
+    special: false,
+    title: "Ellipse",
+    text: "Make a and b equal to turn it into a circle!"
+  };
+}
+
+function render(){
+  const { a, b } = state;
+  const isCircle = (a === b);
+
+  const O = { x: CX, y: CY };
+  const P_right = { x: CX + a, y: CY };
+  const P_top   = { x: CX,     y: CY + b };
+
+  svg.innerHTML = "";
+
+  // 1) Ellipse (or circle) shape
+  svg.appendChild(el("ellipse", {
+    cx: sx(O.x),
+    cy: sy(O.y),
+    rx: a,
+    ry: b,
+    fill: "rgba(57, 153, 141, 0.35)",
+    stroke: "#267f79",
+    "stroke-width": 0.1,
+    "pointer-events": "none"
+  }));
+
+  // 2) Dashed horizontal semi-axis a (O -> P_right)
+  svg.appendChild(el("line", {
+    x1: sx(O.x), y1: sy(O.y),
+    x2: sx(P_right.x), y2: sy(P_right.y),
+    stroke: "#267f79",
+    "stroke-width": 0.08,
+    "stroke-dasharray": "0.22 0.15",
+    "pointer-events": "none"
+  }));
+
+  // 3) Dashed vertical semi-axis b (O -> P_top)
+  svg.appendChild(el("line", {
+    x1: sx(O.x), y1: sy(O.y),
+    x2: sx(P_top.x), y2: sy(P_top.y),
+    stroke: "#ed6938",
+    "stroke-width": 0.08,
+    "stroke-dasharray": "0.22 0.15",
+    "pointer-events": "none"
+  }));
+
+  function addLabel(text, x, y, anchor, fill, size = 0.48){
+    const t = el("text", {
+      x: sx(x),
+      y: sy(y),
+      "text-anchor": anchor,
+      fill,
+      "font-size": size,
+      "font-weight": "bold",
+      "paint-order": "stroke",
+      stroke: "#fff5d9",
+      "stroke-width": 0.14,
+      "stroke-linejoin": "round",
+      "pointer-events": "none"
+    });
+    t.textContent = text;
+    svg.appendChild(t);
+  }
+
+  // Labels a and b (or r when circle)
+  addLabel(
+    isCircle ? `r = ${a}` : `a = ${a}`,
+    O.x + a / 2,
+    O.y - 0.42,
+    "middle",
+    "#267f79",
+    0.48
+  );
+  addLabel(
+    isCircle ? `r = ${b}` : `b = ${b}`,
+    O.x + 0.28,
+    O.y + b / 2 - 0.12,
+    "start",
+    "#c05222",
+    0.48
+  );
+
+  // Label centre O
+  addLabel("O", O.x - 0.3, O.y - 0.38, "end", "#214744", 0.44);
+
+  // 4) Fixed centre dot O(6;6)
+  svg.appendChild(el("circle", {
+    cx: sx(O.x), cy: sy(O.y), r: 0.16,
+    fill: "#267f79",
+    stroke: "#ffffff",
+    "stroke-width": 0.05
+  }));
+
+  // 5) Draggable handle A (right, moves horizontally)
+  svg.appendChild(el("circle", {
+    cx: sx(P_right.x), cy: sy(P_right.y), r: 0.28,
+    fill: "#39998d",
+    stroke: "#ffffff",
+    "stroke-width": 0.07,
+    class: "handle",
+    "data-handle": "A"
+  }));
+
+  // 6) Draggable handle B (top, moves vertically)
+  svg.appendChild(el("circle", {
+    cx: sx(P_top.x), cy: sy(P_top.y), r: 0.28,
+    fill: "#ed6938",
+    stroke: "#ffffff",
+    "stroke-width": 0.07,
+    class: "handle",
+    "data-handle": "B"
+  }));
+
+  // 7) Live calculations & formulas
+  const S = Math.PI * a * b;
+  const C = ellipsePerimeter(a, b);
+
+  if(isCircle){
+    areaFormulaEl.textContent = "S = π × r²";
+    areaCalcEl.textContent = `S ≈ 3.14 × ${a}² = ${S.toFixed(2)}`;
+    perimTitleEl.textContent = "Circumference";
+    perimFormulaEl.textContent = "C = 2 × π × r";
+    perimCalcEl.textContent = `C ≈ 2 × 3.14 × ${a} = ${C.toFixed(2)}`;
+    labelARowEl.textContent = "Radius (r = a)";
+    labelBRowEl.textContent = "Radius (r = b)";
+  } else {
+    areaFormulaEl.textContent = "S = π × a × b";
+    areaCalcEl.textContent = `S ≈ 3.14 × ${a} × ${b} = ${S.toFixed(2)}`;
+    perimTitleEl.textContent = "Perimeter (approx.)";
+    perimFormulaEl.textContent = "C ≈ π × [3(a+b) − √((3a+b)(a+3b))]";
+    perimCalcEl.textContent = `C ≈ ${C.toFixed(2)}`;
+    labelARowEl.textContent = "Semi-axis (a)";
+    labelBRowEl.textContent = "Semi-axis (b)";
+  }
+
+  valAEl.textContent = a;
+  valBEl.textContent = b;
+
+  // 8) Special-case badge
+  const info = detectSpecialShape(a, b);
+  shapeBadgeTitle.textContent = info.title;
+  shapeBadgeText.textContent = info.text;
+  shapeBadge.classList.toggle("special", info.special);
+}
+
+// Dragging with pointer events (mouse + touch)
+let dragging = null;
+
+function clientToGrid(ev){
+  const r = board.getBoundingClientRect();
+  const gx = (ev.clientX - r.left) / r.width * GRID;
+  const gy = GRID - (ev.clientY - r.top) / r.height * GRID;
+  return {
+    x: Math.round(gx),
+    y: Math.round(gy)
+  };
+}
+
+svg.addEventListener("pointerdown", ev => {
+  const h = ev.target.getAttribute("data-handle");
+  if(!h) return;
+  dragging = h;
+  svg.setPointerCapture(ev.pointerId);
+  ev.preventDefault();
+});
+
+svg.addEventListener("pointermove", ev => {
+  if(!dragging) return;
+  const p = clientToGrid(ev);
+
+  if(dragging === "A"){
+    const newA = Math.max(1, Math.min(5, Math.abs(p.x - CX)));
+    if(newA !== state.a){
+      state.a = newA;
+      render();
+    }
+  } else if(dragging === "B"){
+    const newB = Math.max(1, Math.min(5, Math.abs(p.y - CY)));
+    if(newB !== state.b){
+      state.b = newB;
+      render();
+    }
+  }
+});
+
+function stopDrag(){
+  dragging = null;
+}
+svg.addEventListener("pointerup", stopDrag);
+svg.addEventListener("pointercancel", stopDrag);
+
+// Preset buttons
+document.getElementById("btnReset").addEventListener("click", () => {
+  state = { a: 4, b: 2 };
+  render();
+});
+document.getElementById("btnCircle").addEventListener("click", () => {
+  state = { a: 4, b: 4 };
+  render();
+});
+
+buildAxes();
+render();
+})();
+</script>
+</body>
+</html>

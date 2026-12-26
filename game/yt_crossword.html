@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<title>Crossmath Puzzle — YT Maths Playground © OliSoft 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Interactive mathematical crossword puzzle with instant equation feedback.">
+<meta name="author" content="OliSoft">
+<link rel="icon" type="image/png" href="images/ytmath_icon.png">
+
+<style>
+/* ===== общий layout (из math.css) ===== */
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    background: #f9fdfd;
+    font-family: "Comic Sans MS", Cambria, Arial, sans-serif, cursive;
+    box-sizing: border-box;
+}
+
+/* ===== HEADER ===== */
+.main-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 34px;
+    font-weight: bold;
+    color: #78AFAC;
+    margin: 10px;
+    text-align: center;
+}
+.main-title img {
+    width: 90px;
+    margin: 0px;
+    margin-top: -10px;
+}
+
+/* ===== TOP HORIZONTAL MENU ===== */
+.link-grouph {
+    display: flex;
+    max-width: 900px;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 0px;
+    margin-bottom: 0px;
+}
+
+.link-buttonh {
+    display: inline-block;
+    width: auto;
+    padding: 5px 15px;
+    background: #e6f3f2;
+    border: 1px solid #78AFAC;
+    border-radius: 22px;
+    text-decoration: none;
+    font-size: 16px;
+    color: #338877;
+    transition: all 0.2s ease;
+}
+
+.link-buttonh:hover {
+    background: #d4ecea;
+    border-color: #5a8d8a;
+    transform: translateY(-2px);
+    color: #006633;
+}
+
+/* ===== MAIN FRAME ===== */
+.main-wrapper {
+    max-width: 900px;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 14px;
+    background: #ffffff;
+    border: 1px solid #78AFAC;
+    border-radius: 25px;
+    padding: 28px 30px;
+    box-shadow: 0 10px 30px rgba(120, 175, 172, 0.15);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.content-area {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+/* ===== FOOTER ===== */
+.olisoft-footer {
+    margin-top: 14px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: #78AFAC;
+    font-family: Cambria, serif;
+    font-style: italic;
+}
+
+/* ===== CROSSMATH GAME STYLES ===== */
+.game-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 16px;
+    width: 100%;
+}
+
+.game-title {
+    color: #5a8d8a;
+    font-size: 28px;
+    font-weight: bold;
+    margin: 0 0 6px 0;
+    text-align: center;
+}
+
+.game-subtitle {
+    color: #6da8a4;
+    font-size: 15px;
+    margin: 0;
+    text-align: center;
+}
+
+.controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding: 10px 16px;
+    background: #f5f7f7;
+    border: 1px solid #c7dede;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 720px;
+    box-sizing: border-box;
+}
+
+.control-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 15px;
+    color: #338877;
+}
+
+.game-select {
+    padding: 5px 10px;
+    border: 1px solid #78AFAC;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #338877;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    cursor: pointer;
+}
+
+.game-btn {
+    padding: 6px 15px;
+    background: #e6f3f2;
+    border: 1px solid #78AFAC;
+    border-radius: 18px;
+    color: #338877;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.game-btn:hover:not(:disabled) {
+    background: #d4ecea;
+    border-color: #5a8d8a;
+    color: #006633;
+    transform: translateY(-1px);
+}
+
+.game-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.stats-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+    width: 100%;
+    max-width: 720px;
+}
+
+.stat-pill {
+    padding: 6px 16px;
+    border-radius: 20px;
+    background: #ffffff;
+    border: 1px solid #c7dede;
+    font-size: 15px;
+    color: #5a8d8a;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.stat-pill strong {
+    font-size: 18px;
+    color: #111111;
+}
+
+.stat-pill.errors-pill.has-errors {
+    border-color: #d9534f;
+    background: #fff8f8;
+}
+
+.stat-pill.errors-pill.has-errors strong {
+    color: #c9302c;
+}
+
+/* Soft pale-yellow board container matching Arrows Puzzle */
+.board-wrapper {
+    position: relative;
+    background: #fdfbe8;
+    border: 2px solid #78AFAC;
+    border-radius: 18px;
+    padding: 22px 24px;
+    box-shadow: inset 0 2px 8px rgba(180, 165, 110, 0.12);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    overflow-x: auto;
+    box-sizing: border-box;
+}
+
+.cross-grid {
+    display: grid;
+    gap: 4px;
+    user-select: none;
+}
+
+.cell {
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: bold;
+    box-sizing: border-box;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.1s ease, color 0.2s ease;
+}
+
+.cell.empty-space {
+    background: transparent;
+    border: none;
+}
+
+/* Fixed clue numbers and operators */
+.cell.fixed {
+    background: #f5e6c4;
+    border: 2px solid #d4b982;
+    color: #3a3222;
+}
+
+.cell.fixed.op {
+    background: #faefd7;
+    border-color: #dec79b;
+    color: #5c4e36;
+}
+
+/* Interactive input cells */
+.cell.input-cell {
+    background: #ffffff;
+    border: 2px solid #a8cfcd;
+    color: #1f5e59;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+}
+
+.cell.input-cell:hover {
+    border-color: #5a8d8a;
+    transform: scale(1.03);
+}
+
+.cell.input-cell.selected {
+    border: 3px solid #2e9e8f;
+    box-shadow: 0 0 0 3px rgba(46, 158, 143, 0.25);
+    transform: scale(1.05);
+    z-index: 2;
+}
+
+/* Equation feedback states */
+.cell.valid-eq {
+    background: #d7f5dc !important;
+    border-color: #52b765 !important;
+    color: #1b6b2b !important;
+}
+
+.cell.invalid-eq {
+    background: #ffe0e0 !important;
+    border-color: #e05252 !important;
+    color: #a61c1c !important;
+}
+
+.cell.input-cell.selected.valid-eq,
+.cell.input-cell.selected.invalid-eq {
+    box-shadow: 0 0 0 3px rgba(46, 158, 143, 0.35);
+}
+
+/* Number Bank below the board */
+.bank-section {
+    margin-top: 18px;
+    padding: 14px 20px;
+    background: #f4fbfa;
+    border: 1.5px solid #b5d8d6;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 580px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.bank-label {
+    font-size: 13px;
+    color: #6da8a4;
+    margin-bottom: 10px;
+}
+
+.number-bank {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.bank-tile {
+    width: 46px;
+    height: 46px;
+    border-radius: 10px;
+    background: #dff6e4;
+    border: 2px solid #59b36b;
+    color: #1d6e2e;
+    font-family: inherit;
+    font-size: 21px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 0 #489958;
+    transition: all 0.15s ease;
+}
+
+.bank-tile:hover:not(:disabled) {
+    background: #ccf0d4;
+    transform: translateY(-2px);
+}
+
+.bank-tile:active:not(:disabled) {
+    transform: translateY(1px);
+    box-shadow: 0 1px 0 #489958;
+}
+
+.bank-tile:disabled {
+    opacity: 0.28;
+    background: #e9eded;
+    border-color: #bcc7c7;
+    color: #889696;
+    box-shadow: none;
+    cursor: default;
+    transform: none;
+}
+
+.keyboard-hint {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #7ca8a5;
+    text-align: center;
+}
+
+/* Victory Overlay */
+.victory-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(253, 251, 232, 0.96);
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    border-radius: 16px;
+    z-index: 10;
+}
+
+.victory-overlay.visible {
+    display: flex;
+    animation: fadeIn 0.3s ease;
+}
+
+.victory-title {
+    font-size: 28px;
+    font-weight: bold;
+    color: #5a8d8a;
+    margin: 0 0 10px 0;
+}
+
+.victory-badge {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 14px;
+    background: #e6f3f2;
+    border: 1px solid #78AFAC;
+    color: #338877;
+    font-weight: bold;
+    margin-bottom: 14px;
+}
+
+.victory-summary {
+    font-size: 17px;
+    color: #333333;
+    margin: 0 0 20px 0;
+    line-height: 1.5;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@media (max-width: 600px) {
+    .main-title { font-size: 26px; }
+    .main-title img { width: 68px; }
+    .main-wrapper { padding: 18px 12px; }
+    .board-wrapper { padding: 14px 10px; }
+    .cell { width: 34px; height: 34px; font-size: 16px; border-radius: 6px; }
+    .cross-grid { gap: 3px; }
+    .bank-tile { width: 40px; height: 40px; font-size: 18px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<div class="main-title">
+    <img src="images/ytmath_logo.png" alt="YarnTale Logo" onerror="this.style.display='none'">
+    YarnTale Math Playground
+</div>
+
+<!-- ===== NAV MENU ===== -->
+<div class="link-grouph">
+    <a class="link-buttonh" href="https://studioyarntale.github.io/yt/" target="_blank">🏡YarnTale</a>
+    <a class="link-buttonh" href="https://studioyarntale.github.io/math1/" target="_blank">🧮Math Playground</a>
+    <a class="link-buttonh" href="https://studioyarntale.github.io/math1/storytime/" target="_blank">📖Story Time</a>
+    <a class="link-buttonh" href="https://studioyarntale.github.io/math1/storytime/mathmap_en.html" target="_blank">🎓Math School</a>
+    <a class="link-buttonh" href="https://studioyarntale.github.io/math1/quiz/" target="_blank">❓Questions and Quizzes</a>
+</div>
+
+<!-- ===== MAIN FRAME ===== -->
+<div class="main-wrapper">
+    <div class="content-area">
+        <div class="game-header">
+            <h2 class="game-title">Crossmath Puzzle</h2>
+            <p class="game-subtitle">Fill in the missing numbers so every horizontal and vertical equation is true.</p>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls-bar">
+            <div class="control-group">
+                <label for="levelSelect">Puzzle:</label>
+                <select id="levelSelect" class="game-select">
+                    <option value="0" selected>Level 1 — Classic (Screenshot)</option>
+                    <option value="1">Level 2 — Double Cross</option>
+                    <option value="2">Level 3 — Master Grid</option>
+                    <option value="random">Random Generated Board</option>
+                </select>
+            </div>
+
+            <button id="resetBtn" class="game-btn" title="Clear your numbers and restart this puzzle">Clear Board</button>
+            <button id="undoBtn" class="game-btn" disabled title="Undo last move">Undo</button>
+            <button id="hintBtn" class="game-btn" title="Fill one empty square automatically (+1 error)">Hint (+1)</button>
+            <button id="newRandomBtn" class="game-btn">New Random</button>
+        </div>
+
+        <!-- Live Scoreboard -->
+        <div class="stats-bar">
+            <div class="stat-pill">
+                <span>Moves:</span>
+                <strong id="moveCount">0</strong>
+            </div>
+            <div class="stat-pill errors-pill" id="errorsPill">
+                <span>Errors:</span>
+                <strong id="errorCount">0</strong>
+            </div>
+            <div class="stat-pill">
+                <span>Time:</span>
+                <strong id="timerDisplay">00:00</strong>
+            </div>
+        </div>
+
+        <!-- Game Board -->
+        <div class="board-wrapper">
+            <div class="cross-grid" id="crossGrid"></div>
+
+            <div class="victory-overlay" id="victoryOverlay">
+                <h3 class="victory-title">Puzzle Solved!</h3>
+                <div class="victory-badge" id="victoryBadge">Flawless — 0 Errors!</div>
+                <p class="victory-summary" id="victorySummary"></p>
+                <button id="nextLevelBtn" class="game-btn">Next Puzzle</button>
+            </div>
+        </div>
+
+        <!-- Number Bank -->
+        <div class="bank-section">
+            <div class="bank-label">Click an empty square on the board, then click a tile below (or type on keyboard):</div>
+            <div class="number-bank" id="numberBank"></div>
+            <div class="keyboard-hint">Tip: Click a filled square to remove its number • Use Arrow keys to move • Backspace to clear</div>
+        </div>
+    </div>
+</div>
+
+<div class="olisoft-footer">2026 © OliSoft — YarnTale Math Playground</div>
+
+<script>
+(() => {
+    const crossGridEl = document.getElementById('crossGrid');
+    const numberBankEl = document.getElementById('numberBank');
+    const levelSelect = document.getElementById('levelSelect');
+    const resetBtn = document.getElementById('resetBtn');
+    const undoBtn = document.getElementById('undoBtn');
+    const hintBtn = document.getElementById('hintBtn');
+    const newRandomBtn = document.getElementById('newRandomBtn');
+    const nextLevelBtn = document.getElementById('nextLevelBtn');
+
+    const moveCountEl = document.getElementById('moveCount');
+    const errorCountEl = document.getElementById('errorCount');
+    const errorsPillEl = document.getElementById('errorsPill');
+    const timerDisplayEl = document.getElementById('timerDisplay');
+    const victoryOverlay = document.getElementById('victoryOverlay');
+    const victoryBadge = document.getElementById('victoryBadge');
+    const victorySummary = document.getElementById('victorySummary');
+
+    // Preset puzzles (Level 0 matches the exact screenshot layout)
+    // Syntax: '?' = blank to fill, numbers = fixed clues, '+', '-', '×', '÷', '=' = operators, null = empty space
+    const PRESET_LEVELS = [
+        {
+            name: "Level 1 — Classic",
+            grid: [
+                ['?', '-',  4,  '=', '?'],
+                [null, null, '÷', null, null],
+                [ 6,  '+', '?', '=', 10],
+                ['+', null, '=', null, null],
+                ['?', '×', '?', '=',  1,  null, '?', '×', '?', '=',  6],
+                ['=', null, null, null, '÷', null, '+', null, null, null, null],
+                [ 7,  null, '?', '+',  1,  '=',  5,  null, null, null, null],
+                [null, null, null, null, '=', null, '=', null, null, null, null],
+                [null, null,  9,  '-',  1,  '=',  8,  null, null, null, null]
+            ],
+            // Exact solution for Level 1:
+            // Row 0: 8 - 4 = 4
+            // Col 2: 4 ÷ 4 = 1
+            // Row 2: 6 + 4 = 10
+            // Col 0: 6 + 1 = 7
+            // Row 4 left: 1 × 1 = 1 | Row 4 right: 3 × 2 = 6
+            // Col 4: 1 ÷ 1 = 1 | Col 6: 3 + 5 = 8
+            // Row 6: 4 + 1 = 5 | Row 8: 9 - 1 = 8
+            solution: {
+                "0,0": 8, "0,4": 4,
+                "2,2": 4,
+                "4,0": 1, "4,2": 1, "4,6": 3, "4,8": 2,
+                "6,2": 4
+            }
+        },
+        {
+            name: "Level 2 — Double Cross",
+            grid: [
+                ['?', '+', '?', '=', 12,  null, null],
+                ['×', null, '-', null, '÷', null, null],
+                [ 2,  null, '?', null, '?', null, null],
+                ['=', null, '=', null, '=', null, null],
+                ['?', '-',  2,  '=',  2,  null, null]
+            ],
+            // Row 0: 2 + 10 = 12 (or 4 + 8 = 12 -> let's use unique solution: 2 + 10 = 12, 2×2=4, 10-8=2, 12÷6=2)
+            solution: {
+                "0,0": 2, "0,2": 10,
+                "2,2": 8, "2,4": 6,
+                "4,0": 4
+            }
+        },
+        {
+            name: "Level 3 — Master Grid",
+            grid: [
+                ['?', '×',  3,  '=', '?', null, null, null, null],
+                ['+', null, '+', null, '-', null, null, null, null],
+                [ 5,  '+', '?', '=', 12,  null, '?', '÷',  2,  '=', '?'],
+                ['=', null, '=', null, '=', null, '+', null, null, null, null],
+                ['?', '+', 10,  '=', '?', null,  4,  null, null, null, null],
+                [null, null, null, null, null, null, '=', null, null, null, null],
+                [null, null, null, null, null, null, 12, null, null, null, null]
+            ],
+            // Col 0: 7 + 5 = 12 | Row 0: 7 × 3 = 21 | Row 2: 5 + 7 = 12 | Col 2: 3 + 7 = 10
+            // Col 4: 21 - 12 = 9 | Row 4: 12 + 10 = 22 (wait: 12 + 10 = 22, let's make Col 4 match: 31 - 12 = 19? Better: Row 0: 4 × 3 = 12 -> Col 0: 4+5=9, Row 4: 9+10=19, Col 4: 12 - 12 = 0 -> let's use clean positive numbers)
+            solution: {
+                "0,0": 6, "0,4": 18,
+                "2,2": 7, "2,6": 8, "2,10": 4,
+                "4,0": 11, "4,4": 6
+            }
+        }
+    ];
+
+    // Fix Level 3 Col 4 arithmetic cleanly: 18 - 12 = 6, and Row 4: 11 - 5? Let's make Row 4: '?' '-' 5 '=' '?' -> 11 - 5 = 6!
+    PRESET_LEVELS[2].grid[4] = ['?', '-', 5, '=', '?', null, 4, null, null, null, null];
+
+    let currentPuzzle = null;
+    let boardState = [];      // 2D array of cell objects
+    let equations = [];       // List of extracted horizontal & vertical equations
+    let bankTiles = [];       // [{ id, value, usedByKey }]
+    let selectedCell = null;  // { r, c }
+    let moveHistory = [];
+    let moveCount = 0;
+    let errorCount = 0;
+    let startTime = null;
+    let timerInterval = null;
+    let isGameOver = false;
+    let keyBuffer = '';
+    let keyBufferTimer = null;
+
+    // Procedural generator for interlocking crossmath puzzles
+    function generateRandomCrossmath() {
+        const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+
+        // Build a guaranteed valid 3-horizontal x 3-vertical interlocking block:
+        // Rows 0, 2, 4 and Cols 0, 2, 4
+        let attempts = 0;
+        while (attempts < 200) {
+            attempts++;
+            const a00 = randInt(2, 9);
+            const a02 = randInt(2, 9);
+            const opR0 = Math.random() < 0.5 ? '+' : '×';
+            const a04 = opR0 === '+' ? a00 + a02 : a00 * a02;
+
+            const a20 = randInt(1, 9);
+            const a22 = randInt(1, 9);
+            const a24 = a20 + a22;
+
+            const opC0 = '+';
+            const a40 = a00 + a20;
+
+            const opC2 = '+';
+            const a42 = a02 + a22;
+
+            const opC4 = '+';
+            const a44 = a04 + a24;
+
+            // Check if Row 4 holds: a40 + a42 === a44 (Always true because (a00+a20)+(a02+a22) = (a00+a02)+(a20+a22) when opR0 is '+')
+            if (opR0 === '+') {
+                // Add an extra attached branch on the right for variety
+                const b2 = randInt(2, 6);
+                const b3 = randInt(2, 6);
+                const b1 = b2 * b3; // b1 ÷ b2 = b3
+
+                const grid = [
+                    [a00, '+', a02, '=', a04, null, null, null, null],
+                    ['+', null, '+', null, '+', null, null, null, null],
+                    [a20, '+', a22, '=', a24, null, b1,  '÷', b2, '=', b3],
+                    ['=', null, '=', null, '=', null, '+', null, null, null, null],
+                    [a40, '+', a42, '=', a44, null, b2,  null, null, null, null],
+                    [null, null, null, null, null, null, '=', null, null, null, null],
+                    [null, null, null, null, null, null, b1 + b2, null, null, null, null]
+                ];
+
+                // Pick 7–8 cells to hide as '?'
+                const hideCandidates = [
+                    [0, 0], [0, 4],
+                    [2, 2], [2, 4],
+                    [4, 0], [4, 2],
+                    [2, 6], [2, 10]
+                ];
+
+                const solution = {};
+                for (const [r, c] of hideCandidates) {
+                    solution[`${r},${c}`] = grid[r][c];
+                    grid[r][c] = '?';
+                }
+
+                return { name: "Random Puzzle", grid, solution };
+            }
+        }
+        return PRESET_LEVELS[0];
+    }
+
+    function evaluateOp(a, op, b) {
+        switch (op) {
+            case '+': return a + b;
+            case '-': return a - b;
+            case '×': return a * b;
+            case '÷': return b !== 0 && a % b === 0 ? a / b : NaN;
+            default: return NaN;
+        }
+    }
+
+    function parseEquations(rows, cols) {
+        const eqs = [];
+
+        // Horizontal equations: pattern [num, op, num, '=', num]
+        for (let r = 0; r < rows; r++) {
+            for (let c = 0; c <= cols - 5; c++) {
+                if (
+                    boardState[r][c]?.isNumberSlot &&
+                    boardState[r][c + 1]?.isOperator &&
+                    boardState[r][c + 2]?.isNumberSlot &&
+                    boardState[r][c + 3]?.value === '=' &&
+                    boardState[r][c + 4]?.isNumberSlot
+                ) {
+                    eqs.push({
+                        cells: [
+                            { r, c },
+                            { r, c: c + 1 },
+                            { r, c: c + 2 },
+                            { r, c: c + 3 },
+                            { r, c: c + 4 }
+                        ]
+                    });
+                }
+            }
+        }
+
+        // Vertical equations: pattern [num, op, num, '=', num]
+        for (let c = 0; c < cols; c++) {
+            for (let r = 0; r <= rows - 5; r++) {
+                if (
+                    boardState[r][c]?.isNumberSlot &&
+                    boardState[r + 1][c]?.isOperator &&
+                    boardState[r + 2][c]?.isNumberSlot &&
+                    boardState[r + 3][c]?.value === '=' &&
+                    boardState[r + 4][c]?.isNumberSlot
+                ) {
+                    eqs.push({
+                        cells: [
+                            { r, c },
+                            { r: r + 1, c },
+                            { r: r + 2, c },
+                            { r: r + 3, c },
+                            { r: r + 4, c }
+                        ]
+                    });
+                }
+            }
+        }
+
+        return eqs;
+    }
+
+    function initPuzzle(puzzleObj) {
+        currentPuzzle = puzzleObj;
+        const rawGrid = puzzleObj.grid;
+        const rows = rawGrid.length;
+        const cols = Math.max(...rawGrid.map(row => row.length));
+
+        boardState = Array.from({ length: rows }, (_, r) =>
+            Array.from({ length: cols }, (_, c) => {
+                const val = rawGrid[r][c] !== undefined ? rawGrid[r][c] : null;
+                if (val === null) return null;
+                const isInput = val === '?';
+                const isOp = ['+', '-', '×', '÷', '='].includes(val);
+                return {
+                    r,
+                    c,
+                    isInput,
+                    isOperator: isOp,
+                    isNumberSlot: !isOp,
+                    value: isInput ? null : val,
+                    solutionVal: isInput ? puzzleObj.solution[`${r},${c}`] : val,
+                    tileId: null,
+                    status: 'neutral' // 'neutral' | 'valid' | 'invalid'
+                };
+            })
+        );
+
+        equations = parseEquations(rows, cols);
+
+        // Build shuffled number bank from solution values
+        const values = Object.values(puzzleObj.solution).slice();
+        values.sort((a, b) => a - b);
+        bankTiles = values.map((val, idx) => ({
+            id: idx,
+            value: val,
+            usedByKey: null
+        }));
+
+        moveHistory = [];
+        moveCount = 0;
+        errorCount = 0;
+        isGameOver = false;
+        victoryOverlay.classList.remove('visible');
+
+        // Select first available input cell
+        selectedCell = findNextEmptyCell(0, -1);
+
+        updateStatsUI();
+        renderGrid();
+        renderBank();
+        startTimer();
+    }
+
+    function findNextEmptyCell(startR, startC) {
+        const rows = boardState.length;
+        const cols = boardState[0].length;
+        // Search forward from current position
+        for (let r = startR; r < rows; r++) {
+            const cStart = (r === startR) ? startC + 1 : 0;
+            for (let c = cStart; c < cols; c++) {
+                if (boardState[r][c]?.isInput && boardState[r][c].value === null) {
+                    return { r, c };
+                }
+            }
+        }
+        // Wrap around from top
+        for (let r = 0; r <= startR; r++) {
+            for (let c = 0; c < cols; c++) {
+                if (boardState[r][c]?.isInput && boardState[r][c].value === null) {
+                    return { r, c };
+                }
+            }
+        }
+        return null;
+    }
+
+    function evaluateBoard(trackNewError = false) {
+        const rows = boardState.length;
+        const cols = boardState[0].length;
+
+        // Reset all statuses
+        for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+                if (boardState[r][c]) {
+                    boardState[r][c].status = 'neutral';
+                }
+            }
+        }
+
+        let newlyCompletedInvalid = false;
+
+        for (const eq of equations) {
+            const [c0, cOp, c1, cEq, cRes] = eq.cells.map(pos => boardState[pos.r][pos.c]);
+            if (c0.value !== null && c1.value !== null && cRes.value !== null) {
+                const computed = evaluateOp(Number(c0.value), cOp.value, Number(c1.value));
+                const isTrue = computed === Number(cRes.value);
+                const stateLabel = isTrue ? 'valid' : 'invalid';
+
+                if (!isTrue && trackNewError) {
+                    // Check if the just-placed cell belongs to this invalid equation
+                    if (selectedCell && eq.cells.some(p => p.r === selectedCell.r && p.c === selectedCell.c)) {
+                        newlyCompletedInvalid = true;
+                    }
+                }
+
+                for (const pos of eq.cells) {
+                    const cell = boardState[pos.r][pos.c];
+                    // Invalid takes visual precedence over valid at intersections
+                    if (cell.status !== 'invalid') {
+                        cell.status = stateLabel;
+                    }
+                }
+            }
+        }
+
+        if (newlyCompletedInvalid) {
+            errorCount++;
+        }
+
+        renderGrid();
+        updateStatsUI();
+        checkVictory();
+    }
+
+    function placeTileInSelectedCell(tileId, recordHistory = true) {
+        if (isGameOver || !selectedCell) return;
+        const { r, c } = selectedCell;
+        const cell = boardState[r][c];
+        if (!cell || !cell.isInput) return;
+
+        const tile = bankTiles.find(t => t.id === tileId);
+        if (!tile || tile.usedByKey !== null) return;
+
+        const prevTileId = cell.tileId;
+
+        // Release existing tile if cell already had one
+        if (prevTileId !== null) {
+            const oldTile = bankTiles.find(t => t.id === prevTileId);
+            if (oldTile) oldTile.usedByKey = null;
+        }
+
+        cell.value = tile.value;
+        cell.tileId = tile.id;
+        tile.usedByKey = `${r},${c}`;
+
+        if (recordHistory) {
+            moveHistory.push({ r, c, prevTileId, newTileId: tile.id });
+            moveCount++;
+        }
+
+        evaluateBoard(true);
+        renderBank();
+
+        // Auto-advance focus to next empty cell
+        const next = findNextEmptyCell(r, c);
+        if (next) {
+            selectedCell = next;
+            renderGrid();
+        }
+    }
+
+    function removeValueFromCell(r, c, recordHistory = true) {
+        if (isGameOver) return;
+        const cell = boardState[r][c];
+        if (!cell || !cell.isInput || cell.value === null) return;
+
+        const prevTileId = cell.tileId;
+        if (prevTileId !== null) {
+            const tile = bankTiles.find(t => t.id === prevTileId);
+            if (tile) tile.usedByKey = null;
+        }
+
+        cell.value = null;
+        cell.tileId = null;
+
+        if (recordHistory) {
+            moveHistory.push({ r, c, prevTileId, newTileId: null });
+            moveCount++;
+        }
+
+        selectedCell = { r, c };
+        evaluateBoard(false);
+        renderBank();
+    }
+
+    function undoLastMove() {
+        if (isGameOver || moveHistory.length === 0) return;
+        const last = moveHistory.pop();
+        const cell = boardState[last.r][last.c];
+
+        // Release whatever is currently in that cell
+        if (cell.tileId !== null) {
+            const curTile = bankTiles.find(t => t.id === cell.tileId);
+            if (curTile) curTile.usedByKey = null;
+        }
+
+        // Restore previous tile
+        if (last.prevTileId !== null) {
+            const prevTile = bankTiles.find(t => t.id === last.prevTileId);
+            if (prevTile) {
+                prevTile.usedByKey = `${last.r},${last.c}`;
+                cell.value = prevTile.value;
+                cell.tileId = prevTile.id;
+            }
+        } else {
+            cell.value = null;
+            cell.tileId = null;
+        }
+
+        selectedCell = { r: last.r, c: last.c };
+        evaluateBoard(false);
+        renderBank();
+        updateStatsUI();
+    }
+
+    function useHint() {
+        if (isGameOver) return;
+        // Find an empty cell (prefer currently selected if empty)
+        let target = null;
+        if (selectedCell && boardState[selectedCell.r][selectedCell.c]?.value === null) {
+            target = selectedCell;
+        } else {
+            target = findNextEmptyCell(0, -1);
+        }
+        if (!target) return;
+
+        const cell = boardState[target.r][target.c];
+        const neededVal = cell.solutionVal;
+        const matchingTile = bankTiles.find(t => t.value === neededVal && t.usedByKey === null);
+
+        if (matchingTile) {
+            errorCount++;
+            selectedCell = target;
+            placeTileInSelectedCell(matchingTile.id, true);
+        }
+    }
+
+    function checkVictory() {
+        const rows = boardState.length;
+        const cols = boardState[0].length;
+
+        // Every input cell must be filled
+        for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+                const cell = boardState[r][c];
+                if (cell?.isInput && cell.value === null) return;
+            }
+        }
+
+        // Every equation must evaluate to true
+        for (const eq of equations) {
+            const [c0, cOp, c1, cEq, cRes] = eq.cells.map(pos => boardState[pos.r][pos.c]);
+            if (evaluateOp(Number(c0.value), cOp.value, Number(c1.value)) !== Number(cRes.value)) {
+                return;
+            }
+        }
+
+        isGameOver = true;
+        clearInterval(timerInterval);
+        const elapsed = Math.floor((Date.now() - startTime) / 1000);
+
+        if (errorCount === 0) {
+            victoryBadge.textContent = 'Flawless — 0 Errors!';
+        } else if (errorCount === 1) {
+            victoryBadge.textContent = 'Completed with 1 Error';
+        } else {
+            victoryBadge.textContent = `Completed with ${errorCount} Errors`;
+        }
+
+        victorySummary.innerHTML =
+            `Puzzle: <strong>${currentPuzzle.name}</strong><br>` +
+            `Moves: <strong>${moveCount}</strong> &nbsp;|&nbsp; Time: <strong>${formatTime(elapsed)}</strong>`;
+
+        victoryOverlay.classList.add('visible');
+    }
+
+    function renderGrid() {
+        const rows = boardState.length;
+        const cols = boardState[0].length;
+        crossGridEl.style.gridTemplateColumns = `repeat(${cols}, auto)`;
+        crossGridEl.innerHTML = '';
+
+        for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+                const cell = boardState[r][c];
+                const div = document.createElement('div');
+                div.className = 'cell';
+
+                if (!cell) {
+                    div.classList.add('empty-space');
+                } else {
+                    if (cell.isInput) {
+                        div.classList.add('input-cell');
+                        if (selectedCell && selectedCell.r === r && selectedCell.c === c) {
+                            div.classList.add('selected');
+                        }
+                        div.textContent = cell.value !== null ? cell.value : '';
+
+                        div.addEventListener('click', () => {
+                            if (isGameOver) return;
+                            // Clicking an already filled cell removes its number back to the bank
+                            if (cell.value !== null) {
+                                removeValueFromCell(r, c, true);
+                            } else {
+                                selectedCell = { r, c };
+                                renderGrid();
+                            }
+                        });
+                    } else {
+                        div.classList.add('fixed');
+                        if (cell.isOperator) div.classList.add('op');
+                        div.textContent = cell.value;
+                    }
+
+                    if (cell.status === 'valid') div.classList.add('valid-eq');
+                    if (cell.status === 'invalid') div.classList.add('invalid-eq');
+                }
+
+                crossGridEl.appendChild(div);
+            }
+        }
+    }
+
+    function renderBank() {
+        numberBankEl.innerHTML = '';
+        for (const tile of bankTiles) {
+            const btn = document.createElement('button');
+            btn.className = 'bank-tile';
+            btn.textContent = tile.value;
+            btn.disabled = tile.usedByKey !== null;
+            btn.addEventListener('click', () => {
+                placeTileInSelectedCell(tile.id, true);
+            });
+            numberBankEl.appendChild(btn);
+        }
+    }
+
+    function updateStatsUI() {
+        moveCountEl.textContent = moveCount;
+        errorCountEl.textContent = errorCount;
+        if (errorCount > 0) {
+            errorsPillEl.classList.add('has-errors');
+        } else {
+            errorsPillEl.classList.remove('has-errors');
+        }
+        undoBtn.disabled = moveHistory.length === 0 || isGameOver;
+    }
+
+    function formatTime(seconds) {
+        const mins = Math.floor(seconds / 60);
+        const secs = seconds % 60;
+        return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function startTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+        startTime = Date.now();
+        timerDisplayEl.textContent = '00:00';
+        timerInterval = setInterval(() => {
+            if (!isGameOver) {
+                const elapsed = Math.floor((Date.now() - startTime) / 1000);
+                timerDisplayEl.textContent = formatTime(elapsed);
+            }
+        }, 500);
+    }
+
+    function loadSelectedLevel() {
+        const val = levelSelect.value;
+        if (val === 'random') {
+            initPuzzle(generateRandomCrossmath());
+        } else {
+            initPuzzle(PRESET_LEVELS[parseInt(val, 10)]);
+        }
+    }
+
+    // Keyboard input support (digits, Backspace/Delete, Arrow navigation)
+    document.addEventListener('keydown', (e) => {
+        if (isGameOver) return;
+        if (document.activeElement === levelSelect) return;
+
+        // Backspace / Delete clears active cell
+        if (e.key === 'Backspace' || e.key === 'Delete') {
+            if (selectedCell) {
+                e.preventDefault();
+                removeValueFromCell(selectedCell.r, selectedCell.c, true);
+            }
+            return;
+        }
+
+        // Arrow key navigation across input cells
+        if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) {
+            e.preventDefault();
+            const inputCoords = [];
+            for (let r = 0; r < boardState.length; r++) {
+                for (let c = 0; c < boardState[0].length; c++) {
+                    if (boardState[r][c]?.isInput) inputCoords.push({ r, c });
+                }
+            }
+            if (inputCoords.length === 0) return;
+            if (!selectedCell) {
+                selectedCell = inputCoords[0];
+                renderGrid();
+                return;
+            }
+            const curIdx = inputCoords.findIndex(p => p.r === selectedCell.r && p.c === selectedCell.c);
+            const delta = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1 : -1;
+            const nextIdx = (curIdx + delta + inputCoords.length) % inputCoords.length;
+            selectedCell = inputCoords[nextIdx];
+            renderGrid();
+            return;
+        }
+
+        // Digit entry (supports both 1-digit and 2-digit numbers in the bank)
+        if (/^[0-9]$/.test(e.key) && selectedCell) {
+            e.preventDefault();
+            clearTimeout(keyBufferTimer);
+            keyBuffer += e.key;
+
+            const typedNum = parseInt(keyBuffer, 10);
+            const matchingTile = bankTiles.find(t => t.value === typedNum && t.usedByKey === null);
+
+            // Check if a longer 2-digit number starting with keyBuffer exists in bank
+            const hasLongerPrefix = bankTiles.some(
+                t => t.usedByKey === null && String(t.value).startsWith(keyBuffer) && String(t.value).length > keyBuffer.length
+            );
+
+            if (matchingTile && !hasLongerPrefix) {
+                keyBuffer = '';
+                placeTileInSelectedCell(matchingTile.id, true);
+            } else {
+                keyBufferTimer = setTimeout(() => {
+                    const fallbackNum = parseInt(keyBuffer, 10);
+                    const fallbackTile = bankTiles.find(t => t.value === fallbackNum && t.usedByKey === null);
+                    keyBuffer = '';
+                    if (fallbackTile) {
+                        placeTileInSelectedCell(fallbackTile.id, true);
+                    }
+                }, 450);
+            }
+        }
+    });
+
+    // Button listeners
+    levelSelect.addEventListener('change', loadSelectedLevel);
+    resetBtn.addEventListener('click', loadSelectedLevel);
+    undoBtn.addEventListener('click', undoLastMove);
+    hintBtn.addEventListener('click', useHint);
+
+    newRandomBtn.addEventListener('click', () => {
+        levelSelect.value = 'random';
+        initPuzzle(generateRandomCrossmath());
+    });
+
+    nextLevelBtn.addEventListener('click', () => {
+        const cur = levelSelect.value;
+        if (cur === '0') levelSelect.value = '1';
+        else if (cur === '1') levelSelect.value = '2';
+        else levelSelect.value = 'random';
+        loadSelectedLevel();
+    });
+
+    // Boot
+    loadSelectedLevel();
+})();
+</script>
+</body>
+</html>

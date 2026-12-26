@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Formulae &amp; Visual Cards | Studio YarnTale</title>
+<meta name="description" content="Mathematical formulae reference and visual study cards for Studio YarnTale.">
+<meta name="author" content="OliSoft">
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+:root{
+  --page:#f1faf7;
+  --surface:#ffffff;
+  --card:#fff5d9;
+  --card-border:#e5c884;
+  --frame:#39998d;
+  --ink:#267f79;
+  --text:#1f3d3a;
+  --muted:#5c7873;
+  --accent:#ed6938;
+  --pill:#e7f5f1;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  padding:22px 16px 48px;
+  background:var(--page);
+  color:var(--text);
+  font-family:"Trebuchet MS",Arial,sans-serif;
+  line-height:1.45;
+}
+.wrap{
+  max-width:1040px;
+  margin:0 auto;
+}
+header{
+  text-align:center;
+  margin-bottom:20px;
+}
+h1{
+  margin:0 0 6px;
+  color:var(--ink);
+  font-size:clamp(1.8rem,4.5vw,2.7rem);
+  line-height:1.15;
+}
+.subtitle{
+  margin:0 0 16px;
+  color:var(--accent);
+  font-size:clamp(.98rem,2.2vw,1.22rem);
+}
+.toolbar{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+  margin-bottom:18px;
+}
+.toolbar button, .toolbar select{
+  border:1.5px solid #72bdb2;
+  border-radius:999px;
+  padding:8px 16px;
+  background:var(--pill);
+  color:var(--ink);
+  font:inherit;
+  font-size:.98rem;
+  font-weight:700;
+  cursor:pointer;
+}
+.toolbar button.active{
+  background:var(--frame);
+  color:#ffffff;
+  border-color:var(--frame);
+}
+.toolbar button:hover, .toolbar select:hover{
+  filter:brightness(0.97);
+}
+.section-block{
+  background:var(--surface);
+  border:3px solid var(--frame);
+  border-radius:24px;
+  padding:20px 22px;
+  margin-bottom:22px;
+  box-shadow:0 8px 24px rgba(38,127,121,0.06);
+}
+.section-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  border-bottom:2px dashed #c8e5de;
+  padding-bottom:10px;
+  margin-bottom:16px;
+}
+.section-head h2{
+  margin:0;
+  color:var(--ink);
+  font-size:1.35rem;
+}
+.section-tag{
+  background:var(--card);
+  border:1px solid var(--card-border);
+  color:#5f4316;
+  border-radius:999px;
+  padding:3px 12px;
+  font-size:.85rem;
+  font-weight:700;
+}
+.formula-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(270px,1fr));
+  gap:14px;
+}
+.f-card{
+  background:var(--card);
+  border:1.5px solid var(--card-border);
+  border-radius:16px;
+  padding:14px 16px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:10px;
+}
+.f-title{
+  font-size:.88rem;
+  font-weight:700;
+  color:var(--muted);
+}
+.f-math{
+  font-size:1.06rem;
+  overflow-x:auto;
+  padding:4px 0;
+}
+.f-actions{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  font-size:.8rem;
+  color:var(--muted);
+}
+.copy-btn{
+  border:1px solid #9ccbc3;
+  background:#ffffff;
+  color:var(--ink);
+  border-radius:8px;
+  padding:3px 9px;
+  font:inherit;
+  font-size:.8rem;
+  font-weight:700;
+  cursor:pointer;
+}
+.copy-btn:hover{background:var(--pill)}
+
+/* Flashcard deck mode */
+.deck-panel{
+  display:none;
+  background:var(--surface);
+  border:4px solid var(--frame);
+  border-radius:26px;
+  padding:24px;
+  box-shadow:0 12px 28px rgba(38,127,121,0.08);
+}
+.deck-panel.active{display:block}
+.reference-panel.hidden{display:none}
+.deck-top{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:18px;
+}
+.flashcard{
+  background:var(--card);
+  border:2px solid var(--card-border);
+  border-radius:22px;
+  padding:26px 22px;
+  min-height:280px;
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:20px;
+  align-items:center;
+}
+@media(max-width:700px){
+  .flashcard{grid-template-columns:1fr;text-align:center}
+  .f-actions{justify-content:center}
+}
+.fc-topic{
+  font-size:.9rem;
+  font-weight:700;
+  color:var(--accent);
+  margin-bottom:6px;
+}
+.fc-name{
+  font-size:1.35rem;
+  font-weight:700;
+  color:var(--ink);
+  margin-bottom:12px;
+}
+.fc-formula{
+  font-size:1.18rem;
+  padding:10px 14px;
+  background:rgba(255,255,255,0.72);
+  border-radius:14px;
+  border:1px solid var(--card-border);
+  overflow-x:auto;
+}
+.fc-formula.hidden-answer{
+  filter:blur(7px);
+  user-select:none;
+}
+.fc-art{
+  width:170px;
+  height:150px;
+  background:#ffffff;
+  border:1.5px solid var(--card-border);
+  border-radius:16px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:0 auto;
+}
+.deck-nav{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:18px;
+}
+.deck-nav button{
+  border:1.5px solid #72bdb2;
+  border-radius:999px;
+  padding:9px 18px;
+  background:var(--pill);
+  color:var(--ink);
+  font:inherit;
+  font-weight:700;
+  cursor:pointer;
+}
+.deck-nav button:hover{background:#d4eee7}
+.toast{
+  position:fixed;
+  bottom:18px;
+  right:18px;
+  background:var(--ink);
+  color:#ffffff;
+  padding:9px 16px;
+  border-radius:999px;
+  font-size:.9rem;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .25s ease;
+}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>📐 Formulae &amp; Visual Cards</h1>
+    <p class="subtitle">Studio YarnTale — Reference sheet &amp; interactive study cards</p>
+  </header>
+
+  <div class="toolbar">
+    <button id="btnRef" class="active" type="button">Reference Sheet</button>
+    <button id="btnDeck" type="button">Study Cards</button>
+    <select id="topicFilter" aria-label="Filter by topic">
+      <option value="all">All topics</option>
+    </select>
+    <button id="btnToggleAnswers" type="button" style="display:none">Hide / Show formula</button>
+  </div>
+
+  <main id="referenceView" class="reference-panel"></main>
+
+  <section id="deckView" class="deck-panel" aria-label="Study cards">
+    <div class="deck-top">
+      <span id="cardCounter" style="font-weight:700;color:var(--ink)">Card 1 / 1</span>
+      <span id="cardTopicBadge" class="section-tag">Topic</span>
+    </div>
+    <div class="flashcard">
+      <div>
+        <div id="fcTopic" class="fc-topic"></div>
+        <div id="fcName" class="fc-name"></div>
+        <div id="fcFormula" class="fc-formula"></div>
+      </div>
+      <div id="fcArt" class="fc-art"></div>
+    </div>
+    <div class="deck-nav">
+      <button id="prevCard" type="button">← Previous</button>
+      <button id="randomCard" type="button">Random card</button>
+      <button id="nextCard" type="button">Next →</button>
+    </div>
+  </section>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite">LaTeX copied</div>
+
+<script>
+(()=>{
+"use strict";
+
+const SECTIONS = [
+  {
+    id: "arithmetic",
+    title: "1. Basic Arithmetic, Proportions & Percentages",
+    tag: "Core laws",
+    items: [
+      {
+        name: "Commutativity & associativity of addition",
+        latex: "$$a+b = b+a, \\quad a+(b+c) = (a+b)+c$$",
+        raw: "a+b = b+a, a+(b+c) = (a+b)+c",
+        diagram: "balance"
+      },
+      {
+        name: "Repeated addition & multiplication",
+        latex: "$$a+a+a = 3a, \\quad \\underbrace{a+a+\\cdots+a}_{n} = na$$",
+        raw: "a+a+a = 3a, \\underbrace{a+a+\\cdots+a}_{n} = na",
+        diagram: "segments"
+      },
+      {
+        name: "Commutativity, associativity & distributivity",
+        latex: "$$ab = ba, \\quad a(bc) = (ab)c, \\quad a(b+c) = ab+ac$$",
+        raw: "ab = ba, a(bc) = (ab)c, a(b+c) = ab+ac",
+        diagram: "rect"
+      },
+      {
+        name: "Subtraction & repeated powers",
+        latex: "$$a+(-b) = a-b, \\quad aaa = a^3, \\quad \\underbrace{aaaa\\cdots a}_{n} = a^n$$",
+        raw: "a+(-b) = a-b, aaa = a^3, \\underbrace{aaaa\\cdots a}_{n} = a^n",
+        diagram: "cube"
+      },
+      {
+        name: "Proportions & fraction scaling",
+        latex: "$$\\frac{a}{b}=\\frac{c}{d} \\iff ad=bc, \\quad \\frac{ac}{bc}=\\frac{a}{b}$$",
+        raw: "\\frac{a}{b}=\\frac{c}{d} \\iff ad=bc, \\frac{ac}{bc}=\\frac{a}{b}",
+        diagram: "segments"
+      },
+      {
+        name: "Addition & subtraction of fractions",
+        latex: "$$\\frac{a}{b}\\pm\\frac{c}{b}=\\frac{a\\pm c}{b}, \\quad \\frac{a}{b}\\pm\\frac{c}{d}=\\frac{ad\\pm bc}{bd}$$",
+        raw: "\\frac{a}{b}\\pm\\frac{c}{b}=\\frac{a\\pm c}{b}, \\frac{a}{b}\\pm\\frac{c}{d}=\\frac{ad\\pm bc}{bd}",
+        diagram: "segments"
+      },
+      {
+        name: "Multiplication & division of fractions",
+        latex: "$$\\frac{a}{b}\\cdot c=\\frac{ac}{b}, \\quad \\frac{a}{b}\\cdot\\frac{c}{d}=\\frac{ac}{bd}, \\quad \\frac{a}{b}\\div c=\\frac{a}{bc}, \\quad \\frac{a}{b}\\div\\frac{c}{d}=\\frac{ad}{bc}$$",
+        raw: "\\frac{a}{b}\\cdot c=\\frac{ac}{b}, \\frac{a}{b}\\cdot\\frac{c}{d}=\\frac{ac}{bd}, \\frac{a}{b}\\div c=\\frac{a}{bc}, \\frac{a}{b}\\div\\frac{c}{d}=\\frac{ad}{bc}",
+        diagram: "rect"
+      },
+      {
+        name: "Percentages & simple linear relation",
+        latex: "$$1\\%=\\frac{1}{100}, \\quad x = \\frac{pa}{100}, \\quad ax+b=c \\Rightarrow x=\\frac{c-b}{a}$$",
+        raw: "1\\%=\\frac{1}{100}, x = \\frac{pa}{100}, ax+b=c \\Rightarrow x=\\frac{c-b}{a}",
+        diagram: "balance"
+      }
+    ]
+  },
+  {
+    id: "algebra",
+    title: "2. Equations, Quadratics & Identities",
+    tag: "Algebra",
+    items: [
+      {
+        name: "Quadratic formula & reduced form",
+        latex: "$$ax^2+bx+c=0 \\Rightarrow x_{1,2}=\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}; \\quad x^2+px+q=0 \\Rightarrow x_{1,2}=-\\frac{p}{2}\\pm\\sqrt{\\left(\\frac{p}{2}\\right)^2-q}$$",
+        raw: "x_{1,2}=\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}",
+        diagram: "parabola"
+      },
+      {
+        name: "Incomplete quadratics & Vieta's formulas",
+        latex: "$$ax^2+c=0 \\Rightarrow x_{1,2}=\\pm\\sqrt{-\\frac{c}{a}}; \\quad ax^2+bx=0 \\Rightarrow x_1=0, x_2=-\\frac{b}{a}; \\quad x_1+x_2=-\\frac{b}{a},\\; x_1x_2=\\frac{c}{a}$$",
+        raw: "x_1+x_2=-\\frac{b}{a}, x_1x_2=\\frac{c}{a}",
+        diagram: "parabola"
+      },
+      {
+        name: "Factoring a quadratic trinomial",
+        latex: "$$ax^2+bx+c = a(x-x_1)(x-x_2)$$",
+        raw: "ax^2+bx+c = a(x-x_1)(x-x_2)",
+        diagram: "parabola"
+      },
+      {
+        name: "Squares & cubes of a sum / difference",
+        latex: "$$(a\\pm b)^2 = a^2\\pm 2ab+b^2, \\quad (a\\pm b)^3 = a^3\\pm 3a^2b+3ab^2\\pm b^3$$",
+        raw: "(a\\pm b)^2 = a^2\\pm 2ab+b^2, (a\\pm b)^3 = a^3\\pm 3a^2b+3ab^2\\pm b^3",
+        diagram: "square"
+      },
+      {
+        name: "Difference of squares & sum/difference of cubes",
+        latex: "$$a^2-b^2=(a-b)(a+b), \\quad a^3\\pm b^3=(a\\pm b)(a^2\\mp ab+b^2)$$",
+        raw: "a^2-b^2=(a-b)(a+b), a^3\\pm b^3=(a\\pm b)(a^2\\mp ab+b^2)",
+        diagram: "square"
+      },
+      {
+        name: "Binomial theorem & binomial coefficients",
+        latex: "$$(a+b)^n = \\sum_{k=0}^{n} C_n^k a^{n-k}b^k, \\quad C_n^1=n,\\; C_n^2=\\frac{n(n-1)}{2},\\; C_n^k=\\frac{n!}{(n-k)!k!}$$",
+        raw: "(a+b)^n = \\sum_{k=0}^{n} C_n^k a^{n-k}b^k",
+        diagram: "segments"
+      }
+    ]
+  },
+  {
+    id: "powers_roots_logs",
+    title: "3. Powers, Roots & Logarithms",
+    tag: "Exponents & logs",
+    items: [
+      {
+        name: "Laws of exponents & negative powers",
+        latex: "$$x^m x^n = x^{m+n}, \\quad \\frac{x^m}{x^n} = x^{m-n}, \\quad (x^m)^n = x^{mn}, \\quad (xy)^m = x^m y^m, \\quad \\left(\\frac{x}{y}\\right)^m = \\frac{x^m}{y^m}, \\quad a^{-n} = \\frac{1}{a^n}$$",
+        raw: "x^m x^n = x^{m+n}, \\frac{x^m}{x^n} = x^{m-n}, (x^m)^n = x^{mn}, a^{-n} = \\frac{1}{a^n}",
+        diagram: "cube"
+      },
+      {
+        name: "Roots & fractional exponents",
+        latex: "$$a^m = c \\iff a = \\sqrt[m]{c}, \\quad \\sqrt[n]{a^m} = a^{\\frac{m}{n}}, \\quad \\sqrt{a^2} = \vert{}a\vert{}, \\quad (\\sqrt{a})^2 = a$$",
+        raw: "\\sqrt[n]{a^m} = a^{\\frac{m}{n}}, \\sqrt{a^2} = |a|",
+        diagram: "square"
+      },
+      {
+        name: "Operations with radicals",
+        latex: "$$\\sqrt[m]{xy}=\\sqrt[m]{x}\\sqrt[m]{y}, \\quad \\sqrt[m]{\\frac{x}{y}}=\\frac{\\sqrt[m]{x}}{\\sqrt[m]{y}}, \\quad \\sqrt[n]{\\sqrt[m]{x}}=\\sqrt[nm]{x}, \\quad \\sqrt[n]{x}=\\sqrt[nm]{x^m}$$",
+        raw: "\\sqrt[m]{xy}=\\sqrt[m]{x}\\sqrt[m]{y}, \\sqrt[n]{\\sqrt[m]{x}}=\\sqrt[nm]{x}",
+        diagram: "square"
+      },
+      {
+        name: "Definition & basic identities of logarithms",
+        latex: "$$a^b = c \\iff b = \\log_a c \\quad (a>0, a\\neq 1, c>0), \\quad \\log_a 1 = 0, \\quad \\log_a a = 1, \\quad \\lg a = \\log_{10} a, \\quad \\ln a = \\log_e a$$",
+        raw: "a^b = c \\iff b = \\log_a c, \\lg a = \\log_{10} a, \\ln a = \\log_e a",
+        diagram: "graph"
+      },
+      {
+        name: "Logarithm rules & change of base",
+        latex: "$$\\log_a(MN)=\\log_a M+\\log_a N, \\quad \\log_a\\frac{M}{N}=\\log_a M-\\log_a N, \\quad \\log_a(M^n)=n\\log_a M, \\quad \\log_a M = \\frac{\\log_b M}{\\log_b a}$$",
+        raw: "\\log_a(MN)=\\log_a M+\\log_a N, \\log_a M = \\frac{\\log_b M}{\\log_b a}",
+        diagram: "graph"
+      }
+    ]
+  },
+  {
+    id: "calculus",
+    title: "4. Derivatives & Definite Integrals",
+    tag: "Calculus",
+    items: [
+      {
+        name: "Differentiation rules & chain rule",
+        latex: "$$(Cu)' = Cu', \\quad (u\\pm v)' = u'\\pm v', \\quad (uv)' = u'v + uv', \\quad \\left(\\frac{u}{v}\\right)' = \\frac{u'v - uv'}{v^2}, \\quad (u(v(x)))' = u'_v \\cdot v'_x$$",
+        raw: "(uv)' = u'v + uv', (u(v(x)))' = u'_v v'_x",
+        diagram: "graph"
+      },
+      {
+        name: "Table of basic derivatives",
+        latex: "$$C'=0, \\quad (x^n)'=nx^{n-1}, \\quad (\\sqrt{x})'=\\frac{1}{2\\sqrt{x}}, \\quad (e^x)'=e^x, \\quad (a^x)'=a^x\\ln a, \\quad (\\ln x)'=\\frac{1}{x}, \\quad (\\log_a x)'=\\frac{1}{x\\ln a}$$",
+        raw: "(x^n)'=nx^{n-1}, (e^x)'=e^x, (\\ln x)'=\\frac{1}{x}",
+        diagram: "graph"
+      },
+      {
+        name: "Derivatives of trigonometric & inverse trig functions",
+        latex: "$$(\\sin x)'=\\cos x, \\quad (\\cos x)'=-\\sin x, \\quad (\\tan x)'=\\frac{1}{\\cos^2 x}, \\quad (\\cot x)'=-\\frac{1}{\\sin^2 x}, \\quad (\\arcsin x)'=\\frac{1}{\\sqrt{1-x^2}}, \\quad (\\arctan x)'=\\frac{1}{1+x^2}$$",
+        raw: "(\\sin x)'=\\cos x, (\\cos x)'=-\\sin x, (\\arctan x)'=\\frac{1}{1+x^2}",
+        diagram: "wave"
+      },
+      {
+        name: "Standard definite integrals",
+        latex: "$$\\int_a^b x^n\\,dx = \\left.\\frac{x^{n+1}}{n+1}\\right\vert{}_a^b \\;(n\\neq -1), \\quad \\int_a^b \\frac{dx}{x} = \\left.\\ln\vert{}x\vert{}\\right\vert{}_a^b, \\quad \\int_a^b \\sin x\\,dx = \\left.-\\cos x\\right\vert{}_a^b, \\quad \\int_a^b \\cos x\\,dx = \\left.\\sin x\\right\vert{}_a^b$$",
+        raw: "\\int_a^b x^n dx = \\frac{x^{n+1}}{n+1}|_a^b, \\int_a^b \\sin x dx = -\\cos x|_a^b",
+        diagram: "graph"
+      }
+    ]
+  },
+  {
+    id: "functions_physics",
+    title: "5. Elementary Functions & Physics Formulas",
+    tag: "Graphs & mechanics",
+    items: [
+      {
+        name: "Key elementary functions",
+        latex: "$$y=kx, \\quad y=\\frac{a}{x}, \\quad y=ax^2, \\quad y=\\sin x, \\quad y=\\cos x$$",
+        raw: "y=kx, y=\\frac{a}{x}, y=ax^2, y=\\sin x, y=\\cos x",
+        diagram: "wave"
+      },
+      {
+        name: "Kinematics, density & potential",
+        latex: "$$s=vt, \\quad v=at, \\quad \\rho=\\frac{m}{V}, \\quad \\varphi=k\\frac{q}{r}$$",
+        raw: "s=vt, v=at, \\rho=\\frac{m}{V}, \\varphi=k\\frac{q}{r}",
+        diagram: "segments"
+      },
+      {
+        name: "Accelerated motion & harmonic oscillation",
+        latex: "$$S=\\frac{at^2}{2}, \\quad h=\\frac{gt^2}{2}, \\quad x=A\\sin(\\omega t), \\quad v=-\\omega A\\cos(\\omega t)$$",
+        raw: "S=\\frac{at^2}{2}, h=\\frac{gt^2}{2}, x=A\\sin(\\omega t), v=-\\omega A\\cos(\\omega t)",
+        diagram: "wave"
+      }
+    ]
+  },
+  {
+    id: "trigonometry",
+    title: "6. Trigonometry & Triangle Laws",
+    tag: "Angles & waves",
+    items: [
+      {
+        name: "Right triangle ratios & Pythagorean theorem",
+        latex: "$$\\sin\\alpha=\\frac{a}{c}\\Rightarrow a=c\\sin\\alpha, \\quad \\cos\\alpha=\\frac{b}{c}\\Rightarrow b=c\\cos\\alpha, \\quad \\tan\\alpha=\\frac{a}{b}, \\quad \\cot\\alpha=\\frac{b}{a}, \\quad a^2+b^2=c^2$$",
+        raw: "\\sin\\alpha=\\frac{a}{c}, \\cos\\alpha=\\frac{b}{c}, \\tan\\alpha=\\frac{a

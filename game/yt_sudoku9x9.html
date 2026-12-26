@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<title>Junior Sudoku — YT Maths Playground © OliSoft 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Kid-friendly classic 9x9 Sudoku puzzle for classroom practice.">
+<meta name="author" content="OliSoft">
+<link rel="icon" type="image/png" href="images/ytmath_icon.png">
+
+<style>
+/* ===== общий layout (из math.css) ===== */
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    background: #f9fdfd;
+    font-family: "Comic Sans MS", Cambria, Arial, sans-serif, cursive;
+    box-sizing: border-box;
+}
+
+/* ===== HEADER ===== */
+.main-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 34px;
+    font-weight: bold;
+    color: #78AFAC;
+    margin: 10px;
+    text-align: center;
+}
+.main-title img {
+    width: 90px;
+    margin: 0px;
+    margin-top: -10px;
+}
+
+/* ===== TOP HORIZONTAL MENU ===== */
+.link-grouph {
+    display: flex;
+    max-width: 900px;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 0px;
+    margin-bottom: 0px;
+}
+
+.link-buttonh {
+    display: inline-block;
+    width: auto;
+    padding: 5px 15px;
+    background: #e6f3f2;
+    border: 1px solid #78AFAC;
+    border-radius: 22px;
+    text-decoration: none;
+    font-size: 16px;
+    color: #338877;
+    transition: all 0.2s ease;
+}
+
+.link-buttonh:hover {
+    background: #d4ecea;
+    border-color: #5a8d8a;
+    transform: translateY(-2px);
+    color: #006633;
+}
+
+/* ===== MAIN FRAME ===== */
+.main-wrapper {
+    max-width: 900px;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 14px;
+    background: #ffffff;
+    border: 1px solid #78AFAC;
+    border-radius: 25px;
+    padding: 28px 30px;
+    box-shadow: 0 10px 30px rgba(120, 175, 172, 0.15);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.content-area {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+/* ===== FOOTER ===== */
+.olisoft-footer {
+    margin-top: 14px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: #78AFAC;
+    font-family: Cambria, serif;
+    font-style: italic;
+}
+
+/* ===== SUDOKU GAME STYLES ===== */
+.game-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 16px;
+    width: 100%;
+}
+
+.game-title {
+    color: #5a8d8a;
+    font-size: 28px;
+    font-weight: bold;
+    margin: 0 0 6px 0;
+    text-align: center;
+}
+
+.game-subtitle {
+    color: #6da8a4;
+    font-size: 15px;
+    margin: 0;
+    text-align: center;
+}
+
+.controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding: 10px 16px;
+    background: #f5f7f7;
+    border: 1px solid #c7dede;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 720px;
+    box-sizing: border-box;
+}
+
+.control-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 15px;
+    color: #338877;
+}
+
+.game-select, .game-input {
+    padding: 5px 10px;
+    border: 1px solid #78AFAC;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #338877;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.game-input {
+    width: 85px;
+    text-transform: uppercase;
+    text-align: center;
+    letter-spacing: 0.5px;
+}
+
+.game-btn {
+    padding: 6px 14px;
+    background: #e6f3f2;
+    border: 1px solid #78AFAC;
+    border-radius: 18px;
+    color: #338877;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.game-btn:hover:not(:disabled) {
+    background: #d4ecea;
+    border-color: #5a8d8a;
+    color: #006633;
+    transform: translateY(-1px);
+}
+
+.game-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.stats-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+    width: 100%;
+    max-width: 720px;
+}
+
+.stat-pill {
+    padding: 6px 16px;
+    border-radius: 20px;
+    background: #ffffff;
+    border: 1px solid #c7dede;
+    font-size: 15px;
+    color: #5a8d8a;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.stat-pill strong {
+    font-size: 18px;
+    color: #111111;
+}
+
+.stat-pill.errors-pill.has-errors {
+    border-color: #d9534f;
+    background: #fff8f8;
+}
+
+.stat-pill.errors-pill.has-errors strong {
+    color: #c9302c;
+}
+
+/* Board Container */
+.board-wrapper {
+    position: relative;
+    background: #fdfbe8;
+    border: 2px solid #78AFAC;
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: inset 0 2px 8px rgba(180, 165, 110, 0.12);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.sudoku-grid {
+    display: grid;
+    border: 3px solid #4d807d;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #ffffff;
+    user-select: none;
+}
+
+.s-cell {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: bold;
+    box-sizing: border-box;
+    border-right: 1px solid #c7dede;
+    border-bottom: 1px solid #c7dede;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.s-cell.size-4 {
+    width: 68px;
+    height: 68px;
+    font-size: 30px;
+}
+
+/* Thick sub-box borders */
+.s-cell.box-right {
+    border-right: 3px solid #4d807d;
+}
+.s-cell.box-bottom {
+    border-bottom: 3px solid #4d807d;
+}
+.s-cell.no-right {
+    border-right: none;
+}
+.s-cell.no-bottom {
+    border-bottom: none;
+}
+
+/* Given clue cells */
+.s-cell.given {
+    background: #f5e6c4;
+    color: #3a3222;
+    cursor: default;
+}
+
+/* Editable player cells */
+.s-cell.editable {
+    background: #ffffff;
+    color: #1f5e59;
+    cursor: pointer;
+}
+
+.s-cell.editable:hover {
+    background: #eef8f7;
+}
+
+/* Highlight peer row/col/box softly */
+.s-cell.peer-highlight:not(.selected):not(.conflict) {
+    background: #f2faf9;
+}
+.s-cell.given.peer-highlight {
+    background: #efe0bd;
+}
+
+/* Same number highlight */
+.s-cell.same-num:not(.selected):not(.conflict) {
+    background: #d9f2ef;
+}
+
+/* Selected cell */
+.s-cell.selected {
+    background: #c8f0eb !important;
+    box-shadow: inset 0 0 0 3px #2e9e8f;
+}
+
+/* Conflict / Error cell */
+.s-cell.conflict {
+    background: #ffe0e0 !important;
+    color: #b81d1d !important;
+}
+
+/* Completed valid row/box flash */
+.s-cell.completed-unit:not(.selected):not(.conflict) {
+    background: #e1f7e5;
+}
+
+/* Number Pad below board */
+.pad-section {
+    margin-top: 18px;
+    padding: 14px 20px;
+    background: #f4fbfa;
+    border: 1.5px solid #b5d8d6;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 520px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.pad-label {
+    font-size: 13px;
+    color: #6da8a4;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.number-pad {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.pad-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    background: #dff6e4;
+    border: 2px solid #59b36b;
+    color: #1d6e2e;
+    font-family: inherit;
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 0 #489958;
+    transition: all 0.15s ease;
+    position: relative;
+}
+
+.pad-btn:hover:not(:disabled) {
+    background: #ccf0d4;
+    transform: translateY(-2px);
+}
+
+.pad-btn:active:not(:disabled) {
+    transform: translateY(1px);
+    box-shadow: 0 1px 0 #489958;
+}
+
+.pad-btn.done-num {
+    opacity: 0.35;
+    background: #e9eded;
+    border-color: #bcc7c7;
+    color: #889696;
+    box-shadow: none;
+}
+
+.pad-btn.erase-btn {
+    background: #fff3e6;
+    border-color: #e09b52;
+    color: #9e5611;
+    box-shadow: 0 3px 0 #c9833a;
+    font-size: 18px;
+    width: 64px;
+}
+
+.pad-btn.erase-btn:hover {
+    background: #ffe6cc;
+}
+
+.keyboard-hint {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #7ca8a5;
+    text-align: center;
+}
+
+/* Victory Overlay (Screenshot-friendly summary card) */
+.victory-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(253, 251, 232, 0.97);
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    border-radius: 16px;
+    z-index: 10;
+}
+
+.victory-overlay.visible {
+    display: flex;
+    animation: fadeIn 0.3s ease;
+}
+
+.victory-stars {
+    font-size: 32px;
+    margin-bottom: 6px;
+    letter-spacing: 4px;
+}
+
+.victory-title {
+    font-size: 28px;
+    font-weight: bold;
+    color: #5a8d8a;
+    margin: 0 0 8px 0;
+}
+
+.victory-badge {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 14px;
+    background: #e6f3f2;
+    border: 1px solid #78AFAC;
+    color: #338877;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.victory-summary {
+    font-size: 16px;
+    color: #333333;
+    margin: 0 0 18px 0;
+    line-height: 1.55;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@media (max-width: 600px) {
+    .main-title { font-size: 26px; }
+    .main-title img { width: 68px; }
+    .main-wrapper { padding: 18px 12px; }
+    .board-wrapper { padding: 14px; }
+    .s-cell { width: min(8.7vw, 42px); height: min(8.7vw, 42px); font-size: clamp(15px, 4vw, 20px); }
+    .pad-btn { width: 38px; height: 38px; font-size: 18px; }
+    .number-pad { gap: 6px; }
+    .board-wrapper { padding: 9px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<div class="main-title">
+    <img src="images/ytmath_logo.png" alt="YarnTale Logo" onerror="this.style.display='none'">
+    YarnTale Math Playground
+</div>
+
+<!-- ===== NAV MENU ===== -->
+<div class="link-grouph">
+    <a class="link-buttonh" href="https://studioyarntale.github.io/yt/" target="_blank">🏡YarnTale</a>
+    <a class="link-buttonh" href="https://studioyarntale.github.io/math1/" target="_blank">🧮Math Playground</a>
+    <a class="link-buttonh" href="https://studioyarntale.github.io/math1/storytime/" target="_blank">📖Story Time</a>
+    <a class="link-buttonh" href="https://studioyarntale.github.io/math1/storytime/mathmap_en.html" target="_blank">🎓Math School</a>
+    <a class="link-buttonh" href="https://studioyarntale.github.io/math1/quiz/" target="_blank">❓Questions and Quizzes</a>
+</div>
+
+<!-- ===== MAIN FRAME ===== -->
+<div class="main-wrapper">
+    <div class="content-area">
+        <div class="game-header">
+            <h2 class="game-title">Sudoku 9 × 9</h2>
+            <p class="game-subtitle" id="rulesSubtitle">Fill each row, column, and 3 × 3 box with numbers 1 to 9 without repeating.</p>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls-bar">
+            <div class="control-group">
+                <label for="seedInput">Board Code:</label>
+                <input type="text" id="seedInput" class="game-input" maxlength="8" title="Share this link or code so everyone gets the exact same board">
+                <button id="loadSeedBtn" class="game-btn">Load</button>
+            </div>
+
+            <button id="newBoardBtn" class="game-btn">New Board</button>
+            <button id="copyLinkBtn" class="game-btn" title="Copy direct link to this exact board for students">Copy Link</button>
+            <button id="hintBtn" class="game-btn" title="Fill selected empty square (+1 error)">Hint (+1)</button>
+        </div>
+
+        <!-- Live Scoreboard -->
+        <div class="stats-bar">
+            <div class="stat-pill">
+                <span>Left:</span>
+                <strong id="cellsLeft">0</strong>
+            </div>
+            <div class="stat-pill errors-pill" id="errorsPill">
+                <span>Errors:</span>
+                <strong id="errorCount">0</strong>
+            </div>
+            <div class="stat-pill">
+                <span>Time:</span>
+                <strong id="timerDisplay">00:00</strong>
+            </div>
+        </div>
+
+        <!-- Sudoku Board -->
+        <div class="board-wrapper">
+            <div class="sudoku-grid" id="sudokuGrid" role="grid" aria-label="Sudoku 9 by 9"></div>
+
+            <div class="victory-overlay" id="victoryOverlay">
+                <div class="victory-stars" id="victoryStars">⭐⭐⭐</div>
+                <h3 class="victory-title">Sudoku Solved!</h3>
+                <div class="victory-badge" id="victoryBadge">Flawless — 0 Errors!</div>
+                <p class="victory-summary" id="victorySummary"></p>
+                <button id="playAgainBtn" class="game-btn">Play Another Board</button>
+            </div>
+        </div>
+
+        <!-- Number Pad -->
+        <div class="pad-section">
+            <div class="pad-label">Click an empty square, then choose a number below (or press a key 1–9):</div>
+            <div class="number-pad" id="numberPad"></div>
+            <div class="keyboard-hint">Tip: Arrow keys move selection • Backspace or Erase clears a square</div>
+        </div>
+    </div>
+</div>
+
+<div class="olisoft-footer">2026 © OliSoft — YarnTale Math Playground</div>
+
+<script>
+(() => {
+    const sudokuGridEl = document.getElementById('sudokuGrid');
+    const numberPadEl = document.getElementById('numberPad');
+    const rulesSubtitleEl = document.getElementById('rulesSubtitle');
+    const seedInput = document.getElementById('seedInput');
+    const loadSeedBtn = document.getElementById('loadSeedBtn');
+    const newBoardBtn = document.getElementById('newBoardBtn');
+    const copyLinkBtn = document.getElementById('copyLinkBtn');
+    const hintBtn = document.getElementById('hintBtn');
+    const playAgainBtn = document.getElementById('playAgainBtn');
+
+    const cellsLeftEl = document.getElementById('cellsLeft');
+    const errorCountEl = document.getElementById('errorCount');
+    const errorsPillEl = document.getElementById('errorsPill');
+    const timerDisplayEl = document.getElementById('timerDisplay');
+    const victoryOverlay = document.getElementById('victoryOverlay');
+    const victoryStars = document.getElementById('victoryStars');
+    const victoryBadge = document.getElementById('victoryBadge');
+    const victorySummary = document.getElementById('victorySummary');
+
+    const N = 9;
+    const boxRows = 3;
+    const boxCols = 3;
+    let currentSeed = '';
+    let solution = [];
+    let puzzle = [];
+    let userGrid = [];
+    let selected = null;  // { r, c }
+    let errorCount = 0;
+    let startTime = null;
+    let timerInterval = null;
+    let isGameOver = false;
+
+    // Seeded PRNG (Mulberry32)
+    function createRng(seedStr) {
+        let h = 1779033703 ^ seedStr.length;
+        for (let i = 0; i < seedStr.length; i++) {
+            h = Math.imul(h ^ seedStr.charCodeAt(i), 3432918353);
+            h = (h << 13) | (h >>> 19);
+        }
+        return function() {
+            h = Math.imul(h ^ (h >>> 16), 2246822507);
+            h = Math.imul(h ^ (h >>> 13), 3266489909);
+            return ((h ^= h >>> 16) >>> 0) / 4294967296;
+        };
+    }
+
+    function generateRandomSeed() {
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        let out = '';
+        for (let i = 0; i < 6; i++) {
+            out += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        return out;
+    }
+
+    function shuffle(arr, rng) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(rng() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+    }
+
+    // Generate a valid classic 9x9 Sudoku using a canonical pattern and
+    // symmetry-preserving row, column, and digit shuffles.
+    function generateFullSolution(size, rng) {
+        const base = Array.from({ length: size }, (_, r) =>
+            Array.from({ length: size }, (_, c) => ((r * 3 + Math.floor(r / 3) + c) % 9) + 1)
+        );
+        const symbols = shuffle(Array.from({ length: 9 }, (_, i) => i + 1), rng);
+        let grid = base.map(row => row.map(val => symbols[val - 1]));
+
+        const rowOrder = [];
+        const bands = shuffle([0, 1, 2], rng);
+        for (const band of bands) {
+            rowOrder.push(...shuffle([0, 1, 2].map(i => band * 3 + i), rng));
+        }
+        grid = rowOrder.map(r => grid[r]);
+
+        const colOrder = [];
+        const stacks = shuffle([0, 1, 2], rng);
+        for (const stack of stacks) {
+            colOrder.push(...shuffle([0, 1, 2].map(i => stack * 3 + i), rng));
+        }
+        return grid.map(row => colOrder.map(c => row[c]));
+    }
+
+    // Count solutions up to 2. The minimum-candidate (MRV) choice keeps
+    // uniqueness checks responsive on a full 9x9 board.
+    function countSolutions(board, size, bR, bC, limit = 2) {
+        let bestR = -1, bestC = -1, bestCandidates = null;
+        for (let r = 0; r < size; r++) {
+            for (let c = 0; c < size; c++) {
+                if (board[r][c] !== 0) continue;
+                const candidates = [];
+                for (let num = 1; num <= size; num++) {
+                    if (isSafePlacement(board, r, c, num, size, bR, bC)) candidates.push(num);
+                }
+                if (candidates.length === 0) return 0;
+                if (bestCandidates === null || candidates.length < bestCandidates.length) {
+                    bestR = r; bestC = c; bestCandidates = candidates;
+                    if (candidates.length === 1) break;
+                }
+            }
+            if (bestCandidates && bestCandidates.length === 1) break;
+        }
+        if (bestR === -1) return 1;
+
+        let count = 0;
+        for (const num of bestCandidates) {
+            board[bestR][bestC] = num;
+            count += countSolutions(board, size, bR, bC, limit);
+            board[bestR][bestC] = 0;
+            if (count >= limit) return count;
+        }
+        return count;
+    }
+
+    function isSafePlacement(board, row, col, num, size, bR, bC) {
+        for (let i = 0; i < size; i++) {
+            if (board[row][i] === num) return false;
+            if (board[i][col] === num) return false;
+        }
+        const startR = Math.floor(row / bR) * bR;
+        const startC = Math.floor(col / bC) * bC;
+        for (let r = startR; r < startR + bR; r++) {
+            for (let c = startC; c < startC + bC; c++) {
+                if (board[r][c] === num) return false;
+            }
+        }
+        return true;
+    }
+
+    // Remove clues while preserving a single solution. Around 40 empty cells
+    // gives children a substantial but approachable classic Sudoku.
+    function generateUniquePuzzle(sol, size, rng) {
+        const board = sol.map(row => row.slice());
+        const targetBlanks = 40;
+        const coords = [];
+        for (let r = 0; r < 9; r++) {
+            for (let c = 0; c < 9; c++) coords.push({ r, c });
+        }
+        for (const { r, c } of shuffle(coords, rng)) {
+            const backup = board[r][c];
+            board[r][c] = 0;
+            const testCopy = board.map(row => row.slice());
+            if (countSolutions(testCopy, 9, 3, 3, 2) !== 1) board[r][c] = backup;
+            // Stop after the requested number of successful removals.
+            if (board.flat().filter(v => v === 0).length >= targetBlanks) break;
+        }
+        return board;
+    }
+
+    function updateUrlParams() {
+        try {
+            const url = new URL(window.location.href);
+            url.searchParams.delete('size');
+            url.searchParams.set('seed', currentSeed);
+            window.history.replaceState({}, '', url.toString());
+        } catch (e) {
+            // Ignore in local file:// sandboxes if restricted
+        }
+    }
+
+    function startNewGame(customSeed = null) {
+
+        currentSeed = (customSeed || generateRandomSeed()).toUpperCase();
+        seedInput.value = currentSeed;
+        updateUrlParams();
+
+        rulesSubtitleEl.textContent = 'Fill each row, column, and 3 × 3 box with numbers 1 to 9 without repeating.';
+
+        const rng = createRng(`${N}_${currentSeed}`);
+        solution = generateFullSolution(N, rng);
+        puzzle = generateUniquePuzzle(solution, N, rng);
+        userGrid = puzzle.map(row => row.slice());
+
+        errorCount = 0;
+        isGameOver = false;
+        victoryOverlay.classList.remove('visible');
+
+        // Select first empty cell
+        selected = null;
+        for (let r = 0; r < N; r++) {
+            for (let c = 0; c < N; c++) {
+                if (puzzle[r][c] === 0) {
+                    selected = { r, c };
+                    break;
+                }
+            }
+            if (selected) break;
+        }
+
+        renderBoard();
+        renderPad();
+        updateStats();
+        startTimer();
+    }
+
+    function hasConflict(r, c) {
+        const val = userGrid[r][c];
+        if (val === 0) return false;
+
+        // Check row & column duplicates
+        for (let i = 0; i < N; i++) {
+            if (i !== c && userGrid[r][i] === val) return true;
+            if (i !== r && userGrid[i][c] === val) return true;
+        }
+        // Check box duplicates
+        const startR = Math.floor(r / boxRows) * boxRows;
+        const startC = Math.floor(c / boxCols) * boxCols;
+        for (let rr = startR; rr < startR + boxRows; rr++) {
+            for (let cc = startC; cc < startC + boxCols; cc++) {
+                if ((rr !== r || cc !== c) && userGrid[rr][cc] === val) return true;
+            }
+        }
+        return false;
+    }
+
+    function isUnitCompleteAndValid(coords) {
+        const seen = new Set();
+        for (const { r, c } of coords) {
+            const v = userGrid[r][c];
+            if (v === 0 || seen.has(v)) return false;
+            seen.add(v);
+        }
+        return true;
+    }
+
+    function getCompletedCellsSet() {
+        const done = new Set();
+        // Rows
+        for (let r = 0; r < N; r++) {
+            const coords = Array.from({ length: N }, (_, c) => ({ r, c }));
+            if (isUnitCompleteAndValid(coords)) {
+                coords.forEach(p => done.add(`${p.r},${p.c}`));
+            }
+        }
+        // Columns
+        for (let c = 0; c < N; c++) {
+            const coords = Array.from({ length: N }, (_, r) => ({ r, c }));
+            if (isUnitCompleteAndValid(coords)) {
+                coords.forEach(p => done.add(`${p.r},${p.c}`));
+            }
+        }
+        return done;
+    }
+
+    function enterNumber(num) {
+        if (isGameOver || !selected) return;
+        const { r, c } = selected;
+        if (puzzle[r][c] !== 0) return; // Fixed clue
+
+        if (num === 0) {
+            userGrid[r][c] = 0;
+            renderBoard();
+            renderPad();
+            updateStats();
+            return;
+        }
+
+        if (num < 1 || num > N) return;
+        const prevVal = userGrid[r][c];
+        userGrid[r][c] = num;
+
+        // Count error if the entered digit conflicts or doesn't match the unique solution
+        if (prevVal !== num && (hasConflict(r, c) || num !== solution[r][c])) {
+            errorCount++;
+        }
+
+        renderBoard();
+        renderPad();
+        updateStats();
+        checkVictory();
+    }
+
+    function useHint() {
+        if (isGameOver) return;
+        let target = null;
+        if (selected && puzzle[selected.r][selected.c] === 0 && userGrid[selected.r][selected.c] !== solution[selected.r][selected.c]) {
+            target = selected;
+        } else {
+            for (let r = 0; r < N; r++) {
+                for (let c = 0; c < N; c++) {
+                    if (puzzle[r][c] === 0 && userGrid[r][c] !== solution[r][c]) {
+                        target = { r, c };
+                        break;
+                    }
+                }
+                if (target) break;
+            }
+        }
+        if (!target) return;
+
+        selected = target;
+        userGrid[target.r][target.c] = solution[target.r][target.c];
+        errorCount++;
+
+        renderBoard();
+        renderPad();
+        updateStats();
+        checkVictory();
+    }
+
+    function checkVictory() {
+        for (let r = 0; r < N; r++) {
+            for (let c = 0; c < N; c++) {
+                if (userGrid[r][c] !== solution[r][c]) return;
+            }
+        }
+
+        isGameOver = true;
+        clearInterval(timerInterval);
+        const elapsed = Math.floor((Date.now() - startTime) / 1000);
+
+        if (errorCount === 0) {
+            victoryStars.textContent = '⭐⭐⭐';
+            victoryBadge.textContent = 'Flawless — 0 Errors!';
+        } else if (errorCount <= 2) {
+            victoryStars.textContent = '⭐⭐';
+            victoryBadge.textContent = `Completed with ${errorCount} Error${errorCount === 1 ? '' : 's'}`;
+        } else {
+            victoryStars.textContent = '⭐';
+            victoryBadge.textContent = `Completed with ${errorCount} Errors`;
+        }
+
+        victorySummary.innerHTML =
+            `Grid: <strong>9 × 9</strong> &nbsp;|&nbsp; Code: <strong>${currentSeed}</strong><br>` +
+            `Time: <strong>${formatTime(elapsed)}</strong>`;
+
+        victoryOverlay.classList.add('visible');
+    }
+
+    function renderBoard() {
+        sudokuGridEl.style.gridTemplateColumns = `repeat(${N}, auto)`;
+        sudokuGridEl.innerHTML = '';
+
+        const completedSet = getCompletedCellsSet();
+        const selectedVal = selected ? userGrid[selected.r][selected.c] : 0;
+
+        for (let r = 0; r < N; r++) {
+            for (let c = 0; c < N; c++) {
+                const cell = document.createElement('div');
+                cell.className = 's-cell';
+
+                // Box borders
+                if ((c + 1) % boxCols === 0 && c < N - 1) cell.classList.add('box-right');
+                if ((r + 1) % boxRows === 0 && r < N - 1) cell.classList.add('box-bottom');
+                if (c === N - 1) cell.classList.add('no-right');
+                if (r === N - 1) cell.classList.add('no-bottom');
+
+                const isGiven = puzzle[r][c] !== 0;
+                const val = userGrid[r][c];
+                cell.classList.add(isGiven ? 'given' : 'editable');
+                cell.textContent = val !== 0 ? val : '';
+
+                // Peer & same-number highlighting
+                if (selected) {
+                    const sameRow = r === selected.r;
+                    const sameCol = c === selected.c;
+                    const sameBox = Math.floor(r / boxRows) === Math.floor(selected.r / boxRows) &&
+                                    Math.floor(c / boxCols) === Math.floor(selected.c / boxCols);
+                    if (sameRow || sameCol || sameBox) {
+                        cell.classList.add('peer-highlight');
+                    }
+                    if (selectedVal !== 0 && val === selectedVal) {
+                        cell.classList.add('same-num');
+                    }
+                    if (r === selected.r && c === selected.c) {
+                        cell.classList.add('selected');
+                    }
+                }
+
+                if (completedSet.has(`${r},${c}`)) {
+                    cell.classList.add('completed-unit');
+                }
+
+                if (!isGiven && val !== 0 && (hasConflict(r, c) || val !== solution[r][c])) {
+                    cell.classList.add('conflict');
+                }
+
+                cell.addEventListener('click', () => {
+                    if (isGameOver) return;
+                    selected = { r, c };
+                    renderBoard();
+                });
+
+                sudokuGridEl.appendChild(cell);
+            }
+        }
+    }
+
+    function renderPad() {
+        numberPadEl.innerHTML = '';
+
+        // Count how many times each digit is placed correctly/presently
+        const counts = Array(N + 1).fill(0);
+        for (let r = 0; r < N; r++) {
+            for (let c = 0; c < N; c++) {
+                const v = userGrid[r][c];
+                if (v >= 1 && v <= N) counts[v]++;
+            }
+        }
+
+        for (let num = 1; num <= N; num++) {
+            const btn = document.createElement('button');
+            btn.className = 'pad-btn';
+            if (counts[num] >= N) btn.classList.add('done-num');
+            btn.textContent = num;
+            btn.addEventListener('click', () => enterNumber(num));
+            numberPadEl.appendChild(btn);
+        }
+
+        const eraseBtn = document.createElement('button');
+        eraseBtn.className = 'pad-btn erase-btn';
+        eraseBtn.textContent = 'Erase';
+        eraseBtn.title = 'Clear selected square';
+        eraseBtn.addEventListener('click', () => enterNumber(0));
+        numberPadEl.appendChild(eraseBtn);
+    }
+
+    function updateStats() {
+        let remaining = 0;
+        for (let r = 0; r < N; r++) {
+            for (let c = 0; c < N; c++) {
+                if (userGrid[r][c] !== solution[r][c]) remaining++;
+            }
+        }
+        cellsLeftEl.textContent = remaining;
+        errorCountEl.textContent = errorCount;
+        if (errorCount > 0) {
+            errorsPillEl.classList.add('has-errors');
+        } else {
+            errorsPillEl.classList.remove('has-errors');
+        }
+    }
+
+    function formatTime(seconds) {
+        const mins = Math.floor(seconds / 60);
+        const secs = seconds % 60;
+        return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function startTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+        startTime = Date.now();
+        timerDisplayEl.textContent = '00:00';
+        timerInterval = setInterval(() => {
+            if (!isGameOver) {
+                const elapsed = Math.floor((Date.now() - startTime) / 1000);
+                timerDisplayEl.textContent = formatTime(elapsed);
+            }
+        }, 500);
+    }
+
+    // Keyboard controls
+    document.addEventListener('keydown', (e) => {
+        if (isGameOver) return;
+        if (document.activeElement === seedInput) return;
+
+        if (e.key >= '1' && e.key <= String(N)) {
+            e.preventDefault();
+            enterNumber(parseInt(e.key, 10));
+            return;
+        }
+        if (e.key === 'Backspace' || e.key === 'Delete' || e.key === '0') {
+            e.preventDefault();
+            enterNumber(0);
+            return;
+        }
+        if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) {
+            e.preventDefault();
+            if (!selected) {
+                selected = { r: 0, c: 0 };
+            } else {
+                if (e.key === 'ArrowUp') selected.r = (selected.r - 1 + N) % N;
+                if (e.key === 'ArrowDown') selected.r = (selected.r + 1) % N;
+                if (e.key === 'ArrowLeft') selected.c = (selected.c - 1 + N) % N;
+                if (e.key === 'ArrowRight') selected.c = (selected.c + 1) % N;
+            }
+            renderBoard();
+        }
+    });
+
+    // Event bindings
+    newBoardBtn.addEventListener('click', () => startNewGame());
+    playAgainBtn.addEventListener('click', () => startNewGame());
+    hintBtn.addEventListener('click', useHint);
+
+    loadSeedBtn.addEventListener('click', () => {
+        const clean = seedInput.value.trim().replace(/[^a-zA-Z0-9]/g, '');
+        if (clean.length > 0) {
+            startNewGame(clean);
+        }
+    });
+
+    seedInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') loadSeedBtn.click();
+    });
+
+    copyLinkBtn.addEventListener('click', () => {
+        const url = window.location.href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(() => {
+                const orig = copyLinkBtn.textContent;
+                copyLinkBtn.textContent = 'Copied!';
+                setTimeout(() => { copyLinkBtn.textContent = orig; }, 1500);
+            });
+        }
+    });
+
+    // Boot from URL params if shared by teacher, otherwise generate fresh board
+    const params = new URLSearchParams(window.location.search);
+    const paramSeed = params.get('seed');
+    startNewGame(paramSeed);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<title>Pythagoras Table — YT Maths Playground © OliSoft 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Interactive Pythagoras multiplication table with a little history.">
+<meta name="author" content="OliSoft">
+<link rel="icon" type="image/png" href="images/ytmath_icon.png">
+<style>
+/* ===== общий layout (из math.css) ===== */
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    background: #f9fdfd;
+    font-family: "Comic Sans MS", Cambria, Arial, sans-serif, cursive;
+    box-sizing: border-box;
+}
+
+/* ===== HEADER ===== */
+.main-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 34px;
+    font-weight: bold;
+    color: #78AFAC;
+    margin: 10px;
+    text-align: center;
+}
+.main-title img {
+    width: 90px;
+    margin: 0px;
+    margin-top: -10px;
+}
+
+/* ===== TOP HORIZONTAL MENU ===== */
+.link-grouph {
+    display: flex;
+    max-width: 900px;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 0px;
+    margin-bottom: 0px;
+}
+
+.link-buttonh {
+    display: inline-block;
+    width: auto;
+    padding: 5px 15px;
+    background: #e6f3f2;
+    border: 1px solid #78AFAC;
+    border-radius: 22px;
+    text-decoration: none;
+    font-size: 16px;
+    color: #338877;
+    transition: all 0.2s ease;
+}
+
+.link-buttonh:hover {
+    background: #d4ecea;
+    border-color: #5a8d8a;
+    transform: translateY(-2px);
+    color: #006633;
+}
+
+/* ===== MAIN FRAME ===== */
+.main-wrapper {
+    max-width: 900px;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 14px;
+    background: #ffffff;
+    border: 1px solid #78AFAC;
+    border-radius: 25px;
+    padding: 28px 30px;
+    box-shadow: 0 10px 30px rgba(120, 175, 172, 0.15);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.content-area {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+/* ===== FOOTER ===== */
+.olisoft-footer {
+    margin-top: 14px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: #78AFAC;
+    font-family: Cambria, serif;
+    font-style: italic;
+}
+
+/* ===== CROSSMATH GAME STYLES ===== */
+.game-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 16px;
+    width: 100%;
+}
+
+.game-title {
+    color: #5a8d8a;
+    font-size: 28px;
+    font-weight: bold;
+    margin: 0 0 6px 0;
+    text-align: center;
+}
+
+.game-subtitle {
+    color: #6da8a4;
+    font-size: 15px;
+    margin: 0;
+    text-align: center;
+}
+
+.controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding: 10px 16px;
+    background: #f5f7f7;
+    border: 1px solid #c7dede;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 720px;
+    box-sizing: border-box;
+}
+
+.control-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 15px;
+    color: #338877;
+}
+
+.game-select {
+    padding: 5px 10px;
+    border: 1px solid #78AFAC;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #338877;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    cursor: pointer;
+}
+
+.game-btn {
+    padding: 6px 15px;
+    background: #e6f3f2;
+    border: 1px solid #78AFAC;
+    border-radius: 18px;
+    color: #338877;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.game-btn:hover:not(:disabled) {
+    background: #d4ecea;
+    border-color: #5a8d8a;
+    color: #006633;
+    transform: translateY(-1px);
+}
+
+.game-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.stats-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+    width: 100%;
+    max-width: 720px;
+}
+
+.stat-pill {
+    padding: 6px 16px;
+    border-radius: 20px;
+    background: #ffffff;
+    border: 1px solid #c7dede;
+    font-size: 15px;
+    color: #5a8d8a;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.stat-pill strong {
+    font-size: 18px;
+    color: #111111;
+}
+
+.stat-pill.errors-pill.has-errors {
+    border-color: #d9534f;
+    background: #fff8f8;
+}
+
+.stat-pill.errors-pill.has-errors strong {
+    color: #c9302c;
+}
+
+/* Number Bank below the board */
+.bank-section {
+    margin-top: 18px;
+    padding: 14px 20px;
+    background: #f4fbfa;
+    border: 1.5px solid #b5d8d6;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 580px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.bank-label {
+    font-size: 13px;
+    color: #6da8a4;
+    margin-bottom: 10px;
+}
+
+.number-bank {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.bank-tile {
+    width: 46px;
+    height: 46px;
+    border-radius: 10px;
+    background: #dff6e4;
+    border: 2px solid #59b36b;
+    color: #1d6e2e;
+    font-family: inherit;
+    font-size: 21px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 0 #489958;
+    transition: all 0.15s ease;
+}
+
+.bank-tile:hover:not(:disabled) {
+    background: #ccf0d4;
+    transform: translateY(-2px);
+}
+
+.bank-tile:active:not(:disabled) {
+    transform: translateY(1px);
+    box-shadow: 0 1px 0 #489958;
+}
+
+.bank-tile:disabled {
+    opacity: 0.28;
+    background: #e9eded;
+    border-color: #bcc7c7;
+    color: #889696;
+    box-shadow: none;
+    cursor: default;
+    transform: none;
+}
+
+.keyboard-hint {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #7ca8a5;
+    text-align: center;
+}
+
+.board-wrapper { background:#fdfbe8; border:2px solid #78AFAC; border-radius:18px; padding:18px; max-width:100%; box-sizing:border-box; }
+.pt-grid { display:grid; grid-template-columns:repeat(9, minmax(0,52px)); gap:3px; justify-content:center; width:495px; max-width:100%; }
+.pt-cell { aspect-ratio:1; min-width:0; padding:0; border:1px solid #a8cfcd; border-radius:8px; background:#fff; color:#1f5e59; font-family:inherit; font-size:19px; cursor:pointer; transition:background-color .15s; }
+.pt-cell.head { background:#d5eeea; color:#267f5f; font-weight:bold; }
+.pt-cell.square-on { background:#cfe9f7; border-color:#4b9cc4; font-weight:bold; }
+.pt-cell.line { background:#fff4c7; }
+.pt-cell.twin { background:#ffe9a3; border:2px dashed #d99a1e; }
+.pt-cell.pick { background:#ffd95e; border:3px solid #d99a1e; font-weight:bold; }
+.pt-cell.blank { border:2px solid #2e9e8f; background:#fff; }
+.pt-cell.blank.pick { box-shadow:0 0 0 3px rgba(46,158,143,.35); }
+.pt-cell.ok { background:#d7f5dc; border-color:#52b765; color:#1b6b2b; }
+.pt-cell.bad { background:#ffe0e0; border-color:#e05252; color:#a61c1c; }
+.formula { min-height:32px; margin:12px 0 0; font-size:22px; font-weight:bold; color:#338877; text-align:center; }
+.game-btn[aria-pressed="true"] { background:#78AFAC; color:#fff; }
+.hidden { display:none !important; }
+.picture { width:100%; margin:22px 0 0; text-align:center; }
+.picture img { max-width:100%; height:auto; border-radius:14px; }
+.picture figcaption { font-size:14px; color:#5a8d8a; margin-top:6px; }
+.history { max-width:720px; margin-top:20px; padding:4px 20px; background:#f4fbfa; border:1.5px solid #b5d8d6; border-radius:16px; color:#2f5d59; font-size:15px; line-height:1.6; }
+.history h3 { color:#5a8d8a; text-align:center; }
+@media (max-width:600px) { .main-title{font-size:26px} .main-title img{width:68px} .main-wrapper{padding:18px 10px} .board-wrapper{padding:8px 5px} .pt-grid{gap:2px} .pt-cell{font-size:14px;border-radius:5px} .bank-tile{width:40px;height:40px;font-size:18px} }
+</style>
+</head>
+<body>
+<!-- ===== HEADER ===== -->
+<div class="main-title">
+    <img src="images/ytmath_logo.png" alt="YarnTale Logo" onerror="this.style.display='none'">
+    YarnTale Math Playground
+</div>
+
+<!-- ===== NAV MENU ===== -->
+<div class="link-grouph">
+    <a class="link-buttonh" href="https://studioyarntale.github.io/yt/" target="_blank">🏡YarnTale</a>
+    <a class="link-buttonh" href="https://studioyarntale.github.io/math1/" target="_blank">🧮Math Playground</a>
+    <a class="link-buttonh" href="https://studioyarntale.github.io/math1/storytime/" target="_blank">📖Story Time</a>
+    <a class="link-buttonh" href="https://studioyarntale.github.io/math1/storytime/mathmap_en.html" target="_blank">🎓Math School</a>
+    <a class="link-buttonh" href="https://studioyarntale.github.io/math1/quiz/" target="_blank">❓Questions and Quizzes</a>
+</div>
+
+<div class="main-wrapper">
+  <div class="content-area">
+    <div class="game-header">
+      <h2 class="game-title">Pythagoras Table</h2>
+      <p class="game-subtitle">Explore multiplication, then fill in the missing numbers.</p>
+    </div>
+    <div class="controls-bar">
+      <button class="game-btn" id="exploreBtn" aria-pressed="true">Explore</button>
+      <button class="game-btn" id="fillBtn" aria-pressed="false">Fill the Gaps</button>
+      <button class="game-btn" id="squaresBtn" aria-pressed="false">Show Squares</button>
+    </div>
+    <div class="stats-bar hidden" id="stats">
+      <div class="stat-pill">Filled: <strong id="filled">0 / 10</strong></div>
+      <div class="stat-pill errors-pill" id="errorsPill">Errors: <strong id="errors">0</strong></div>
+      <div class="stat-pill">Time: <strong id="time">00:00</strong></div>
+    </div>
+    <div class="board-wrapper"><div class="pt-grid" id="grid"></div></div>
+    <p class="formula" id="formula" aria-live="polite">Click any number.</p>
+    <div class="bank-section hidden" id="bankSection">
+      <div class="bank-label">Click an empty square, then click the right tile.</div>
+      <div class="number-bank" id="bank"></div>
+    </div>
+    <figure class="picture">
+      <img src="images/pifagor_expl.webp" alt="Three examples: find a row and a column, and the product is where they meet">
+      <figcaption>Choose a number in the first column and a number in the top row. The answer is where their row and column meet: 8 × 6 = 48, 7 × 3 = 21, 6 × 7 = 42.</figcaption>
+    </figure>
+    <section class="history">
+      <h3>A little history</h3>
+      <p>Multiplication tables are much older than Pythagoras. In ancient Babylon, scribes were writing them on clay tablets almost 4,000 years ago. They counted in sixties, and we still do when we measure minutes and seconds.</p>
+      <p>In China, a decimal multiplication table written on bamboo strips dates from about 305 BC.</p>
+      <p>Pythagoras lived in Greece about 2,500 years ago. We do not know that he invented this table. A square table like this appears in the work of Nicomachus, a follower of Pythagorean ideas, around AD 100, and later tradition linked it with the name of Pythagoras.</p>
+    </section>
+  </div>
+</div>
+<div class="olisoft-footer">2026 © OliSoft — YarnTale Math Playground</div>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const GAPS = 10;
+  const cells = [];
+  let mode = 'explore', squares = false, pick = null;
+  let blanks = new Map(), errors = 0, wrong = null, start = 0, timer = null;
+
+  for (let r = 1; r <= 9; r++) for (let c = 1; c <= 9; c++) {
+    const el = document.createElement('button');
+    el.type = 'button';
+    el.addEventListener('click', () => choose(r, c));
+    $('grid').appendChild(el);
+    cells.push({ r, c, el });
+  }
+
+  function choose(r, c) {
+    if (mode === 'fill' && !(blanks.has(r + ',' + c) && !blanks.get(r + ',' + c))) return;
+    pick = { r, c }; wrong = null;
+    render();
+  }
+
+  function render() {
+    cells.forEach(({ r, c, el }) => {
+      const key = r + ',' + c, explore = mode === 'explore';
+      const gap = !explore && blanks.has(key), done = gap && blanks.get(key);
+      const chosen = pick && pick.r === r && pick.c === c;
+      el.className = 'pt-cell';
+      el.textContent = gap && !done ? '' : r * c;
+      el.setAttribute('aria-label', gap && !done ? `Empty square: ${r} times ${c}` : `${r} times ${c} is ${r * c}`);
+      if (r === 1 || c === 1) el.classList.add('head');
+      if (squares && r === c) el.classList.add('square-on');
+      if (explore && pick) {
+        if ((r === pick.r && c < pick.c) || (c === pick.c && r < pick.r)) el.classList.add('line');
+        if (r === pick.c && c === pick.r && !chosen) el.classList.add('twin');
+      }
+      if (gap) el.classList.add(done ? 'ok' : 'blank');
+      if (chosen) el.classList.add('pick');
+      if (chosen && wrong !== null) { el.textContent = wrong; el.classList.add('bad'); }
+    });
+  }
+
+  function showFormula() {
+    const { r, c } = pick;
+    $('formula').textContent = `${r} × ${c} = ${r * c}` + (r !== c ? `   and   ${c} × ${r} = ${r * c}` : `   (${r} squared)`);
+  }
+
+  $('grid').addEventListener('click', () => {
+    if (!pick) return;
+    if (mode === 'explore') showFormula();
+    else if (!blanks.get(pick.r + ',' + pick.c)) $('formula').textContent = `${pick.r} × ${pick.c} = ?`;
+  });
+
+  function newGame() {
+    const pool = [];
+    for (let r = 2; r <= 9; r++) for (let c = 2; c <= 9; c++) pool.push({ r, c });
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+    const chosen = pool.slice(0, GAPS);
+    blanks = new Map(chosen.map(p => [p.r + ',' + p.c, false]));
+    pick = null; wrong = null; errors = 0; start = Date.now();
+    $('bank').innerHTML = '';
+    chosen.map(p => p.r * p.c).sort((a, b) => a - b).forEach(value => {
+      const tile = document.createElement('button');
+      tile.type = 'button'; tile.className = 'bank-tile'; tile.textContent = value;
+      tile.addEventListener('click', () => place(value, tile));
+      $('bank').appendChild(tile);
+    });
+    clearInterval(timer);
+    timer = setInterval(tick, 500);
+    tick(); stats(); render();
+    $('formula').textContent = 'Click an empty square.';
+  }
+
+  function place(value, tile) {
+    if (!pick || blanks.get(pick.r + ',' + pick.c) !== false) {
+      $('formula').textContent = 'First click an empty square.';
+      return;
+    }
+    const { r, c } = pick;
+    if (value === r * c) {
+      blanks.set(r + ',' + c, true);
+      tile.disabled = true; pick = null; wrong = null;
+      $('formula').textContent = `Yes! ${r} × ${c} = ${value}`;
+      if ([...blanks.values()].every(Boolean)) {
+        clearInterval(timer);
+        $('formula').textContent = `Well done! All filled with ${errors} error(s).`;
+      }
+    } else {
+      errors++; wrong = value;
+      $('formula').textContent = `Not quite. Try another number for ${r} × ${c}.`;
+    }
+    stats(); render();
+  }
+
+  function stats() {
+    $('filled').textContent = `${[...blanks.values()].filter(Boolean).length} / ${GAPS}`;
+    $('errors').textContent = errors;
+    $('errorsPill').classList.toggle('has-errors', errors > 0);
+  }
+
+  function tick() {
+    const s = Math.floor((Date.now() - start) / 1000);
+    $('time').textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  }
+
+  function setMode(next) {
+    mode = next;
+    const fill = mode === 'fill';
+    $('exploreBtn').setAttribute('aria-pressed', !fill);
+    $('fillBtn').setAttribute('aria-pressed', fill);
+    ['stats', 'bankSection'].forEach(id => $(id).classList.toggle('hidden', !fill));
+    if (fill) newGame();
+    else { clearInterval(timer); pick = null; wrong = null; render(); $('formula').textContent = 'Click any number.'; }
+  }
+
+  $('exploreBtn').addEventListener('click', () => setMode('explore'));
+  $('fillBtn').addEventListener('click', () => setMode('fill'));
+  $('squaresBtn').addEventListener('click', () => {
+    squares = !squares;
+    $('squaresBtn').setAttribute('aria-pressed', squares);
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>

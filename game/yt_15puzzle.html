@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<title>The Fifteen Puzzle — YarnTale Math Playground © OliSoft 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="The School of Mathematics, Interactive mathematical playground: calculator, function grapher, geometry tools.">
+<meta name="author" content="OliSoft">
+<link rel="stylesheet" href="math.css">
+<link rel="icon" type="image/png" href="images/ytmath_icon.png">
+<link rel="stylesheet" href="game15.css">
+<style>
+/* ===== общий layout (from pie36YT_2.html) ===== */
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 100vh;
+  margin: 0;
+  padding: 20px;
+  background: #f9fdfd;
+  font-family: "Comic Sans MS", Cambria, Arial, sans-serif, cursive;
+  box-sizing: border-box;
+}
+
+/* ===== HEADER (from pie36YT_2.html) ===== */
+.main-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 34px;
+  font-weight: bold;
+  color: #78AFAC;
+  margin: 10px;
+  text-align: center;
+}
+.main-title img {
+  width: 90px;
+  margin: 0;
+  margin-top: -10px;
+}
+
+/* ===== TOP HORIZONTAL MENU (from pie36YT_2.html) ===== */
+.link-grouph {
+  display: flex;
+  max-width: 900px;
+  width: 100%;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+.link-buttonh {
+  display: inline-block;
+  width: auto;
+  padding: 5px 15px;
+  background: #e6f3f2;
+  border: 1px solid #78AFAC;
+  border-radius: 22px;
+  text-decoration: none;
+  font-size: 16px;
+  color: #338877;
+  transition: all 0.2s ease;
+}
+.link-buttonh:hover {
+  background: #d4ecea;
+  border-color: #5a8d8a;
+  transform: translateY(-2px);
+  color: #006633;
+}
+
+/* ===== MAIN FRAME (from pie36YT_2.html) ===== */
+.main-wrapper {
+  max-width: 900px;
+  width: 100%;
+  margin: 14px auto 0;
+  background: #ffffff;
+  border: 1px solid #78AFAC;
+  border-radius: 25px;
+  padding: 24px 26px 28px;
+  box-shadow: 0 10px 30px rgba(120, 175, 172, 0.15);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+}
+.content-area {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+/* ===== FOOTER (from pie36YT_2.html) ===== */
+.olisoft-footer {
+  margin-top: 14px;
+  margin-bottom: 10px;
+  font-size: 12px;
+  color: #78AFAC;
+  font-family: Cambria, serif;
+  font-style: italic;
+  text-align: center;
+}
+
+/* ===== 15 PUZZLE ===== */
+#puzzle-game {
+  width: 100%;
+  text-align: center;
+  margin: 10px auto;
+}
+#puzzle-game h2 {
+  color: #5a8d8a;
+  font-size: 28px;
+  font-weight: bold;
+  margin: 0 0 14px 0;
+}
+#puzzle-board {
+  position: relative;
+  width: min(500px, 90vw);
+  aspect-ratio: 1 / 1;
+  margin: 20px auto;
+}
+#board-image {
+  position: absolute;
+  width: 101%;
+  height: 101%;
+  left: 0;
+  top: 0;
+}
+#puzzle-tiles {
+  position: absolute;
+  left: 7%;
+  top: 7%;
+  width: 86%;
+  height: 86%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 1px;
+}
+.puzzle-tile {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  cursor: pointer;
+  user-select: none;
+}
+.puzzle-empty {
+  background: transparent;
+}
+#puzzle-controls {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 18px 0 10px;
+}
+#puzzle-controls button {
+  padding: 7px 20px;
+  background: #e6f3f2;
+  border: 1px solid #78AFAC;
+  border-radius: 18px;
+  color: #338877;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+#puzzle-controls button:hover {
+  background: #d4ecea;
+  border-color: #5a8d8a;
+  color: #006633;
+  transform: translateY(-1px);
+}
+#puzzle-info {
+  margin-top: 8px;
+  color: #338877;
+  font-size: 18px;
+}
+#congratulations {
+  color: #2b8a3e;
+  font-weight: bold;
+  min-height: 1.4em;
+}
+
+@media (max-width: 600px) {
+  .main-title { font-size: 26px; }
+  .main-title img { width: 68px; }
+  .main-wrapper { padding: 18px 14px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<div class="main-title">
+  <img src="images/ytmath_logo.png" alt="YarnTale Logo" onerror="this.style.display='none'">
+  YarnTale Math Playground
+</div>
+
+<!-- ===== NAV MENU ===== -->
+<div class="link-grouph">
+  <a class="link-buttonh" href="https://studioyarntale.github.io/yt/" target="_blank">🏡YarnTale</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math1/" target="_blank">🧮Math Playground</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math1/storytime/" target="_blank">📖Story Time</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math1/storytime/mathmap_en.html" target="_blank">🎓Math School</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math1/quiz/" target="_blank">❓Questions and Quizzes</a>
+</div>
+
+<!-- ===== MAIN FRAME ===== -->
+<div class="main-wrapper">
+  <div class="content-area">
+    <div id="puzzle-game">
+      <h2>🧩 The Fifteen Puzzle</h2>
+
+      <div id="puzzle-board">
+        <img id="board-image"
+             src="15pic/board.png"
+             alt="Game board">
+        <div id="puzzle-tiles"></div>
+      </div>
+
+      <div id="puzzle-controls">
+        <button id="shuffle-puzzle" type="button">Shuffle</button>
+        <button id="reset-puzzle" type="button">Reset</button>
+      </div>
+
+      <div id="puzzle-info">
+        <p id="moves">Moves: 0</p>
+        <p id="congratulations"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<div class="olisoft-footer">2026 © OliSoft — YarnTale Math Playground</div>
+
+<script>
+(() => {
+
+  const SIZE = 4;
+  const TOTAL = 15;
+
+  const board = document.getElementById("puzzle-tiles");
+  const movesDisplay = document.getElementById("moves");
+  const message = document.getElementById("congratulations");
+
+  let tiles = [];
+  let moves = 0;
+
+  // Initial solved arrangement
+  function createSolved() {
+    tiles = Array.from(
+      { length: 16 },
+      (_, i) => i === 15 ? 0 : i + 1
+    );
+
+    moves = 0;
+    render();
+  }
+
+  // Draw all 16 cells
+  function render() {
+
+    board.innerHTML = "";
+
+    tiles.forEach((number, index) => {
+
+      const cell = document.createElement("div");
+
+      if (number === 0) {
+        cell.className = "puzzle-empty";
+      } else {
+
+        const img = document.createElement("img");
+
+        img.src = `15pic/${number}.png`;
+        img.alt = `Tile ${number}`;
+        img.className = "puzzle-tile";
+        img.draggable = false;
+
+        cell.appendChild(img);
+        cell.addEventListener("click", () => moveTile(index));
+      }
+
+      board.appendChild(cell);
+    });
+
+    movesDisplay.textContent = `Moves: ${moves}`;
+  }
+
+  // Check whether two cells are neighbours
+  function areNeighbours(a, b) {
+
+    const rowA = Math.floor(a / SIZE);
+    const colA = a % SIZE;
+
+    const rowB = Math.floor(b / SIZE);
+    const colB = b % SIZE;
+
+    return (
+      Math.abs(rowA - rowB) +
+      Math.abs(colA - colB) === 1
+    );
+  }
+
+  // Move a tile into the empty cell
+  function moveTile(index) {
+
+    const empty = tiles.indexOf(0);
+
+    if (!areNeighbours(index, empty)) return;
+
+    [tiles[index], tiles[empty]] =
+      [tiles[empty], tiles[index]];
+
+    moves++;
+    message.textContent = "";
+
+    render();
+    checkWin();
+  }
+
+  // Check whether the puzzle is solved
+  function checkWin() {
+
+    const solved = tiles.every(
+      (value, index) =>
+        value === (index === 15 ? 0 : index + 1)
+    );
+
+    if (solved) {
+      message.textContent =
+        "🎉 Congratulations! Puzzle solved!";
+    }
+  }
+
+  // Count inversions
+  function countInversions(array) {
+
+    let count = 0;
+
+    const numbers = array.filter(x => x !== 0);
+
+    for (let i = 0; i < numbers.length; i++) {
+      for (let j = i + 1; j < numbers.length; j++) {
+
+        if (numbers[i] > numbers[j]) count++;
+      }
+    }
+
+    return count;
+  }
+
+  // Generate a solvable random arrangement
+  function shuffle() {
+
+    do {
+
+      tiles = Array.from(
+        { length: 16 },
+        (_, i) => i
+      );
+
+      for (let i = tiles.length - 1; i > 0; i--) {
+
+        const j = Math.floor(Math.random() * (i + 1));
+
+        [tiles[i], tiles[j]] =
+          [tiles[j], tiles[i]];
+      }
+
+      const inversions = countInversions(tiles);
+      const blankRow =
+        4 - Math.floor(tiles.indexOf(0) / SIZE);
+
+      // For a 4x4 board, solvable iff
+      // inversions + blank row from bottom is odd.
+
+      if ((inversions + blankRow) % 2 === 1) break;
+
+    } while (true);
+
+    moves = 0;
+    message.textContent = "";
+
+    render();
+  }
+
+  // Reset
+  function reset() {
+    createSolved();
+    message.textContent = "";
+  }
+
+  document
+    .getElementById("shuffle-puzzle")
+    .addEventListener("click", shuffle);
+
+  document
+    .getElementById("reset-puzzle")
+    .addEventListener("click", reset);
+
+  createSolved();
+
+})();
+</script>
+
+</body>
+</html>

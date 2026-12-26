@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit Circle — YarnTale Math Playground © OliSoft 2026</title>
+<link rel="stylesheet" href="math.css">
+<link rel="icon" type="image/png" href="images/ytmath_icon.png">
+<style>
+:root{--page:#f1faf7;--board:#fff5d9;--grid:#FA9A6B;--frame:#39998d;--ink:#267f79;--accent:#ed6938}
+*{box-sizing:border-box}
+body{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  margin:0;
+  min-height:100vh;
+  padding:22px 14px 34px;
+  background:var(--page);
+  font-family:"Trebuchet MS",Arial,sans-serif;
+  text-align:center;
+  color:#214744;
+}
+
+/* ===== HEADER (YarnTale template) ===== */
+.main-title{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  font-size:34px;
+  font-weight:bold;
+  color:#78AFAC;
+  margin:10px;
+  text-align:center;
+}
+.main-title img{
+  width:90px;
+  margin:0;
+  margin-top:-10px;
+}
+
+/* ===== TOP HORIZONTAL MENU ===== */
+.link-grouph{
+  display:flex;
+  max-width:960px;
+  width:100%;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:center;
+  gap:10px;
+  margin:0 0 14px;
+}
+.link-buttonh{
+  display:inline-block;
+  padding:5px 15px;
+  background:#e6f3f2;
+  border:1px solid #78AFAC;
+  border-radius:22px;
+  text-decoration:none;
+  font-size:16px;
+  color:#338877;
+  transition:all 0.2s ease;
+}
+.link-buttonh:hover{
+  background:#d4ecea;
+  border-color:#5a8d8a;
+  transform:translateY(-2px);
+  color:#006633;
+}
+
+/* ===== MAIN WRAPPER ===== */
+.main-wrapper{
+  max-width:1180px;
+  width:100%;
+  margin:0 auto;
+  background:#ffffff;
+  border:1px solid #78AFAC;
+  border-radius:25px;
+  padding:24px 26px 28px;
+  box-shadow:0 10px 30px rgba(120,175,172,0.15);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+h1{margin:0 0 8px;color:var(--ink);font-size:clamp(2rem,5vw,3.1rem);line-height:1.15}
+.subtitle{margin:0 0 24px;color:var(--accent);font-size:clamp(1rem,2.5vw,1.4rem)}
+.game{width:min(92vw,984px,calc(100vh - 150px));min-width:290px;margin:auto}
+.frame{padding:36px;border:6px solid var(--frame);border-radius:30px;background:#d8eee6;box-shadow:0 2px 0 #ccc,0 18px 34px #ffffff}
+.board-shell{position:relative;width:100%;margin:auto}
+.board{position:relative;width:100%;aspect-ratio:1;border-radius:50%;overflow:visible;touch-action:manipulation}
+#grid,#paths{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#grid{z-index:0;pointer-events:none}
+#paths{z-index:1;pointer-events:none}
+.symbol{position:absolute;z-index:3;display:flex;align-items:center;justify-content:center;width:clamp(27px,5.2%,43px);height:clamp(27px,5.2%,43px);padding:0;border:2px solid white;border-radius:50%;background:#fffdf5;box-shadow:0 3px 8px #30534838;font-size:clamp(18px,3.8vw,28px);line-height:1;cursor:pointer;transform:translate(-50%,-50%);-webkit-tap-highlight-color:transparent}
+.symbol-glyph{display:flex;align-items:center;justify-content:center;width:100%;height:100%;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;transform:translateY(-1px)}
+.symbol.selected{outline:4px solid #f2a52c;outline-offset:2px}
+.symbol.connected{box-shadow:0 0 0 2px #2b916a40,0 3px 8px #30534833}
+.controls{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:24px 0 10px}
+.controls button{border:1.5px solid #72bdb2;border-radius:999px;padding:10px 25px;background:#e7f5f1;color:#258982;font:inherit;font-size:clamp(1rem,2.5vw,1.25rem);cursor:pointer}
+.controls button:hover{background:#d4eee7}
+.status{min-height:1.6em;margin:10px auto 0;font-size:clamp(.95rem,2.2vw,1.12rem)}
+.readings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:760px;margin:18px auto 8px}
+.reading{padding:12px 8px;border-radius:16px;background:#ffffffb8;border:1.5px solid #b7dcd2}
+.reading span{display:block;font-size:clamp(.68rem,1.5vw,.85rem);color:#66827c;font-weight:700;letter-spacing:.04em}
+.reading strong{display:block;margin-top:5px;font-size:clamp(1.15rem,2.8vw,1.7rem);color:var(--ink);font-weight:700}
+.reading.sine strong{color:#168c78}.reading.cosine strong{color:#e87846}
+.reading.angle,.reading.coordinates,.reading.identity{grid-column:1/-1}
+.readings{grid-template-columns:repeat(2,minmax(0,1fr))}
+.reading.identity{background:#fff4df;border-color:#e5a94e}
+.reading.identity strong{font-size:clamp(.95rem,2.4vw,1.35rem)}
+.why-link{display:inline-block;margin:-10px 0 20px;padding:8px 20px;border:2px solid var(--accent);border-radius:999px;background:#fff4df;color:#c05222;font-weight:bold;text-decoration:none}
+.why-link:hover{background:#ffe9c4}
+.reading.coordinates strong{font-size:clamp(1rem,2.4vw,1.35rem)}
+.legend{margin-top:4px;color:#66827c;font-size:.86rem}
+
+/* ===== FOOTER ===== */
+.olisoft-footer{
+  margin-top:16px;
+  margin-bottom:10px;
+  font-size:12px;
+  color:#78AFAC;
+  font-family:Cambria,serif;
+  font-style:italic;
+  text-align:center;
+}
+
+@media(max-width:520px){
+  body{padding:18px 9px 26px}
+  .main-title{font-size:26px}
+  .main-title img{width:68px}
+  .main-wrapper{padding:16px 12px}
+  .game{width:min(94vw,calc(100vh - 205px));min-width:0}
+  .frame{padding:28px;border-width:4px}
+  .readings{gap:6px}
+  .reading{padding:9px 5px}
+}
+</style>
+</head>
+<body>
+<!-- ===== HEADER ===== -->
+<div class="main-title">
+  <img src="images/ytmath_logo.png" alt="YarnTale Logo" onerror="this.style.display='none'">
+  YarnTale Math Playground
+</div>
+
+<!-- ===== NAV MENU ===== -->
+<div class="link-grouph">
+  <a class="link-buttonh" href="https://studioyarntale.github.io/yt/" target="_blank">🏡YarnTale</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math1/" target="_blank">🧮Math Playground</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math1/storytime/" target="_blank">📖Story Time</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math1/storytime/mathmap_en.html" target="_blank">🎓Math School</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math1/quiz/" target="_blank">❓Questions and Quizzes</a>
+</div>
+
+<div class="main-wrapper">
+<h1>🌸 Unit Circle 🌸</h1>
+<p class="subtitle">Rotate the unit vector and explore sine &amp; cosine!</p>
+<a class="why-link" href="https://studioyarntale.github.io/math/cards/card51_trig_unitcircle.html">📐 Why is it sine and cosine? See the picture</a>
+<main class="game">
+ <div class="frame"><div class="board-shell">
+  <div class="board" id="board" aria-label="Interactive unit circle with 10 radius levels and 72 rays">
+   <svg id="grid" viewBox="0 0 1000 1000" aria-hidden="true"></svg>
+   <svg id="paths" viewBox="0 0 1000 1000" aria-hidden="true"></svg>
+  </div>
+ </div></div>
+ <div class="controls"><button id="reset" type="button">Reset angle</button></div>
+ <div class="status" id="status" aria-live="polite"></div>
+ <section class="readings" aria-live="polite">
+  <div class="reading angle"><span>ANGLE φ</span><strong id="angleValue">45°</strong></div>
+  <div class="reading sine"><span>y = sin(φ)</span><strong id="sinValue">0.7071</strong></div>
+  <div class="reading cosine"><span>x = cos(φ)</span><strong id="cosValue">0.7071</strong></div>
+  <div class="reading"><span>tan(φ) = sin / cos</span><strong id="tanValue">1.0000</strong></div>
+  <div class="reading"><span>cot(φ) = cos / sin</span><strong id="cotValue">1.0000</strong></div>
+  <div class="reading identity"><span>sin²(φ) + cos²(φ) = 1</span><strong id="identityValue"></strong></div>
+  <div class="reading coordinates"><span>VECTOR COORDINATES (X, Y)</span><strong id="coordValue">(0.7071, 0.7071)</strong></div>
+ </section>
+ <div class="legend">Drag the vector or click the circle. The dashed lines show its projections onto X and Y.</div>
+</main>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<div class="olisoft-footer">2026 © OliSoft — YarnTale Math Playground</div>
+
+<script>
+(()=>{
+"use strict";
+const RINGS=10,RAYS=72,CX=500,CY=500,STEP=45,OUTER=450;
+const ns="http://www.w3.org/2000/svg";
+const grid=document.getElementById("grid"),paths=document.getElementById("paths");
+const board=document.getElementById("board"),status=document.getElementById("status");
+const polar=(r,deg)=>{const t=deg*Math.PI/180;return{x:CX+r*OUTER*Math.cos(t),y:CY-r*OUTER*Math.sin(t)}};
+const el=(tag,attrs,parent)=>{const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);parent.appendChild(e);return e};
+function drawGrid(){
+ grid.innerHTML="";
+ el("circle",{cx:CX,cy:CY,r:OUTER,fill:"var(--board)"},grid);
+ const box=OUTER;
+ el("rect",{x:CX-box,y:CY-box,width:box*2,height:box*2,fill:"none",stroke:"#195E56","stroke-width":1,opacity:.48},grid);
+ for(let k=-4;k<=4;k++){
+  if(k===0)continue;
+  const pos=k*OUTER/5;
+  el("line",{x1:CX+pos,y1:CY-OUTER,x2:CX+pos,y2:CY+OUTER,stroke:"#195E56","stroke-width":1,opacity:.22},grid);
+  el("line",{x1:CX-OUTER,y1:CY+pos,x2:CX+OUTER,y2:CY+pos,stroke:"#195E56","stroke-width":1,opacity:.22},grid);
+ }
+ for(let r=1;r<=RINGS;r++){
+  el("circle",{cx:CX,cy:CY,r:r*STEP,fill:"none",stroke:"var(--grid)","stroke-width":1.4},grid);
+ }
+ for(let i=0;i<RAYS;i++){
+  const deg=i*360/RAYS,p=polar(1,deg);
+  el("line",{x1:CX,y1:CY,x2:p.x,y2:p.y,stroke:"var(--grid)","stroke-width":1.15},grid);
+ }
+ el("line",{x1:CX-OUTER,y1:CY,x2:CX+OUTER,y2:CY,stroke:"var(--ink)","stroke-width":2.2},grid);
+ el("line",{x1:CX,y1:CY-OUTER,x2:CX,y2:CY+OUTER,stroke:"var(--ink)","stroke-width":2.2},grid);
+ for(let r=1;r<=RINGS;r++){
+  const d=r/10,offset=r*STEP;
+  const yLabel=el("text",{x:CX-11,y:CY-offset+5,"font-size":15,"font-weight":700,fill:"#195E56","text-anchor":"end"},grid);
+  yLabel.textContent=d.toFixed(1);
+  const xLabel=el("text",{x:CX+offset,y:CY+22,"font-size":15,"font-weight":700,fill:"#195E56","text-anchor":"middle"},grid);
+  xLabel.textContent=d.toFixed(1);
+ }
+ for(let deg=0;deg<360;deg+=10){
+  const p=polar(1.075,deg);
+  const label=el("text",{x:p.x,y:p.y+5,"font-size":14,"font-weight":700,fill:"#B58A20","text-anchor":"middle"},grid);
+  label.textContent=deg+"°";
+ }
+ const x=el("text",{x:CX+OUTER+17,y:CY+31,"font-size":19,"font-weight":700,fill:"var(--ink)"},grid);x.textContent="X";
+ const y=el("text",{x:CX+7,y:CY-OUTER-14,"font-size":19,"font-weight":700,fill:"var(--ink)"},grid);y.textContent="Y";
+ el("circle",{cx:CX,cy:CY,r:5,fill:"var(--ink)"},grid);
+}
+let angle=45,dragging=false;
+function line(x1,y1,x2,y2,color,width=4,dash=""){
+ return el("line",{x1,y1,x2,y2,stroke:color,"stroke-width":width,"stroke-linecap":"round",...(dash?{"stroke-dasharray":dash}:{})},paths);
+}
+function draw(){
+ paths.innerHTML="";
+ const tip=polar(1,angle),xPoint={x:tip.x,y:CY},yPoint={x:CX,y:tip.y};
+ line(tip.x,tip.y,xPoint.x,xPoint.y,"#e87846",3,"8 6");
+ line(tip.x,tip.y,yPoint.x,yPoint.y,"#168c78",3,"8 6");
+ line(CX,CY,xPoint.x,xPoint.y,"#e87846",5);
+ line(CX,CY,yPoint.x,yPoint.y,"#168c78",5);
+ // the vector stops at the edge of the red dot, so the arrow does not cover it
+ const u=polar(1,angle),ux=(u.x-CX)/OUTER,uy=(u.y-CY)/OUTER;
+ const ax=tip.x-11*ux,ay=tip.y-11*uy;      // arrow point
+ const bx=ax-30*ux,by=ay-30*uy;            // arrow base
+ line(CX,CY,bx,by,"#7b43d6",6);
+ el("polygon",{points:`${ax},${ay} ${bx-13*uy},${by+13*ux} ${bx+13*uy},${by-13*ux}`,fill:"#7b43d6"},paths);
+ el("circle",{cx:tip.x,cy:tip.y,r:9,fill:"#e93424",stroke:"white","stroke-width":2},paths);
+ el("circle",{cx:xPoint.x,cy:xPoint.y,r:5,fill:"#e87846"},paths);
+ el("circle",{cx:yPoint.x,cy:yPoint.y,r:5,fill:"#168c78"},paths);
+ const arcR=58,arcEnd=polar(arcR/OUTER,angle);
+ const large=Math.abs(angle)>180?1:0,sweep=angle>=0?0:1;
+ el("path",{d:`M ${CX+arcR} ${CY} A ${arcR} ${arcR} 0 ${large} ${sweep} ${arcEnd.x} ${arcEnd.y}`,fill:"none",stroke:"#ed6938","stroke-width":4},paths);
+ // labels: φ, sin(φ), cos(φ)
+ const label=(text,x,y,color,anchor="middle",size=26)=>{
+  const t=el("text",{x,y,fill:color,"font-size":size,"font-weight":700,"font-style":"italic","text-anchor":anchor,stroke:"#fff5d9","stroke-width":6,"stroke-linejoin":"round","paint-order":"stroke"},paths);
+  t.textContent=text;
+ };
+ if(angle!==0){const f=polar(90/OUTER,angle/2);label("φ",f.x,f.y+9,"#c05222","middle",30);}
+ const right=Math.cos(angle*Math.PI/180)>=-1e-9,up=Math.sin(angle*Math.PI/180)>=-1e-9;
+ label("sin(φ)",right?CX-44:CX+14,yPoint.y+8,"#168c78",right?"end":"start");
+ label("cos(φ)",xPoint.x,up?CY+52:CY-18,"#d9642f");
+ const norm=((angle%360)+360)%360,rad=norm*Math.PI/180;
+ const clean=v=>Math.abs(v)<1e-9?0:v;
+ const sin=clean(Math.sin(rad)),cos=clean(Math.cos(rad));
+ document.getElementById("angleValue").textContent=`${norm.toFixed(0)}°`;
+ document.getElementById("sinValue").textContent=sin.toFixed(4);
+ document.getElementById("cosValue").textContent=cos.toFixed(4);
+ document.getElementById("coordValue").textContent=`(${cos.toFixed(4)}, ${sin.toFixed(4)})`;
+const ratio=(a,b)=>Math.abs(b)<1e-9?"not defined":(Math.abs(a)<1e-9?0:a/b).toFixed(4);
+ document.getElementById("tanValue").textContent=ratio(sin,cos);
+ document.getElementById("cotValue").textContent=ratio(cos,sin);
+ const s2=(sin*sin).toFixed(4),c2=(1-s2).toFixed(4);
+ document.getElementById("identityValue").textContent=`${s2} + ${c2} = 1`;
+ status.textContent="Drag the purple vector or click anywhere on the circle to rotate it.";
+}
+function setFromPointer(ev){
+ const rect=board.getBoundingClientRect();
+ const x=(ev.clientX-rect.left)/rect.width*1000-CX;
+ const y=CY-(ev.clientY-rect.top)/rect.height*1000;
+ if(Math.hypot(x,y)<20)return;
+ angle=(Math.round(Math.atan2(y,x)*180/Math.PI)+360)%360; // whole degrees
+ draw();
+}
+board.addEventListener("pointerdown",ev=>{dragging=true;board.setPointerCapture(ev.pointerId);setFromPointer(ev)});
+board.addEventListener("pointermove",ev=>{if(dragging)setFromPointer(ev)});
+board.addEventListener("pointerup",()=>dragging=false);
+board.addEventListener("pointercancel",()=>dragging=false);
+document.getElementById("reset").addEventListener("click",()=>{angle=45;draw()});
+drawGrid();draw();
+})();
+</script>
+</body>
+</html>

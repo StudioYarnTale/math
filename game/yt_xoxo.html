@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<title>Noughts and Crosses with Ears and Tail — YT Maths Playground © OliSoft 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Noughts and crosses on a classic board or a board with ears and a tail and instant step-by-step explanations.">
+<meta name="author" content="OliSoft">
+<link rel="icon" type="image/png" href="images/ytmath_icon.png">
+
+<style>
+/* ===== общий layout (из math.css / yt_crossword.html) ===== */
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    background: #f9fdfd;
+    font-family: "Comic Sans MS", Cambria, Arial, sans-serif, cursive;
+    box-sizing: border-box;
+}
+
+/* ===== HEADER ===== */
+.main-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 34px;
+    font-weight: bold;
+    color: #78AFAC;
+    margin: 10px;
+    text-align: center;
+}
+.main-title img {
+    width: 90px;
+    margin: 0px;
+    margin-top: -10px;
+}
+
+/* ===== TOP HORIZONTAL MENU ===== */
+.link-grouph {
+    display: flex;
+    max-width: 900px;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+}
+
+.link-buttonh {
+    display: inline-block;
+    width: auto;
+    padding: 5px 15px;
+    background: #e6f3f2;
+    border: 1px solid #78AFAC;
+    border-radius: 22px;
+    text-decoration: none;
+    font-size: 16px;
+    color: #338877;
+    transition: all 0.2s ease;
+}
+
+.link-buttonh:hover {
+    background: #d4ecea;
+    border-color: #5a8d8a;
+    transform: translateY(-2px);
+    color: #006633;
+}
+
+/* ===== MAIN FRAME ===== */
+.main-wrapper {
+    max-width: 900px;
+    width: 100%;
+    margin: 14px auto 0;
+    background: #ffffff;
+    border: 1px solid #78AFAC;
+    border-radius: 25px;
+    padding: 28px 30px;
+    box-shadow: 0 10px 30px rgba(120, 175, 172, 0.15);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.content-area {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+/* ===== FOOTER ===== */
+.olisoft-footer {
+    margin-top: 14px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: #78AFAC;
+    font-family: Cambria, serif;
+    font-style: italic;
+}
+
+/* ===== HEADER & CONTROLS ===== */
+.game-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 16px;
+    width: 100%;
+}
+
+.game-title {
+    color: #5a8d8a;
+    font-size: 28px;
+    font-weight: bold;
+    margin: 0 0 6px 0;
+    text-align: center;
+}
+
+.game-subtitle {
+    color: #6da8a4;
+    font-size: 15px;
+    margin: 0;
+    text-align: center;
+}
+
+.controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding: 10px 16px;
+    background: #f5f7f7;
+    border: 1px solid #c7dede;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 760px;
+    box-sizing: border-box;
+}
+
+.control-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    color: #338877;
+}
+
+.game-select, .custom-num-input {
+    padding: 5px 10px;
+    border: 1px solid #78AFAC;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #338877;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.custom-num-input {
+    width: 92px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.game-btn {
+    padding: 6px 15px;
+    background: #e6f3f2;
+    border: 1px solid #78AFAC;
+    border-radius: 18px;
+    color: #338877;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.game-btn:hover:not(:disabled) {
+    background: #d4ecea;
+    border-color: #5a8d8a;
+    color: #006633;
+    transform: translateY(-1px);
+}
+
+.game-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.stats-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.stat-pill {
+    padding: 6px 16px;
+    border-radius: 20px;
+    background: #ffffff;
+    border: 1px solid #c7dede;
+    font-size: 15px;
+    color: #5a8d8a;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.stat-pill strong {
+    font-size: 18px;
+    color: #111111;
+}
+
+.stat-pill.errors-pill.has-errors {
+    border-color: #d9534f;
+    background: #fff8f8;
+}
+.stat-pill.errors-pill.has-errors strong {
+    color: #c9302c;
+}
+
+/* ===== BOARD ===== */
+.board-wrapper {
+    position: relative;
+    background: #fdfbe8;
+    border: 2px solid #78AFAC;
+    border-radius: 18px;
+    padding: 26px 34px;
+    box-shadow: inset 0 2px 8px rgba(180, 165, 110, 0.12);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.col-grid {
+    display: grid;
+    gap: 6px;
+    align-items: center;
+    justify-items: center;
+    user-select: none;
+}
+
+.place-label {
+    font-size: 11px;
+    color: #7ca8a5;
+    text-align: center;
+    line-height: 1.1;
+    min-width: 52px;
+}
+
+.cell {
+    width: 52px;
+    height: 52px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    font-weight: bold;
+    box-sizing: border-box;
+}
+
+.cell.digit-fixed {
+    background: #f5e6c4;
+    border: 2px solid #d4b982;
+    color: #3a3222;
+}
+
+.cell.op-cell {
+    background: transparent;
+    border: none;
+    color: #5c4e36;
+    font-size: 32px;
+}
+
+.cell.carry-cell {
+    width: 34px;
+    height: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 8px;
+    background: #fffdf5;
+    border: 1.5px dashed #b5cfcd;
+    color: #ed6938;
+    text-align: center;
+    outline: none;
+    padding: 0;
+}
+
+.cell.carry-cell:focus {
+    border: 2px solid #ed6938;
+    background: #fff5ec;
+}
+
+.cell.carry-cell.correct {
+    background: #e6f7ea;
+    border: 1.5px solid #52b765;
+    color: #1b6b2b;
+}
+
+.sum-line {
+    grid-column: 1 / -1;
+    width: 100%;
+    height: 4px;
+    background: #3a3222;
+    border-radius: 2px;
+    margin: 4px 0;
+}
+
+.ans-input {
+    width: 52px;
+    height: 52px;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 2px solid #a8cfcd;
+    color: #1f5e59;
+    font-family: inherit;
+    font-size: 26px;
+    font-weight: bold;
+    text-align: center;
+    outline: none;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+    transition: all 0.2s ease;
+}
+
+.ans-input:focus {
+    border: 3px solid #2e9e8f;
+    box-shadow: 0 0 0 3px rgba(46, 158, 143, 0.22);
+}
+
+.ans-input.correct {
+    background: #d7f5dc;
+    border-color: #52b765;
+    color: #1b6b2b;
+}
+
+.ans-input.wrong {
+    background: #ffe0e0;
+    border-color: #e05252;
+    color: #a61c1c;
+}
+
+.swap-box {
+    margin: 0 0 14px;
+    padding: 12px 18px;
+    max-width: 620px;
+    width: 100%;
+    box-sizing: border-box;
+    border: 3px solid #ed6938;
+    border-radius: 16px;
+    background: #fff4df;
+    color: #8a3d14;
+    font-size: 15px;
+    line-height: 1.55;
+    text-align: center;
+}
+.swap-box[hidden] { display: none; }
+.cell.minus-cell {
+    background: #ed6938;
+    color: #ffffff;
+    font-size: 32px;
+}
+.cell.carry-cell.wrong {
+    background: #ffe0e0;
+    border: 1.5px solid #e05252;
+    color: #a61c1c;
+}
+
+/* Explanation popup box */
+.feedback-box {
+    margin-top: 16px;
+    padding: 12px 18px;
+    border-radius: 14px;
+    max-width: 620px;
+    width: 100%;
+    font-size: 15px;
+    line-height: 1.45;
+    text-align: center;
+    display: none;
+    box-sizing: border-box;
+    animation: fadeIn 0.25s ease;
+}
+
+.feedback-box.error {
+    display: block;
+    background: #fff0f0;
+    border: 2px solid #e05252;
+    color: #8f1d1d;
+}
+
+.feedback-box.ok {
+    display: block;
+    background: #e6f9ea;
+    border: 2px solid #52b765;
+    color: #1b6b2b;
+}
+
+.feedback-box.info {
+    display: block;
+    background: #eef7f6;
+    border: 2px solid #78AFAC;
+    color: #214744;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 600px) {
+    .main-title { font-size: 26px; }
+    .main-title img { width: 68px; }
+    .main-wrapper { padding: 18px 12px; }
+    .board-wrapper { padding: 16px 10px; }
+    .cell, .ans-input { width: 40px; height: 40px; font-size: 20px; }
+    .cell.carry-cell { width: 28px; height: 24px; font-size: 13px; }
+    .place-label { font-size: 9px; min-width: 40px; }
+}
+
+.ttt-board{ display:grid; gap:6px; --c:clamp(46px,14vw,84px); grid-auto-rows:var(--c); }
+.ttt-cell{ width:var(--c); height:var(--c); border:2px solid #78AFAC; border-radius:14px; background:#fff; font-size:calc(var(--c) * .56); line-height:1; padding:0; cursor:pointer; font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif; color:#1f5e59; }
+.ttt-cell.extra{ background:#fff4df; border-color:#e5a94e; }
+.ttt-cell:hover:not(:disabled){ background:#e6f3f2; }
+.ttt-cell:disabled{ cursor:default; color:#1f5e59; }
+.ttt-cell.win{ background:#d7f5dc; border-color:#52b765; border-width:4px; }
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<div class="main-title">
+    <img src="images/ytmath_logo.png" alt="YarnTale Logo" onerror="this.style.display='none'">
+    YarnTale Math Playground
+</div>
+
+<!-- ===== NAV MENU ===== -->
+<div class="link-grouph">
+    <a class="link-buttonh" href="https://studioyarntale.github.io/yt/" target="_blank">🏡YarnTale</a>
+    <a class="link-buttonh" href="https://studioyarntale.github.io/math1/" target="_blank">🧮Math Playground</a>
+    <a class="link-buttonh" href="https://studioyarntale.github.io/math1/storytime/" target="_blank">📖Story Time</a>
+    <a class="link-buttonh" href="https://studioyarntale.github.io/math1/storytime/mathmap_en.html" target="_blank">🎓Math School</a>
+    <a class="link-buttonh" href="https://studioyarntale.github.io/math1/quiz/" target="_blank">❓Questions and Quizzes</a>
+</div>
+
+<!-- ===== MAIN FRAME ===== -->
+<div class="main-wrapper">
+  <div class="content-area">
+    <div class="game-header">
+      <h2 class="game-title">Noughts and Crosses</h2>
+      <p class="game-subtitle">Get three in a row: across, down or diagonally. Ears and tail count too!</p>
+    </div>
+    <div class="controls-bar">
+      <div class="control-group"><label for="variant">Board:</label>
+        <select id="variant" class="game-select">
+          <option value="classic">Classic 3×3</option>
+          <option value="ears" selected>With ears</option>
+          <option value="tail">With a tail</option>
+          <option value="both">Ears and tail</option>
+        </select></div>
+      <div class="control-group"><label for="icon">My sign:</label>
+        <select id="icon" class="game-select"><option>❌</option><option>⭐</option><option>❤️</option><option>🌸</option><option>🐱</option><option>🐭</option><option>🐰</option><option>🦊</option><option>🐸</option><option>🦋</option></select></div>
+      <div class="control-group"><label for="rival">Play with:</label>
+        <select id="rival" class="game-select">
+          <option value="kind">Computer: kind</option>
+          <option value="wise">Computer: wise</option>
+          <option value="friend">A friend</option>
+        </select></div>
+      <div class="control-group"><label for="starter">Starts:</label>
+        <select id="starter" class="game-select"><option value="me">Me</option><option value="o">⭕</option></select></div>
+    </div>
+    <div class="controls-bar">
+      <button id="newBtn" class="game-btn">New Game</button>
+      <button id="copyBtn" class="game-btn">📋 Copy picture</button>
+    </div>
+    <div class="stats-bar">
+      <div class="stat-pill"><span id="myLabel">❌</span><strong id="myScore">0</strong></div>
+      <div class="stat-pill"><span>⭕</span><strong id="oScore">0</strong></div>
+      <div class="stat-pill"><span>Draws</span><strong id="draws">0</strong></div>
+    </div>
+    <div class="board-wrapper"><div class="ttt-board" id="board"></div></div>
+    <div class="feedback-box info" id="feedbackBox" aria-live="polite"></div>
+  </div>
+</div>
+<div class="olisoft-footer">2026 © OliSoft — YarnTale Math Playground</div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const square = [];
+  for (let y = 1; y <= 3; y++) for (let x = 0; x < 3; x++) square.push([x, y]);
+  const EARS = [[0, 0], [2, 0]];
+  const TAIL = [[3, 3], [4, 3], [4, 2]];
+  const SHAPES = { classic: square, ears: [...square, ...EARS], tail: [...square, ...TAIL], both: [...square, ...EARS, ...TAIL] };
+
+  let cells = [], lines = [], marks = [], turn = 'me', over = false, timer = null, memo = new Map();
+  const score = { me: 0, o: 0, draw: 0 };
+
+  function findLines() {
+    const index = new Map(cells.map(([x, y], i) => [`${x},${y}`, i]));
+    const out = [];
+    cells.forEach(([x, y]) => [[1, 0], [0, 1], [1, 1], [1, -1]].forEach(([dx, dy]) => {
+      const line = [0, 1, 2].map(k => index.get(`${x + dx * k},${y + dy * k}`));
+      if (line.every(i => i !== undefined)) out.push(line);
+    }));
+    return out;
+  }
+
+  const bits = list => list.reduce((m, i) => m | (1 << i), 0);
+  let masks = [];
+  const wins = m => masks.some(l => (m & l) === l);
+
+  // value of a position for the side to move: >0 it wins, <0 it loses, 0 draw
+  function value(mine, theirs) {
+    if (wins(theirs)) { let free = 0; cells.forEach((c, i) => { if (!((mine | theirs) & (1 << i))) free++; }); return -(free + 1); }
+    const key = mine * 65536 + theirs;
+    if (memo.has(key)) return memo.get(key);
+    let best = -99;
+    for (let i = 0; i < cells.length; i++) {
+      if ((mine | theirs) & (1 << i)) continue;
+      best = Math.max(best, -value(theirs, mine | (1 << i)));
+    }
+    if (best === -99) best = 0;
+    memo.set(key, best);
+    return best;
+  }
+
+  const pick = list => list[Math.floor(Math.random() * list.length)];
+  const owned = who => bits(marks.map((m, i) => m === who ? i : -1).filter(i => i >= 0));
+
+  function computerMove() {
+    const free = marks.map((m, i) => m ? -1 : i).filter(i => i >= 0);
+    const o = owned('o'), me = owned('me');
+    const winning = free.find(i => wins(o | (1 << i)));
+    const blocking = free.find(i => wins(me | (1 << i)));
+    let move;
+    if ($('rival').value === 'wise') {
+      const rated = free.map(i => [i, -value(me, o | (1 << i))]);
+      const top = Math.max(...rated.map(r => r[1]));
+      move = pick(rated.filter(r => r[1] === top))[0];
+    } else if (winning !== undefined) move = winning;
+    else if (blocking !== undefined && Math.random() < 0.6) move = blocking;
+    else move = pick(free);
+    play(move);
+  }
+
+  const sign = who => who === 'me' ? $('icon').value : '⭕';
+
+  function say(type, text) {
+    const box = $('feedbackBox');
+    box.className = `feedback-box ${type}`;
+    box.textContent = text;
+  }
+
+  function render(winLine = []) {
+    [...$('board').children].forEach((btn, i) => {
+      btn.textContent = marks[i] ? sign(marks[i]) : '';
+      btn.disabled = over || !!marks[i] || (turn === 'o' && $('rival').value !== 'friend');
+      btn.classList.toggle('win', winLine.includes(i));
+    });
+    $('myLabel').textContent = $('icon').value;
+    $('myScore').textContent = score.me;
+    $('oScore').textContent = score.o;
+    $('draws').textContent = score.draw;
+  }
+
+  let winning = [];
+  function play(i) {
+    if (over || marks[i]) return;
+    marks[i] = turn;
+    const line = lines.find(l => l.every(k => marks[k] === turn));
+    if (line) {
+      over = true; winning = line; score[turn]++;
+      say('ok', `🎉 ${sign(turn)} wins!`);
+    } else if (marks.every(Boolean)) {
+      over = true; score.draw++;
+      say('info', 'A draw! Well played.');
+    } else {
+      turn = turn === 'me' ? 'o' : 'me';
+      announce();
+    }
+    render(winning);
+    if (!over) wake();
+  }
+
+  function announce() { say('info', `${sign(turn)}: your turn`.replace('⭕: your turn', $('rival').value === 'friend' ? '⭕: your turn' : '⭕ is thinking…')); }
+
+  function wake() {
+    if (turn === 'o' && $('rival').value !== 'friend') timer = setTimeout(computerMove, 500);
+  }
+
+  function newGame() {
+    clearTimeout(timer);
+    cells = SHAPES[$('variant').value];
+    lines = findLines();
+    masks = lines.map(bits);
+    memo = new Map();
+    marks = Array(cells.length).fill('');
+    turn = $('starter').value;
+    over = false; winning = [];
+    const board = $('board');
+    board.innerHTML = '';
+    board.style.gridTemplateColumns = `repeat(${Math.max(...cells.map(c => c[0])) + 1}, var(--c))`;
+    const top = Math.min(...cells.map(c => c[1]));
+    cells.forEach(([x, y], i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = i < 9 ? 'ttt-cell' : 'ttt-cell extra';
+      btn.setAttribute('aria-label', `cell ${i + 1}`);
+      btn.style.gridColumn = x + 1;
+      btn.style.gridRow = y - top + 1;
+      btn.addEventListener('click', () => play(i));
+      board.appendChild(btn);
+    });
+    announce();
+    render();
+    wake();
+  }
+
+  // draw the board as a picture, to paste into Zoom or a message
+  function picture() {
+    const size = 110, gap = 8, pad = 30, head = 60;
+    const top = Math.min(...cells.map(c => c[1]));
+    const w = Math.max(...cells.map(c => c[0])) + 1, h = Math.max(...cells.map(c => c[1])) - top + 1;
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(420, pad * 2 + w * size + (w - 1) * gap);
+    canvas.height = pad * 2 + head + h * size + (h - 1) * gap;
+    const g = canvas.getContext('2d');
+    g.fillStyle = '#fdfbe8';
+    g.fillRect(0, 0, canvas.width, canvas.height);
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.fillStyle = '#267f79';
+    g.font = 'bold 30px sans-serif';
+    g.fillText($('feedbackBox').textContent, canvas.width / 2, pad + 14);
+    const left = (canvas.width - (w * size + (w - 1) * gap)) / 2;
+    cells.forEach(([x, y], i) => {
+      const px = left + x * (size + gap), py = pad + head + (y - top) * (size + gap);
+      g.fillStyle = winning.includes(i) ? '#d7f5dc' : i < 9 ? '#ffffff' : '#fff4df';
+      g.fillRect(px, py, size, size);
+      g.strokeStyle = '#78AFAC';
+      g.lineWidth = 3;
+      g.strokeRect(px, py, size, size);
+      if (marks[i]) {
+        g.fillStyle = '#1f5e59';
+        g.font = '62px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+        g.fillText(sign(marks[i]), px + size / 2, py + size / 2 + 4);
+      }
+    });
+    return canvas;
+  }
+
+  $('copyBtn').addEventListener('click', async () => {
+    const canvas = picture();
+    const blob = new Promise(done => canvas.toBlob(done, 'image/png'));
+    const button = $('copyBtn');
+    try {
+      await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+      button.textContent = '✔ Copied! Paste it with Ctrl+V';
+    } catch (e) {
+      const link = document.createElement('a');
+      link.href = canvas.toDataURL('image/png');
+      link.download = 'yarntale_game.png';
+      link.click();
+      button.textContent = '✔ Picture downloaded';
+    }
+    setTimeout(() => { button.textContent = '📋 Copy picture'; }, 2500);
+  });
+
+  $('newBtn').addEventListener('click', newGame);
+  ['variant', 'rival', 'starter'].forEach(id => $(id).addEventListener('change', newGame));
+  $('icon').addEventListener('change', () => { if (!over) announce(); render(winning); });
+
+  newGame();
+})();
+</script>
+</body>
+</html>

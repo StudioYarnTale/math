@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<title>Square — Interactive Geometry | YarnTale Math Playground © OliSoft 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Interactive 12x12 grid geometry card for exploring squares: equal sides, right angles, area and perimeter.">
+<meta name="author" content="OliSoft">
+<link rel="stylesheet" href="math.css">
+<link rel="icon" type="image/png" href="images/ytmath_icon.png">
+
+<style>
+:root{
+  --page:#f9fdfd;
+  --board:#fff5d9;
+  --grid:#FECC76;
+  --grid-border:#65b7a7;
+  --frame:#39998d;
+  --ink:#267f79;
+  --text:#214744;
+  --accent:#ed6938;
+  --soft-bg:#e6f3f2;
+  --shape-fill:rgba(57, 153, 141, 0.35);
+  --shape-stroke:#267f79;
+  --right-angle-color:#ed6938;
+}
+*{box-sizing:border-box}
+body{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  min-height:100vh;
+  margin:0;
+  padding:20px;
+  background:var(--page);
+  font-family:"Comic Sans MS",Cambria,Arial,sans-serif,cursive;
+  color:var(--text);
+}
+
+/* ===== HEADER (from YarnTale template) ===== */
+.main-title{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  font-size:34px;
+  font-weight:bold;
+  color:#78AFAC;
+  margin:10px;
+  text-align:center;
+}
+.main-title img{
+  width:90px;
+  margin:0;
+  margin-top:-10px;
+}
+
+/* ===== TOP HORIZONTAL MENU ===== */
+.link-grouph{
+  display:flex;
+  max-width:960px;
+  width:100%;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:center;
+  gap:10px;
+  margin:0;
+}
+.link-buttonh{
+  display:inline-block;
+  padding:5px 15px;
+  background:#e6f3f2;
+  border:1px solid #78AFAC;
+  border-radius:22px;
+  text-decoration:none;
+  font-size:16px;
+  color:#338877;
+  transition:all 0.2s ease;
+}
+.link-buttonh:hover{
+  background:#d4ecea;
+  border-color:#5a8d8a;
+  transform:translateY(-2px);
+  color:#006633;
+}
+
+/* ===== MAIN WRAPPER ===== */
+.main-wrapper{
+  max-width:1180px;
+  width:100%;
+  margin:14px auto 0;
+  background:#ffffff;
+  border:1px solid #78AFAC;
+  border-radius:25px;
+  padding:24px 26px 28px;
+  box-shadow:0 10px 30px rgba(120,175,172,0.15);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+/* ===== FOOTER ===== */
+.olisoft-footer{
+  margin-top:14px;
+  margin-bottom:10px;
+  font-size:12px;
+  color:#78AFAC;
+  font-family:Cambria,serif;
+  font-style:italic;
+  text-align:center;
+}
+
+/* ===== PAGE TITLE ===== */
+.card-header{
+  text-align:center;
+  margin-bottom:18px;
+  font-family:"Trebuchet MS",Arial,sans-serif;
+}
+.card-header h1{
+  margin:0 0 6px;
+  color:var(--ink);
+  font-size:clamp(1.75rem,3.6vw,2.4rem);
+  line-height:1.15;
+}
+.card-header .subtitle{
+  margin:0;
+  color:var(--accent);
+  font-size:clamp(0.95rem,2vw,1.15rem);
+}
+
+/* ===== 3-COLUMN LAYOUT ===== */
+.geo-layout{
+  display:grid;
+  grid-template-columns: minmax(210px, 1fr) minmax(300px, 520px) minmax(220px, 1fr);
+  gap:22px;
+  width:100%;
+  align-items:start;
+  font-family:"Trebuchet MS",Arial,sans-serif;
+}
+
+.info-panel{
+  background:#f4fbfa;
+  border:1.5px solid #c7e3df;
+  border-radius:20px;
+  padding:18px 18px 20px;
+  text-align:left;
+}
+.info-panel h2{
+  margin:0 0 10px;
+  color:var(--ink);
+  font-size:1.25rem;
+  border-bottom:1px solid #d4ebe7;
+  padding-bottom:6px;
+}
+.info-panel h3{
+  margin:14px 0 6px;
+  color:#338877;
+  font-size:1rem;
+}
+.info-panel p{
+  margin:0 0 8px;
+  font-size:0.95rem;
+  line-height:1.45;
+  color:#2b5450;
+}
+.info-panel ul{
+  margin:0;
+  padding-left:18px;
+  font-size:0.92rem;
+  line-height:1.48;
+  color:#2b5450;
+}
+.info-panel li{
+  margin-bottom:4px;
+}
+
+/* Special-case live badge */
+.shape-badge{
+  margin-top:14px;
+  padding:10px 12px;
+  border-radius:14px;
+  background:#e6f3f2;
+  border:1.5px solid #78AFAC;
+  color:#214744;
+  font-size:0.92rem;
+  line-height:1.35;
+}
+.shape-badge strong{
+  display:block;
+  font-size:1.02rem;
+  color:var(--ink);
+  margin-bottom:2px;
+}
+.shape-badge.special{
+  background:#fff4df;
+  border-color:#e5a94e;
+}
+.shape-badge.special strong{
+  color:#c06614;
+}
+
+/* ===== CENTRE BOARD (12x12) ===== */
+.board-col{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  width:100%;
+}
+.frame{
+  width:100%;
+  padding:32px 34px;
+  border:6px solid var(--frame);
+  border-radius:28px;
+  background:#d8eee6;
+  box-shadow:0 2px 0 #cccccc, 0 12px 24px rgba(120,175,172,0.18);
+}
+.board-shell{
+  position:relative;
+  width:100%;
+  margin:0 auto;
+}
+.board{
+  position:relative;
+  width:100%;
+  aspect-ratio:1;
+  background-color:var(--board);
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size:8.333333% 8.333333%; /* 100 / 12 */
+  border:2px solid var(--grid-border);
+  overflow:visible;
+  touch-action:none;
+}
+#geoSvg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  overflow:visible;
+  display:block;
+  user-select:none;
+  -webkit-user-select:none;
+}
+
+.axis-label{
+  position:absolute;
+  color:#39998d;
+  font-weight:400;
+  font-size:clamp(10px, 1.3vw, 12px);
+  line-height:1;
+  pointer-events:none;
+  user-select:none;
+}
+.axis-bottom{
+  bottom:-20px;
+  left:calc(var(--pos) * 100% / 12);
+  transform:translateX(-50%);
+}
+.axis-left{
+  left:-20px;
+  top:calc((12 - var(--pos)) * 100% / 12);
+  transform:translateY(-50%);
+}
+
+/* Handles */
+.handle{
+  cursor:grab;
+  transition:r 0.12s ease;
+}
+.handle:active{
+  cursor:grabbing;
+}
+
+/* Controls below board */
+.controls{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:16px;
+}
+.controls button{
+  border:1.5px solid #72bdb2;
+  border-radius:999px;
+  padding:8px 20px;
+  background:#e7f5f1;
+  color:#258982;
+  font-family:"Trebuchet MS",Arial,sans-serif;
+  font-size:0.98rem;
+  font-weight:bold;
+  cursor:pointer;
+  transition:all 0.2s ease;
+}
+.controls button:hover{
+  background:#d4eee7;
+  transform:translateY(-1px);
+}
+.hint-text{
+  margin-top:8px;
+  color:#5b7a75;
+  font-size:0.86rem;
+  text-align:center;
+}
+
+/* ===== RIGHT COLUMN (FORMULAS & LIVE CALC) ===== */
+.formula-box{
+  background:#ffffff;
+  border:1.5px solid #c7e3df;
+  border-radius:14px;
+  padding:10px 12px;
+  margin-bottom:12px;
+}
+.formula-box.perimeter-box{
+  margin-top:12px;
+  margin-bottom:0;
+}
+.formula-title{
+  font-size:0.85rem;
+  text-transform:uppercase;
+  letter-spacing:0.04em;
+  color:#5d8b85;
+  margin-bottom:4px;
+}
+.formula-math{
+  font-size:1.3rem;
+  font-weight:bold;
+  color:var(--ink);
+}
+.formula-calc{
+  font-size:1.02rem;
+  color:#214744;
+  margin-top:4px;
+}
+.live-values{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  margin-top:6px;
+}
+.val-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:6px 10px;
+  border-radius:10px;
+  background:#ffffff;
+  border:1px solid #d9ece9;
+  font-size:0.96rem;
+}
+.val-row span.label-width{ color:#267f79; font-weight:bold; }
+.val-row span.label-height{ color:#ed6938; font-weight:bold; }
+
+.grownup-note{
+  margin-top:12px;
+  font-size:0.84rem;
+  color:#607d78;
+  font-style:italic;
+  line-height:1.4;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 980px){
+  .geo-layout{
+    grid-template-columns: 1fr;
+    max-width:560px;
+    margin:0 auto;
+  }
+  .board-col{ order:1; }
+  .info-right{ order:2; }
+  .info-left{ order:3; }
+}
+@media (max-width: 600px){
+  body{ padding:14px 10px 24px; }
+  .main-title{ font-size:26px; }
+  .main-title img{ width:68px; }
+  .main-wrapper{ padding:16px 12px; }
+  .frame{ padding:26px 26px 26px 28px; border-width:4px; border-radius:18px; }
+  .axis-bottom{ bottom:-17px; }
+  .axis-left{ left:-17px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<div class="main-title">
+  <img src="images/ytmath_logo.png" alt="YarnTale Logo" onerror="this.style.display='none'">
+  YarnTale Math Playground
+</div>
+
+<!-- ===== NAV MENU ===== -->
+<div class="link-grouph">
+  <a class="link-buttonh" href="https://studioyarntale.github.io/yt/" target="_blank">🏡YarnTale</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math1/" target="_blank">🧮Math Playground</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math1/storytime/" target="_blank">📖Story Time</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math1/storytime/mathmap_en.html" target="_blank">🎓Math School</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math1/quiz/" target="_blank">❓Questions and Quizzes</a>
+</div>
+
+<!-- ===== MAIN FRAME ===== -->
+<div class="main-wrapper">
+  <div class="card-header">
+    <h1 id="cardTitle">Square</h1>
+    <p class="subtitle" id="cardSubtitle">Drag the top-right corner — all four sides stay equal and all four angles stay 90°!</p>
+  </div>
+
+  <div class="geo-layout">
+    <!-- LEFT COLUMN: DEFINITION & PROPERTIES -->
+    <section class="info-panel info-left">
+      <h2>Definition</h2>
+      <p id="defText">A <strong>square</strong> is a four-sided flat shape with <strong>four equal sides</strong> and <strong>four right angles (90°)</strong>.</p>
+
+      <h3>Properties</h3>
+      <ul id="propsList">
+        <li>All four sides are equal in length (<em>a</em> = <em>a</em> = <em>a</em> = <em>a</em>).</li>
+        <li>All four interior angles are right angles (90°).</li>
+        <li>Opposite sides are parallel.</li>
+        <li>A square is both a special <strong>rectangle</strong> and a special <strong>rhombus</strong>.</li>
+      </ul>
+
+      <div class="shape-badge" id="shapeBadge">
+        <strong id="shapeBadgeTitle">Square</strong>
+        <span id="shapeBadgeText">All 4 sides are locked equal! Drag corner C to scale it up or down.</span>
+      </div>
+    </section>
+
+    <!-- CENTRE COLUMN: INTERACTIVE 12x12 GRID -->
+    <section class="board-col">
+      <div class="frame">
+        <div class="board-shell" id="boardShell">
+          <div class="axis-labels" id="axisLabels" aria-hidden="true"></div>
+          <div class="board" id="board" aria-label="12 by 12 interactive geometry grid">
+            <svg id="geoSvg" viewBox="0 0 12 12" preserveAspectRatio="none"></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="btnReset" type="button">Reset (5 × 5)</button>
+      </div>
+      <div class="hint-text">
+        Corner <strong>(1;1)</strong> is fixed. Drag the <strong>orange top-right</strong> handle — it stays locked to a square so all sides remain equal (<em>a</em>).
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: AREA, VALUES & PERIMETER -->
+    <section class="info-panel info-right">
+      <h2>Area &amp; Perimeter</h2>
+
+      <div class="formula-box">
+        <div class="formula-title">Area Formula</div>
+        <div class="formula-math">S = a × a = a²</div>
+        <div class="formula-calc" id="areaCalc">S = 5 × 5 = 25</div>
+      </div>
+
+      <div class="live-values">
+        <div class="val-row">
+          <span class="label-width">Side (a)</span>
+          <strong id="valA">5</strong>
+        </div>
+        <div class="val-row">
+          <span class="label-height">All angles</span>
+          <strong>90°</strong>
+        </div>
+      </div>
+
+      <div class="formula-box perimeter-box">
+        <div class="formula-title">Perimeter Formula</div>
+        <div class="formula-math">P = 4 × a</div>
+        <div class="formula-calc" id="perimCalc">P = 4 × 5 = 20</div>
+      </div>
+
+      <p class="grownup-note">
+        Because every side of a square has the same length <strong>a</strong>, multiplying by <strong>a</strong> gives its area (a²) and multiplying by <strong>4</strong> gives its perimeter.
+      </p>
+    </section>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<div class="olisoft-footer">2026 © OliSoft — YarnTale Math Playground</div>
+
+<script>
+(()=>{
+"use strict";
+
+/* =========================================================
+   CONFIG — reusable base for Square & Right Triangle
+   ========================================================= */
+const GRID = 12;          // 12x12 cells (nodes 0..12)
+const FIXED_X = 1;        // bottom-left anchor A = (1, 1) in math coords (y up)
+const FIXED_Y = 1;
+const LOCK_SQUARE = true; // locked to equal sides
+
+// Initial state: width a = 6, height b = 4
+let state = {
+  a: 5,
+  b: 5
+};
+
+const svg = document.getElementById("geoSvg");
+const board = document.getElementById("board");
+const axisLabels = document.getElementById("axisLabels");
+
+const areaCalcEl = document.getElementById("areaCalc");
+const perimCalcEl = document.getElementById("perimCalc");
+const valAEl = document.getElementById("valA");
+const valBEl = document.getElementById("valB");
+
+const shapeBadge = document.getElementById("shapeBadge");
+const shapeBadgeTitle = document.getElementById("shapeBadgeTitle");
+const shapeBadgeText = document.getElementById("shapeBadgeText");
+
+const sx = x => x;
+const sy = y => GRID - y;
+
+function buildAxes(){
+  axisLabels.innerHTML = "";
+  for(let i = 0; i <= GRID; i++){
+    const bx = document.createElement("span");
+    bx.className = "axis-label axis-bottom";
+    bx.style.setProperty("--pos", i);
+    bx.textContent = i;
+    axisLabels.appendChild(bx);
+
+    const ly = document.createElement("span");
+    ly.className = "axis-label axis-left";
+    ly.style.setProperty("--pos", i);
+    ly.textContent = i;
+    axisLabels.appendChild(ly);
+  }
+}
+
+function el(tag, attrs = {}){
+  const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for(const [k, v] of Object.entries(attrs)){
+    node.setAttribute(k, v);
+  }
+  return node;
+}
+
+// Draw right-angle square marker inside corner (px, py) with inward signs (dx, dy) in math coords
+function drawRightAngleMarker(px, py, dx, dy, size = 0.34){
+  const p1x = sx(px),           p1y = sy(py + dy * size);
+  const p2x = sx(px + dx * size), p2y = sy(py + dy * size);
+  const p3x = sx(px + dx * size), p3y = sy(py);
+  svg.appendChild(el("polyline", {
+    points: `${p1x},${p1y} ${p2x},${p2y} ${p3x},${p3y}`,
+    fill: "none",
+    stroke: "#ed6938",
+    "stroke-width": 0.06,
+    "pointer-events": "none"
+  }));
+}
+
+function detectSpecialShape(a, b){
+  return {
+    special: true,
+    title: `Square (${a} × ${a})`,
+    text: `All 4 sides are equal (a = ${a}) and all 4 angles are right angles (90°).`
+  };
+}
+
+function render(){
+  const { a, b } = state;
+
+  // Vertices in math coordinates (x right, y up)
+  const A = { x: FIXED_X,     y: FIXED_Y };
+  const B = { x: FIXED_X + a, y: FIXED_Y };
+  const C = { x: FIXED_X + a, y: FIXED_Y + b };
+  const D = { x: FIXED_X,     y: FIXED_Y + b };
+
+  svg.innerHTML = "";
+
+  // 1) Rectangle polygon (semi-transparent fill so grid cells remain visible)
+  const pts = [A, B, C, D].map(p => `${sx(p.x)},${sy(p.y)}`).join(" ");
+  svg.appendChild(el("polygon", {
+    points: pts,
+    fill: "rgba(57, 153, 141, 0.35)",
+    stroke: "#267f79",
+    "stroke-width": 0.1,
+    "stroke-linejoin": "round",
+    "pointer-events": "none"
+  }));
+
+  // 2) Right-angle square markers in all four corners
+  drawRightAngleMarker(A.x, A.y,  1,  1);
+  drawRightAngleMarker(B.x, B.y, -1,  1);
+  drawRightAngleMarker(C.x, C.y, -1, -1);
+  drawRightAngleMarker(D.x, D.y,  1, -1);
+
+  // 3) Side labels: a (bottom/top), b (left/right)
+  const labelA = el("text", {
+    x: sx((A.x + B.x) / 2),
+    y: sy(A.y) + 0.58,
+    "text-anchor": "middle",
+    fill: "#267f79",
+    "font-size": 0.52,
+    "font-weight": "bold",
+    "pointer-events": "none"
+  });
+  labelA.textContent = `a = ${a}`;
+  svg.appendChild(labelA);
+
+  const insideLeft = a >= 2;
+  const labelB = el("text", {
+    x: insideLeft ? sx(A.x) + 0.28 : sx(B.x) + 0.28,
+    y: sy((A.y + D.y) / 2) + 0.16,
+    "text-anchor": "start",
+    fill: insideLeft ? "#c05222" : "#ed6938",
+    "font-size": 0.5,
+    "font-weight": "bold",
+    "paint-order": "stroke",
+    stroke: "#fff5d9",
+    "stroke-width": 0.14,
+    "stroke-linejoin": "round",
+    "pointer-events": "none"
+  });
+  labelB.textContent = `a = ${a}`;
+  svg.appendChild(labelB);
+
+  // 4) Fixed corner dots (A, B, D)
+  for(const pt of [A, B, D]){
+    svg.appendChild(el("circle", {
+      cx: sx(pt.x), cy: sy(pt.y), r: 0.14,
+      fill: "#267f79",
+      stroke: "#ffffff",
+      "stroke-width": 0.05,
+      "pointer-events": "none"
+    }));
+  }
+
+  // 5) Single draggable handle C (top-right corner)
+  const handleC = el("circle", {
+    cx: sx(C.x), cy: sy(C.y), r: 0.28,
+    fill: "#ed6938",
+    stroke: "#ffffff",
+    "stroke-width": 0.07,
+    class: "handle",
+    "data-handle": "C"
+  });
+  svg.appendChild(handleC);
+
+  // 6) Live calculations
+  const S = a * a;
+  const P = 4 * a;
+
+  areaCalcEl.textContent = `S = ${a} × ${a} = ${S}`;
+  valAEl.textContent = a;
+  perimCalcEl.textContent = `P = 4 × ${a} = ${P}`;
+
+  // 7) Special-case badge (Square)
+  const info = detectSpecialShape(a, b);
+  shapeBadgeTitle.textContent = info.title;
+  shapeBadgeText.textContent = info.text;
+  shapeBadge.classList.toggle("special", info.special);
+}
+
+// Dragging with pointer events (mouse + touch)
+let dragging = false;
+
+function clientToGrid(ev){
+  const r = board.getBoundingClientRect();
+  const gx = (ev.clientX - r.left) / r.width * GRID;
+  const gy = GRID - (ev.clientY - r.top) / r.height * GRID;
+  return {
+    x: Math.round(gx),
+    y: Math.round(gy)
+  };
+}
+
+svg.addEventListener("pointerdown", ev => {
+  if(ev.target.getAttribute("data-handle") !== "C") return;
+  dragging = true;
+  svg.setPointerCapture(ev.pointerId);
+  ev.preventDefault();
+});
+
+svg.addEventListener("pointermove", ev => {
+  if(!dragging) return;
+  const p = clientToGrid(ev);
+  const maxSide = GRID - 1 - FIXED_X; // 10 on a 12x12 grid with anchor (1,1)
+
+  let newA = Math.max(1, Math.min(maxSide, p.x - FIXED_X));
+  let newB = Math.max(1, Math.min(maxSide, p.y - FIXED_Y));
+
+  if(LOCK_SQUARE){
+    const s = Math.max(1, Math.min(maxSide, Math.round((newA + newB) / 2)));
+    newA = s;
+    newB = s;
+  }
+
+  if(newA !== state.a || newB !== state.b){
+    state.a = newA;
+    state.b = newB;
+    render();
+  }
+});
+
+function stopDrag(){
+  dragging = false;
+}
+svg.addEventListener("pointerup", stopDrag);
+svg.addEventListener("pointercancel", stopDrag);
+
+// Preset buttons
+document.getElementById("btnReset").addEventListener("click", () => {
+  state = { a: 5, b: 5 };
+  render();
+});
+
+buildAxes();
+render();
+})();
+</script>
+</body>
+</html>

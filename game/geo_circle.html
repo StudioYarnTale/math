@@ -1,0 +1,834 @@
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<title>Circle &amp; Sector — Interactive Geometry | YarnTale Math Playground © OliSoft 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Interactive 12x12 grid geometry card for exploring circles and sectors with snap angles.">
+<meta name="author" content="OliSoft">
+<link rel="stylesheet" href="math.css">
+<link rel="icon" type="image/png" href="images/ytmath_icon.png">
+
+<style>
+:root{
+  --page:#f9fdfd;
+  --board:#fff5d9;
+  --grid:#FECC76;
+  --grid-border:#65b7a7;
+  --frame:#39998d;
+  --ink:#267f79;
+  --text:#214744;
+  --accent:#ed6938;
+  --soft-bg:#e6f3f2;
+  --shape-fill:rgba(57, 153, 141, 0.35);
+  --shape-stroke:#267f79;
+}
+*{box-sizing:border-box}
+body{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  min-height:100vh;
+  margin:0;
+  padding:20px;
+  background:var(--page);
+  font-family:"Comic Sans MS",Cambria,Arial,sans-serif,cursive;
+  color:var(--text);
+}
+
+/* ===== HEADER (from YarnTale template) ===== */
+.main-title{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  font-size:34px;
+  font-weight:bold;
+  color:#78AFAC;
+  margin:10px;
+  text-align:center;
+}
+.main-title img{
+  width:90px;
+  margin:0;
+  margin-top:-10px;
+}
+
+/* ===== TOP HORIZONTAL MENU ===== */
+.link-grouph{
+  display:flex;
+  max-width:960px;
+  width:100%;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:center;
+  gap:10px;
+  margin:0;
+}
+.link-buttonh{
+  display:inline-block;
+  padding:5px 15px;
+  background:#e6f3f2;
+  border:1px solid #78AFAC;
+  border-radius:22px;
+  text-decoration:none;
+  font-size:16px;
+  color:#338877;
+  transition:all 0.2s ease;
+}
+.link-buttonh:hover{
+  background:#d4ecea;
+  border-color:#5a8d8a;
+  transform:translateY(-2px);
+  color:#006633;
+}
+
+/* ===== MAIN WRAPPER ===== */
+.main-wrapper{
+  max-width:1180px;
+  width:100%;
+  margin:14px auto 0;
+  background:#ffffff;
+  border:1px solid #78AFAC;
+  border-radius:25px;
+  padding:24px 26px 28px;
+  box-shadow:0 10px 30px rgba(120,175,172,0.15);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+/* ===== FOOTER ===== */
+.olisoft-footer{
+  margin-top:14px;
+  margin-bottom:10px;
+  font-size:12px;
+  color:#78AFAC;
+  font-family:Cambria,serif;
+  font-style:italic;
+  text-align:center;
+}
+
+/* ===== PAGE TITLE ===== */
+.card-header{
+  text-align:center;
+  margin-bottom:18px;
+  font-family:"Trebuchet MS",Arial,sans-serif;
+}
+.card-header h1{
+  margin:0 0 6px;
+  color:var(--ink);
+  font-size:clamp(1.75rem,3.6vw,2.4rem);
+  line-height:1.15;
+}
+.card-header .subtitle{
+  margin:0;
+  color:var(--accent);
+  font-size:clamp(0.95rem,2vw,1.15rem);
+}
+
+/* ===== 3-COLUMN LAYOUT ===== */
+.geo-layout{
+  display:grid;
+  grid-template-columns: minmax(210px, 1fr) minmax(300px, 520px) minmax(220px, 1fr);
+  gap:22px;
+  width:100%;
+  align-items:start;
+  font-family:"Trebuchet MS",Arial,sans-serif;
+}
+
+.info-panel{
+  background:#f4fbfa;
+  border:1.5px solid #c7e3df;
+  border-radius:20px;
+  padding:18px 18px 20px;
+  text-align:left;
+}
+.info-panel h2{
+  margin:0 0 10px;
+  color:var(--ink);
+  font-size:1.25rem;
+  border-bottom:1px solid #d4ebe7;
+  padding-bottom:6px;
+}
+.info-panel h3{
+  margin:14px 0 6px;
+  color:#338877;
+  font-size:1rem;
+}
+.info-panel p{
+  margin:0 0 8px;
+  font-size:0.95rem;
+  line-height:1.45;
+  color:#2b5450;
+}
+.info-panel ul{
+  margin:0;
+  padding-left:18px;
+  font-size:0.92rem;
+  line-height:1.48;
+  color:#2b5450;
+}
+.info-panel li{
+  margin-bottom:4px;
+}
+
+/* Special-case live badge */
+.shape-badge{
+  margin-top:14px;
+  padding:10px 12px;
+  border-radius:14px;
+  background:#e6f3f2;
+  border:1.5px solid #78AFAC;
+  color:#214744;
+  font-size:0.92rem;
+  line-height:1.35;
+}
+.shape-badge strong{
+  display:block;
+  font-size:1.02rem;
+  color:var(--ink);
+  margin-bottom:2px;
+}
+.shape-badge.special{
+  background:#fff4df;
+  border-color:#e5a94e;
+}
+.shape-badge.special strong{
+  color:#c06614;
+}
+
+/* ===== CENTRE BOARD (12x12) ===== */
+.board-col{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  width:100%;
+}
+.frame{
+  width:100%;
+  padding:32px 34px;
+  border:6px solid var(--frame);
+  border-radius:28px;
+  background:#d8eee6;
+  box-shadow:0 2px 0 #cccccc, 0 12px 24px rgba(120,175,172,0.18);
+}
+.board-shell{
+  position:relative;
+  width:100%;
+  margin:0 auto;
+}
+.board{
+  position:relative;
+  width:100%;
+  aspect-ratio:1;
+  background-color:var(--board);
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size:8.333333% 8.333333%; /* 100 / 12 */
+  border:2px solid var(--grid-border);
+  overflow:visible;
+  touch-action:none;
+}
+#geoSvg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  overflow:visible;
+  display:block;
+  user-select:none;
+  -webkit-user-select:none;
+}
+
+.axis-label{
+  position:absolute;
+  color:#39998d;
+  font-weight:400;
+  font-size:clamp(10px, 1.3vw, 12px);
+  line-height:1;
+  pointer-events:none;
+  user-select:none;
+}
+.axis-bottom{
+  bottom:-20px;
+  left:calc(var(--pos) * 100% / 12);
+  transform:translateX(-50%);
+}
+.axis-left{
+  left:-20px;
+  top:calc((12 - var(--pos)) * 100% / 12);
+  transform:translateY(-50%);
+}
+
+/* Handles */
+.handle{
+  cursor:grab;
+  transition:r 0.12s ease;
+}
+.handle:active{
+  cursor:grabbing;
+}
+
+/* Controls below board */
+.controls{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:16px;
+}
+.controls button{
+  border:1.5px solid #72bdb2;
+  border-radius:999px;
+  padding:8px 16px;
+  background:#e7f5f1;
+  color:#258982;
+  font-family:"Trebuchet MS",Arial,sans-serif;
+  font-size:0.94rem;
+  font-weight:bold;
+  cursor:pointer;
+  transition:all 0.2s ease;
+}
+.controls button:hover{
+  background:#d4eee7;
+  transform:translateY(-1px);
+}
+.hint-text{
+  margin-top:8px;
+  color:#5b7a75;
+  font-size:0.86rem;
+  text-align:center;
+}
+
+/* ===== RIGHT COLUMN (FORMULAS & LIVE CALC) ===== */
+.formula-box{
+  background:#ffffff;
+  border:1.5px solid #c7e3df;
+  border-radius:14px;
+  padding:10px 12px;
+  margin-bottom:12px;
+}
+.formula-box.perimeter-box{
+  margin-top:12px;
+  margin-bottom:0;
+}
+.formula-title{
+  font-size:0.85rem;
+  text-transform:uppercase;
+  letter-spacing:0.04em;
+  color:#5d8b85;
+  margin-bottom:4px;
+}
+.formula-math{
+  font-size:1.22rem;
+  font-weight:bold;
+  color:var(--ink);
+}
+.formula-calc{
+  font-size:0.96rem;
+  color:#214744;
+  margin-top:4px;
+}
+.live-values{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  margin-top:6px;
+}
+.val-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:6px 10px;
+  border-radius:10px;
+  background:#ffffff;
+  border:1px solid #d9ece9;
+  font-size:0.94rem;
+}
+.val-row span.label-r{ color:#267f79; font-weight:bold; }
+.val-row span.label-theta{ color:#ed6938; font-weight:bold; }
+.val-row span.label-arc{ color:#2b5450; font-weight:bold; }
+
+.grownup-note{
+  margin-top:12px;
+  font-size:0.84rem;
+  color:#607d78;
+  font-style:italic;
+  line-height:1.4;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 980px){
+  .geo-layout{
+    grid-template-columns: 1fr;
+    max-width:560px;
+    margin:0 auto;
+  }
+  .board-col{ order:1; }
+  .info-right{ order:2; }
+  .info-left{ order:3; }
+}
+@media (max-width: 600px){
+  body{ padding:14px 10px 24px; }
+  .main-title{ font-size:26px; }
+  .main-title img{ width:68px; }
+  .main-wrapper{ padding:16px 12px; }
+  .frame{ padding:26px 26px 26px 28px; border-width:4px; border-radius:18px; }
+  .axis-bottom{ bottom:-17px; }
+  .axis-left{ left:-17px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<div class="main-title">
+  <img src="images/ytmath_logo.png" alt="YarnTale Logo" onerror="this.style.display='none'">
+  YarnTale Math Playground
+</div>
+
+<!-- ===== NAV MENU ===== -->
+<div class="link-grouph">
+  <a class="link-buttonh" href="https://studioyarntale.github.io/yt/" target="_blank">🏡YarnTale</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math1/" target="_blank">🧮Math Playground</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math1/storytime/" target="_blank">📖Story Time</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math1/storytime/mathmap_en.html" target="_blank">🎓Math School</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math1/quiz/" target="_blank">❓Questions and Quizzes</a>
+</div>
+
+<!-- ===== MAIN FRAME ===== -->
+<div class="main-wrapper">
+  <div class="card-header">
+    <h1 id="cardTitle">Circle &amp; Sector</h1>
+    <p class="subtitle" id="cardSubtitle">Slide the orange handle around the circle — it snaps to classic angles like 30°, 45°, 60°, 90° and 180°!</p>
+  </div>
+
+  <div class="geo-layout">
+    <!-- LEFT COLUMN: DEFINITION & PROPERTIES -->
+    <section class="info-panel info-left">
+      <h2>Definition</h2>
+      <p id="defText">A <strong>sector</strong> is a “pizza slice” of a <strong>circle</strong>, bounded by two radii (<em>r</em>) and an arc (<em>l</em>) of angle <strong>θ</strong>.</p>
+
+      <h3>Properties</h3>
+      <ul id="propsList">
+        <li>Centre <strong>O(6;6)</strong> is fixed.</li>
+        <li>Radius (<strong>r</strong>) goes horizontally right from <em>O</em>.</li>
+        <li>Angle <strong>θ</strong> snaps to 30°, 45°, 60°, 90°, 120°, 135°, 150°, 180° and more.</li>
+      </ul>
+
+      <div class="shape-badge" id="shapeBadge">
+        <strong id="shapeBadgeTitle">Quarter Circle (1/4)</strong>
+        <span id="shapeBadgeText">90° is one quarter of a full 360° circle!</span>
+      </div>
+    </section>
+
+    <!-- CENTRE COLUMN: INTERACTIVE 12x12 GRID -->
+    <section class="board-col">
+      <div class="frame">
+        <div class="board-shell" id="boardShell">
+          <div class="axis-labels" id="axisLabels" aria-hidden="true"></div>
+          <div class="board" id="board" aria-label="12 by 12 interactive geometry grid">
+            <svg id="geoSvg" viewBox="0 0 12 12" preserveAspectRatio="none"></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="btnReset" type="button">Reset (90°)</button>
+        <button id="btn60" type="button">60° (1/6)</button>
+        <button id="btn180" type="button">180° (1/2)</button>
+        <button id="btn360" type="button">Full Circle (360°)</button>
+      </div>
+      <div class="hint-text">
+        Drag the <strong>teal handle</strong> along the right axis for radius <em>r</em>, or drag the <strong>orange handle</strong> around the circle to snap angle <em>θ</em>.
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: AREA, VALUES & PERIMETER -->
+    <section class="info-panel info-right">
+      <h2>Area &amp; Perimeter</h2>
+
+      <div class="formula-box">
+        <div class="formula-title" id="areaTitle">Sector Area</div>
+        <div class="formula-math" id="areaFormula">S = π × r² × (θ ÷ 360°)</div>
+        <div class="formula-calc" id="areaCalc">S ≈ 12.57</div>
+      </div>
+
+      <div class="live-values">
+        <div class="val-row">
+          <span class="label-r">Radius (r)</span>
+          <strong id="valR">4</strong>
+        </div>
+        <div class="val-row">
+          <span class="label-theta">Angle (θ)</span>
+          <strong id="valTheta">90°</strong>
+        </div>
+        <div class="val-row">
+          <span class="label-arc">Arc length (l)</span>
+          <strong id="valArc">6.28</strong>
+        </div>
+      </div>
+
+      <div class="formula-box perimeter-box">
+        <div class="formula-title" id="perimTitle">Sector Perimeter</div>
+        <div class="formula-math" id="perimFormula">P = 2r + l</div>
+        <div class="formula-calc" id="perimCalc">P ≈ 14.28</div>
+      </div>
+
+      <p class="grownup-note">
+        Notice the difference for a <strong>segment</strong> (coming next as a picture card): a sector includes the centre <em>O</em>, while a segment cuts off only the part between the arc and a straight chord.
+      </p>
+    </section>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<div class="olisoft-footer">2026 © OliSoft — YarnTale Math Playground</div>
+
+<script>
+(()=>{
+"use strict";
+
+/* =========================================================
+   CONFIG — Circle & Sector with snap angles
+   ========================================================= */
+const GRID = 12;          // 12x12 cells (nodes 0..12)
+const CX = 6;             // fixed centre O = (6, 6)
+const CY = 6;
+
+const SNAP_ANGLES = [
+  0, 30, 45, 60, 90, 120, 135, 150, 180,
+  210, 225, 240, 270, 300, 315, 330, 360
+];
+
+let state = {
+  r: 4,
+  theta: 90 // degrees counter-clockwise from positive x-axis
+};
+
+const svg = document.getElementById("geoSvg");
+const board = document.getElementById("board");
+const axisLabels = document.getElementById("axisLabels");
+
+const areaTitleEl = document.getElementById("areaTitle");
+const areaFormulaEl = document.getElementById("areaFormula");
+const areaCalcEl = document.getElementById("areaCalc");
+const perimTitleEl = document.getElementById("perimTitle");
+const perimFormulaEl = document.getElementById("perimFormula");
+const perimCalcEl = document.getElementById("perimCalc");
+const valREl = document.getElementById("valR");
+const valThetaEl = document.getElementById("valTheta");
+const valArcEl = document.getElementById("valArc");
+
+const shapeBadge = document.getElementById("shapeBadge");
+const shapeBadgeTitle = document.getElementById("shapeBadgeTitle");
+const shapeBadgeText = document.getElementById("shapeBadgeText");
+
+const sx = x => x;
+const sy = y => GRID - y;
+
+function buildAxes(){
+  axisLabels.innerHTML = "";
+  for(let i = 0; i <= GRID; i++){
+    const bx = document.createElement("span");
+    bx.className = "axis-label axis-bottom";
+    bx.style.setProperty("--pos", i);
+    bx.textContent = i;
+    axisLabels.appendChild(bx);
+
+    const ly = document.createElement("span");
+    ly.className = "axis-label axis-left";
+    ly.style.setProperty("--pos", i);
+    ly.textContent = i;
+    axisLabels.appendChild(ly);
+  }
+}
+
+function el(tag, attrs = {}){
+  const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for(const [k, v] of Object.entries(attrs)){
+    node.setAttribute(k, v);
+  }
+  return node;
+}
+
+function snapAngle(deg){
+  let norm = ((deg % 360) + 360) % 360;
+  // Treat near 360 as 360 when dragging past full turn
+  if(deg >= 345) return 360;
+  let best = SNAP_ANGLES[0];
+  let bestDiff = Infinity;
+  for(const a of SNAP_ANGLES){
+    const diff = Math.abs(norm - (a === 360 ? 0 : a));
+    if(diff < bestDiff){
+      bestDiff = diff;
+      best = a;
+    }
+  }
+  return best;
+}
+
+function describeSector(theta){
+  const map = {
+    0:   ["Zero Angle", "Drag the orange handle around the circle to open a sector!"],
+    30:  ["One Twelfth (1/12)", "30° is like one hour on a clock face!"],
+    45:  ["One Eighth (1/8)", "45° is half of a right angle."],
+    60:  ["One Sixth (1/6)", "60° — six of these make a whole circle!"],
+    90:  ["Quarter Circle (1/4)", "90° is one quarter of a full 360° circle!"],
+    120: ["One Third (1/3)", "120° — three equal slices fill the circle."],
+    135: ["Three Eighths (3/8)", "135° is 90° + 45°."],
+    150: ["Five Twelfths (5/12)", "150° — five hour marks on a clock."],
+    180: ["Semicircle (1/2)", "180° is half of a full circle — a straight line!"],
+    210: ["Seven Twelfths (7/12)", "More than half a circle."],
+    225: ["Five Eighths (5/8)", "A big reflex slice."],
+    240: ["Two Thirds (2/3)", "240° — two thirds of a whole circle."],
+    270: ["Three Quarters (3/4)", "270° is a whole circle minus one 90° slice!"],
+    300: ["Five Sixths (5/6)", "Almost a full circle — only 60° missing."],
+    315: ["Seven Eighths (7/8)", "Only one 45° slice missing."],
+    330: ["Eleven Twelfths (11/12)", "Just one 30° slice short of full."],
+    360: ["Full Circle!", "360° is the entire circle — all 1/1 of it!"]
+  };
+  return map[theta] || ["Sector", "Part of a circle between two radii."];
+}
+
+function buildSectorPath(cx, cy, r, thetaDeg){
+  if(thetaDeg >= 360){
+    // Two semicircles so SVG renders a full circle cleanly
+    const xL = sx(cx - r), yC = sy(cy);
+    const xR = sx(cx + r);
+    return `M ${xR} ${yC} A ${r} ${r} 0 1 0 ${xL} ${yC} A ${r} ${r} 0 1 0 ${xR} ${yC} Z`;
+  }
+  const rad = (thetaDeg * Math.PI) / 180;
+  const x0 = sx(cx + r), y0 = sy(cy);
+  const x1 = sx(cx + r * Math.cos(rad));
+  const y1 = sy(cy + r * Math.sin(rad));
+  const largeArc = thetaDeg > 180 ? 1 : 0;
+  // Sweep 0 in SVG screen coords (y down) goes counter-clockwise in math coords (y up)
+  return `M ${sx(cx)} ${sy(cy)} L ${x0} ${y0} A ${r} ${r} 0 ${largeArc} 0 ${x1} ${y1} Z`;
+}
+
+function render(){
+  const { r, theta } = state;
+  const rad = (theta * Math.PI) / 180;
+
+  const O = { x: CX, y: CY };
+  const P_base = { x: CX + r, y: CY };
+  const P_arc  = { x: CX + r * Math.cos(rad), y: CY + r * Math.sin(rad) };
+
+  svg.innerHTML = "";
+
+  // 1) Faint full-circle guide
+  svg.appendChild(el("circle", {
+    cx: sx(O.x), cy: sy(O.y), r,
+    fill: "rgba(57, 153, 141, 0.08)",
+    stroke: "#65b7a7",
+    "stroke-width": 0.065,
+    "stroke-dasharray": "0.2 0.16",
+    "pointer-events": "none"
+  }));
+
+  // 2) Filled sector
+  if(theta > 0){
+    svg.appendChild(el("path", {
+      d: buildSectorPath(O.x, O.y, r, theta),
+      fill: "rgba(57, 153, 141, 0.35)",
+      stroke: "#267f79",
+      "stroke-width": 0.1,
+      "stroke-linejoin": "round",
+      "pointer-events": "none"
+    }));
+  }
+
+  // 3) Small angle arc marker near O
+  if(theta > 0 && theta < 360){
+    const ar = Math.min(0.95, r * 0.36);
+    const ax0 = sx(O.x + ar), ay0 = sy(O.y);
+    const ax1 = sx(O.x + ar * Math.cos(rad));
+    const ay1 = sy(O.y + ar * Math.sin(rad));
+    const largeArc = theta > 180 ? 1 : 0;
+    svg.appendChild(el("path", {
+      d: `M ${ax0} ${ay0} A ${ar} ${ar} 0 ${largeArc} 0 ${ax1} ${ay1}`,
+      fill: "none",
+      stroke: "#ed6938",
+      "stroke-width": 0.08,
+      "pointer-events": "none"
+    }));
+  }
+
+  // 4) Base radius line (dashed teal)
+  svg.appendChild(el("line", {
+    x1: sx(O.x), y1: sy(O.y),
+    x2: sx(P_base.x), y2: sy(P_base.y),
+    stroke: "#267f79",
+    "stroke-width": 0.08,
+    "stroke-dasharray": "0.22 0.15",
+    "pointer-events": "none"
+  }));
+
+  function addLabel(text, x, y, anchor, fill, size = 0.46){
+    const t = el("text", {
+      x: sx(x),
+      y: sy(y),
+      "text-anchor": anchor,
+      fill,
+      "font-size": size,
+      "font-weight": "bold",
+      "paint-order": "stroke",
+      stroke: "#fff5d9",
+      "stroke-width": 0.14,
+      "stroke-linejoin": "round",
+      "pointer-events": "none"
+    });
+    t.textContent = text;
+    svg.appendChild(t);
+  }
+
+  addLabel(`r = ${r}`, O.x + r / 2, O.y - 0.42, "middle", "#267f79", 0.46);
+  if(theta > 0){
+    const midRad = rad / 2;
+    const lr = Math.min(1.35, r * 0.55);
+    addLabel(
+      `${theta}°`,
+      O.x + lr * Math.cos(midRad),
+      O.y + lr * Math.sin(midRad) - 0.1,
+      "middle",
+      "#c05222",
+      0.44
+    );
+  }
+  addLabel("O", O.x - 0.28, O.y - 0.34, "end", "#214744", 0.42);
+
+  // 5) Fixed centre dot O(6;6)
+  svg.appendChild(el("circle", {
+    cx: sx(O.x), cy: sy(O.y), r: 0.16,
+    fill: "#267f79",
+    stroke: "#ffffff",
+    "stroke-width": 0.05
+  }));
+
+  // 6) Draggable radius handle R (right horizontal)
+  svg.appendChild(el("circle", {
+    cx: sx(P_base.x), cy: sy(P_base.y), r: 0.28,
+    fill: "#39998d",
+    stroke: "#ffffff",
+    "stroke-width": 0.07,
+    class: "handle",
+    "data-handle": "R"
+  }));
+
+  // 7) Draggable angle handle THETA (on the circle)
+  svg.appendChild(el("circle", {
+    cx: sx(P_arc.x), cy: sy(P_arc.y), r: 0.28,
+    fill: "#ed6938",
+    stroke: "#ffffff",
+    "stroke-width": 0.07,
+    class: "handle",
+    "data-handle": "THETA"
+  }));
+
+  // 8) Live calculations
+  const fraction = theta / 360;
+  const arcLen = 2 * Math.PI * r * fraction;
+  const area = Math.PI * r * r * fraction;
+  const perimeter = (theta === 360) ? (2 * Math.PI * r) : (2 * r + arcLen);
+
+  valREl.textContent = r;
+  valThetaEl.textContent = `${theta}°`;
+  valArcEl.textContent = arcLen.toFixed(2);
+
+  if(theta === 360){
+    areaTitleEl.textContent = "Circle Area";
+    areaFormulaEl.textContent = "S = π × r²";
+    areaCalcEl.textContent = `S ≈ ${area.toFixed(2)}`;
+    perimTitleEl.textContent = "Circumference";
+    perimFormulaEl.textContent = "C = 2 × π × r";
+    perimCalcEl.textContent = `C ≈ ${perimeter.toFixed(2)}`;
+  } else {
+    areaTitleEl.textContent = "Sector Area";
+    areaFormulaEl.textContent = "S = π × r² × (θ ÷ 360°)";
+    areaCalcEl.textContent = `S ≈ ${area.toFixed(2)}`;
+    perimTitleEl.textContent = "Sector Perimeter";
+    perimFormulaEl.textContent = "P = 2r + l";
+    perimCalcEl.textContent = `P ≈ ${perimeter.toFixed(2)}`;
+  }
+
+  // 9) Badge
+  const [title, text] = describeSector(theta);
+  shapeBadgeTitle.textContent = title;
+  shapeBadgeText.textContent = text;
+  shapeBadge.classList.toggle("special", [60, 90, 120, 180, 360].includes(theta));
+}
+
+// Dragging
+let dragging = null;
+
+function clientToMath(ev){
+  const r = board.getBoundingClientRect();
+  const gx = (ev.clientX - r.left) / r.width * GRID;
+  const gy = GRID - (ev.clientY - r.top) / r.height * GRID;
+  return { x: gx, y: gy };
+}
+
+svg.addEventListener("pointerdown", ev => {
+  const h = ev.target.getAttribute("data-handle");
+  if(!h) return;
+  dragging = h;
+  svg.setPointerCapture(ev.pointerId);
+  ev.preventDefault();
+});
+
+svg.addEventListener("pointermove", ev => {
+  if(!dragging) return;
+  const p = clientToMath(ev);
+
+  if(dragging === "R"){
+    const newR = Math.max(1, Math.min(5, Math.round(Math.abs(p.x - CX))));
+    if(newR !== state.r){
+      state.r = newR;
+      render();
+    }
+  } else if(dragging === "THETA"){
+    const dx = p.x - CX;
+    const dy = p.y - CY;
+    let deg = (Math.atan2(dy, dx) * 180) / Math.PI;
+    if(deg < 0) deg += 360;
+    const snapped = snapAngle(deg);
+    if(snapped !== state.theta){
+      state.theta = snapped;
+      render();
+    }
+  }
+});
+
+function stopDrag(){
+  dragging = null;
+}
+svg.addEventListener("pointerup", stopDrag);
+svg.addEventListener("pointercancel", stopDrag);
+
+// Presets
+document.getElementById("btnReset").addEventListener("click", () => {
+  state = { r: 4, theta: 90 };
+  render();
+});
+document.getElementById("btn60").addEventListener("click", () => {
+  state = { r: 4, theta: 60 };
+  render();
+});
+document.getElementById("btn180").addEventListener("click", () => {
+  state = { r: 4, theta: 180 };
+  render();
+});
+document.getElementById("btn360").addEventListener("click", () => {
+  state = { r: 4, theta: 360 };
+  render();
+});
+
+buildAxes();
+render();
+})();
+</script>
+</body>
+</html>

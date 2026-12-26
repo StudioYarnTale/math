@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<title>Fraction Pie (36 Slices) — YT Maths Playground © OliSoft 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Interactive 36-slice fraction pie to visualise equivalent fractions.">
+<meta name="author" content="OliSoft">
+<link rel="icon" type="image/png" href="images/ytmath_icon.png">
+
+<style>
+/* ===== общий layout (из math.css) ===== */
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    background: #f9fdfd;
+    font-family: "Comic Sans MS", Cambria, Arial, sans-serif, cursive;
+    box-sizing: border-box;
+}
+
+/* ===== HEADER ===== */
+.main-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 34px;
+    font-weight: bold;
+    color: #78AFAC;
+    margin: 10px;
+    text-align: center;
+}
+.main-title img {
+    width: 90px;
+    margin: 0px;
+    margin-top: -10px;
+}
+
+/* ===== TOP HORIZONTAL MENU ===== */
+.link-grouph {
+    display: flex;
+    max-width: 900px;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 0px;
+    margin-bottom: 0px;
+}
+
+.link-buttonh {
+    display: inline-block;
+    width: auto;
+    padding: 5px 15px;
+    background: #e6f3f2;
+    border: 1px solid #78AFAC;
+    border-radius: 22px;
+    text-decoration: none;
+    font-size: 16px;
+    color: #338877;
+    transition: all 0.2s ease;
+}
+
+.link-buttonh:hover {
+    background: #d4ecea;
+    border-color: #5a8d8a;
+    transform: translateY(-2px);
+    color: #006633;
+}
+
+/* ===== MAIN FRAME ===== */
+.main-wrapper {
+    max-width: 900px;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 14px;
+    background: #ffffff;
+    border: 1px solid #78AFAC;
+    border-radius: 25px;
+    padding: 28px 30px;
+    box-shadow: 0 10px 30px rgba(120, 175, 172, 0.15);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.content-area {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+/* ===== FOOTER ===== */
+.olisoft-footer {
+    margin-top: 14px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: #78AFAC;
+    font-family: Cambria, serif;
+    font-style: italic;
+}
+
+/* ===== FRACTION PIE GAME STYLES ===== */
+.game-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 14px;
+    width: 100%;
+}
+
+.game-title {
+    color: #5a8d8a;
+    font-size: 28px;
+    font-weight: bold;
+    margin: 0 0 6px 0;
+    text-align: center;
+}
+
+.game-subtitle {
+    color: #6da8a4;
+    font-size: 15px;
+    margin: 0;
+    text-align: center;
+}
+
+.controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding: 10px 18px;
+    background: #f5f7f7;
+    border: 1px solid #c7dede;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 680px;
+    box-sizing: border-box;
+}
+
+.control-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 15px;
+    color: #338877;
+}
+
+.game-select {
+    padding: 5px 10px;
+    border: 1px solid #78AFAC;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #338877;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    cursor: pointer;
+}
+
+.game-btn {
+    padding: 6px 16px;
+    background: #e6f3f2;
+    border: 1px solid #78AFAC;
+    border-radius: 18px;
+    color: #338877;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.game-btn:hover {
+    background: #d4ecea;
+    border-color: #5a8d8a;
+    color: #006633;
+    transform: translateY(-1px);
+}
+
+.game-btn:active {
+    transform: translateY(0);
+}
+
+/* Status & Task Banner */
+.status-banner {
+    min-height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 6px;
+    font-size: 24px;
+    font-weight: bold;
+    color: #2b8a3e;
+    text-align: center;
+}
+
+.status-pill-success {
+    background: #dff6e4;
+    border: 2px solid #59b36b;
+    color: #1d6e2e;
+    padding: 6px 20px;
+    border-radius: 20px;
+    animation: popIn 0.25s ease;
+}
+
+.task-prompt {
+    font-size: 23px;
+    color: #3a3222;
+    margin: 4px 0 14px 0;
+    text-align: center;
+}
+
+.task-prompt .fraction-badge {
+    display: inline-block;
+    padding: 3px 14px;
+    margin: 0 4px;
+    background: #f5e6c4;
+    border: 2px solid #d4b982;
+    border-radius: 12px;
+    color: #3a3222;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.pie-board {
+    background: #ffffff;
+    border: 2px solid #c7dede;
+    border-radius: 22px;
+    padding: 16px 24px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: inset 0 2px 8px rgba(120, 175, 172, 0.08);
+    max-width: 100%;
+}
+
+canvas#pieCanvas {
+    display: block;
+    cursor: pointer;
+    touch-action: manipulation;
+    max-width: 100%;
+    height: auto;
+}
+
+.stats-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.stat-pill {
+    padding: 7px 18px;
+    border-radius: 20px;
+    background: #f9fdfd;
+    border: 1px solid #c7dede;
+    font-size: 17px;
+    color: #5a8d8a;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.stat-pill strong {
+    font-size: 20px;
+    color: #111111;
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.85); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@media (max-width: 600px) {
+    .main-title { font-size: 26px; }
+    .main-title img { width: 68px; }
+    .main-wrapper { padding: 18px 14px; }
+    .task-prompt { font-size: 19px; }
+    .status-banner { font-size: 19px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<div class="main-title">
+    <img src="images/ytmath_logo.png" alt="YarnTale Logo" onerror="this.style.display='none'">
+    YarnTale Math Playground
+</div>
+
+<!-- ===== NAV MENU ===== -->
+<div class="link-grouph">
+    <a class="link-buttonh" href="https://studioyarntale.github.io/yt/" target="_blank">🏡YarnTale</a>
+    <a class="link-buttonh" href="https://studioyarntale.github.io/math1/" target="_blank">🧮Math Playground</a>
+    <a class="link-buttonh" href="https://studioyarntale.github.io/math1/storytime/" target="_blank">📖Story Time</a>
+    <a class="link-buttonh" href="https://studioyarntale.github.io/math1/storytime/mathmap_en.html" target="_blank">🎓Math School</a>
+    <a class="link-buttonh" href="https://studioyarntale.github.io/math1/quiz/" target="_blank">❓Questions and Quizzes</a>
+</div>
+
+<!-- ===== MAIN FRAME ===== -->
+<div class="main-wrapper">
+    <div class="content-area">
+        <div class="game-header">
+            <h2 class="game-title">Fraction Pie (36 Slices)</h2>
+            <p class="game-subtitle">Click the slices of the pie to show the given fraction.</p>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls-bar">
+            <div class="control-group">
+                <label for="modeSelect">Level:</label>
+                <select id="modeSelect" class="game-select">
+                    <option value="basic" selected>Unit Fractions (1/2, 1/3, 1/4, 1/6, 1/9, 1/12)</option>
+                    <option value="compound">Compound Fractions (2/3, 3/4, 5/6, 5/9, 7/12)</option>
+                    <option value="all">All Fractions Mixed</option>
+                </select>
+            </div>
+
+            <button id="clearBtn" class="game-btn">Clear Pie</button>
+            <button id="nextBtn" class="game-btn">Next Fraction</button>
+        </div>
+
+        <!-- Smiley & Well Done Banner -->
+        <div class="status-banner" id="statusBox"></div>
+
+        <!-- Question Prompt -->
+        <div class="task-prompt" id="taskText">
+            Show <span class="fraction-badge">1/2</span> of the pie
+        </div>
+
+        <!-- Pie Canvas & Counter -->
+        <div class="pie-board">
+            <canvas id="pieCanvas" width="380" height="380"></canvas>
+
+            <div class="stats-bar">
+                <div class="stat-pill">
+                    <span>Selected:</span>
+                    <strong id="countLabel">0 / 36</strong>
+                </div>
+                <div class="stat-pill">
+                    <span>Solved:</span>
+                    <strong id="solvedCount">0</strong>
+                </div>
+            </div>
+        </div>
+    </div> <!-- content-area -->
+</div> <!-- main-wrapper -->
+
+<div class="olisoft-footer">2026 © OliSoft — YarnTale Math Playground</div>
+
+<script>
+(() => {
+    const canvas = document.getElementById('pieCanvas');
+    const ctx = canvas.getContext('2d');
+
+    const modeSelect = document.getElementById('modeSelect');
+    const clearBtn = document.getElementById('clearBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const statusBox = document.getElementById('statusBox');
+    const taskText = document.getElementById('taskText');
+    const countLabel = document.getElementById('countLabel');
+    const solvedCountEl = document.getElementById('solvedCount');
+
+    const TASK_POOLS = {
+        basic: [
+            { label: '1/2',  target: 18 },
+            { label: '1/3',  target: 12 },
+            { label: '1/4',  target: 9 },
+            { label: '1/6',  target: 6 },
+            { label: '1/9',  target: 4 },
+            { label: '1/12', target: 3 },
+            { label: '1/18', target: 2 }
+        ],
+        compound: [
+            { label: '2/3',  target: 24 },
+            { label: '3/4',  target: 27 },
+            { label: '5/6',  target: 30 },
+            { label: '2/9',  target: 8 },
+            { label: '4/9',  target: 16 },
+            { label: '5/9',  target: 20 },
+            { label: '7/9',  target: 28 },
+            { label: '5/12', target: 15 },
+            { label: '7/12', target: 21 }
+        ]
+    };
+    TASK_POOLS.all = [...TASK_POOLS.basic, ...TASK_POOLS.compound];
+
+    const totalSlices = 36;
+    let slices = Array(totalSlices).fill(false);
+    let hoveredIndex = -1;
+    let currentPool = TASK_POOLS.basic;
+    let currentTaskIndex = 0;
+    let solvedTotal = 0;
+    let isCurrentSolved = false;
+
+    const cx = canvas.width / 2;
+    const cy = canvas.height / 2;
+    const crustRadius = 172;
+    const radius = 158;
+    const step = (Math.PI * 2) / totalSlices;
+
+    function drawPie() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Outer golden pie crust ring
+        ctx.beginPath();
+        ctx.arc(cx, cy, crustRadius, 0, Math.PI * 2);
+        ctx.fillStyle = '#f3d59b';
+        ctx.fill();
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = '#c89d54';
+        ctx.stroke();
+
+        // Draw 36 individual slices
+        for (let i = 0; i < totalSlices; i++) {
+            const startAngle = i * step - Math.PI / 2; // Start from 12 o'clock
+            const endAngle = (i + 1) * step - Math.PI / 2;
+
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.arc(cx, cy, radius, startAngle, endAngle);
+            ctx.closePath();
+
+            if (slices[i]) {
+                ctx.fillStyle = isCurrentSolved ? '#68c178' : '#f4a261';
+            } else if (i === hoveredIndex) {
+                ctx.fillStyle = '#f7f1d0';
+            } else {
+                ctx.fillStyle = '#fdfbe8';
+            }
+            ctx.fill();
+
+            ctx.strokeStyle = '#78AFAC';
+            ctx.lineWidth = 1.4;
+            ctx.stroke();
+        }
+
+        // Small centre dot
+        ctx.beginPath();
+        ctx.arc(cx, cy, 4, 0, Math.PI * 2);
+        ctx.fillStyle = '#5a8d8a';
+        ctx.fill();
+    }
+
+    function updateUI() {
+        const selectedCount = slices.filter(Boolean).length;
+        countLabel.textContent = `${selectedCount} / 36`;
+
+        const currentTask = currentPool[currentTaskIndex];
+        if (selectedCount === currentTask.target) {
+            if (!isCurrentSolved) {
+                isCurrentSolved = true;
+                solvedTotal += 1;
+                solvedCountEl.textContent = solvedTotal;
+            }
+            statusBox.innerHTML =
+                `<span class="status-pill-success">😊 Well done! ${currentTask.label} = ${currentTask.target}/36</span>`;
+        } else {
+            isCurrentSolved = false;
+            statusBox.innerHTML = '';
+        }
+
+        drawPie();
+    }
+
+    function loadTask(index) {
+        currentTaskIndex = index % currentPool.length;
+        const task = currentPool[currentTaskIndex];
+        taskText.innerHTML = `Show <span class="fraction-badge">${task.label}</span> of the pie`;
+        slices.fill(false);
+        isCurrentSolved = false;
+        updateUI();
+    }
+
+    function getSliceIndexFromEvent(event) {
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = canvas.width / rect.width;
+        const scaleY = canvas.height / rect.height;
+        const clientX = event.touches ? event.touches[0].clientX : event.clientX;
+        const clientY = event.touches ? event.touches[0].clientY : event.clientY;
+
+        const dx = (clientX - rect.left) * scaleX - cx;
+        const dy = (clientY - rect.top) * scaleY - cy;
+        const distance = Math.sqrt(dx * dx + dy * dy);
+
+        if (distance > crustRadius) return -1;
+
+        // Angle measured clockwise from 12 o'clock (-PI/2)
+        let angle = Math.atan2(dy, dx) + Math.PI / 2;
+        if (angle < 0) angle += Math.PI * 2;
+        if (angle >= Math.PI * 2) angle -= Math.PI * 2;
+
+        return Math.floor(angle / step);
+    }
+
+    canvas.addEventListener('mousemove', (e) => {
+        const idx = getSliceIndexFromEvent(e);
+        if (idx !== hoveredIndex) {
+            hoveredIndex = idx;
+            canvas.style.cursor = idx >= 0 ? 'pointer' : 'default';
+            drawPie();
+        }
+    });
+
+    canvas.addEventListener('mouseleave', () => {
+        hoveredIndex = -1;
+        drawPie();
+    });
+
+    canvas.addEventListener('click', (e) => {
+        const idx = getSliceIndexFromEvent(e);
+        if (idx >= 0 && idx < totalSlices) {
+            slices[idx] = !slices[idx];
+            updateUI();
+        }
+    });
+
+    modeSelect.addEventListener('change', () => {
+        currentPool = TASK_POOLS[modeSelect.value];
+        loadTask(0);
+    });
+
+    clearBtn.addEventListener('click', () => {
+        slices.fill(false);
+        isCurrentSolved = false;
+        updateUI();
+    });
+
+    nextBtn.addEventListener('click', () => {
+        loadTask(currentTaskIndex + 1);
+    });
+
+    // Boot
+    loadTask(0);
+})();
+</script>
+</body>
+</html>

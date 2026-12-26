@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<title>Visual Multiplication Builder — YT Maths Playground © OliSoft 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Interactive visual multiplication builder: see rows of squares grow as you enter numbers.">
+<meta name="author" content="OliSoft">
+<link rel="icon" type="image/png" href="images/ytmath_icon.png">
+
+<style>
+/* ===== общий layout (из math.css) ===== */
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    background: #f9fdfd;
+    font-family: "Comic Sans MS", Cambria, Arial, sans-serif, cursive;
+    box-sizing: border-box;
+}
+
+/* ===== HEADER ===== */
+.main-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 34px;
+    font-weight: bold;
+    color: #78AFAC;
+    margin: 10px;
+    text-align: center;
+}
+.main-title img {
+    width: 90px;
+    margin: 0px;
+    margin-top: -10px;
+}
+
+/* ===== TOP HORIZONTAL MENU ===== */
+.link-grouph {
+    display: flex;
+    max-width: 900px;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 0px;
+    margin-bottom: 0px;
+}
+
+.link-buttonh {
+    display: inline-block;
+    width: auto;
+    padding: 5px 15px;
+    background: #e6f3f2;
+    border: 1px solid #78AFAC;
+    border-radius: 22px;
+    text-decoration: none;
+    font-size: 16px;
+    color: #338877;
+    transition: all 0.2s ease;
+}
+
+.link-buttonh:hover {
+    background: #d4ecea;
+    border-color: #5a8d8a;
+    transform: translateY(-2px);
+    color: #006633;
+}
+
+/* ===== MAIN FRAME ===== */
+.main-wrapper {
+    max-width: 900px;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 14px;
+    background: #ffffff;
+    border: 1px solid #78AFAC;
+    border-radius: 25px;
+    padding: 28px 30px;
+    box-shadow: 0 10px 30px rgba(120, 175, 172, 0.15);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.content-area {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+/* ===== FOOTER ===== */
+.olisoft-footer {
+    margin-top: 14px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: #78AFAC;
+    font-family: Cambria, serif;
+    font-style: italic;
+}
+
+/* ===== MULTIPLICATION BUILDER STYLES ===== */
+.game-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 14px;
+    width: 100%;
+}
+
+.game-title {
+    color: #5a8d8a;
+    font-size: 28px;
+    font-weight: bold;
+    margin: 0 0 6px 0;
+    text-align: center;
+}
+
+.game-subtitle {
+    color: #6da8a4;
+    font-size: 15px;
+    margin: 0;
+    text-align: center;
+}
+
+.controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding: 10px 18px;
+    background: #f5f7f7;
+    border: 1px solid #c7dede;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 680px;
+    box-sizing: border-box;
+}
+
+.control-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 15px;
+    color: #338877;
+}
+
+.game-select {
+    padding: 5px 10px;
+    border: 1px solid #78AFAC;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #338877;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    cursor: pointer;
+}
+
+.game-btn {
+    padding: 6px 16px;
+    background: #e6f3f2;
+    border: 1px solid #78AFAC;
+    border-radius: 18px;
+    color: #338877;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.game-btn:hover {
+    background: #d4ecea;
+    border-color: #5a8d8a;
+    color: #006633;
+    transform: translateY(-1px);
+}
+
+/* Status Banner */
+.status-banner {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 6px;
+    font-size: 22px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.status-pill-success {
+    background: #dff6e4;
+    border: 2px solid #59b36b;
+    color: #1d6e2e;
+    padding: 6px 20px;
+    border-radius: 20px;
+    animation: popIn 0.25s ease;
+}
+
+.task-prompt {
+    font-size: 21px;
+    color: #3a3222;
+    margin-bottom: 12px;
+    display: none;
+}
+
+.task-prompt.visible {
+    display: block;
+}
+
+.task-prompt span {
+    background: #f5e6c4;
+    border: 2px solid #d4b982;
+    border-radius: 10px;
+    padding: 2px 12px;
+    font-weight: bold;
+    font-size: 23px;
+}
+
+/* Equation Input Box: [ A ] × [ B ] = Result */
+.equation-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    padding: 14px 24px;
+    background: #fdfbe8;
+    border: 2px solid #d4b982;
+    border-radius: 20px;
+}
+
+.num-input-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.num-input-label {
+    font-size: 12px;
+    color: #7c6b4d;
+}
+
+.num-box {
+    width: 68px;
+    height: 58px;
+    font-family: inherit;
+    font-size: 30px;
+    font-weight: bold;
+    text-align: center;
+    color: #3a3222;
+    background: #ffffff;
+    border: 2.5px solid #78AFAC;
+    border-radius: 14px;
+    outline: none;
+    box-shadow: 0 3px 6px rgba(120, 175, 172, 0.15);
+    transition: border-color 0.2s ease, transform 0.1s ease;
+}
+
+.num-box:focus {
+    border-color: #2e9e8f;
+    box-shadow: 0 0 0 3px rgba(46, 158, 143, 0.22);
+}
+
+.eq-symbol {
+    font-size: 32px;
+    font-weight: bold;
+    color: #c85a32;
+    margin-top: 14px;
+}
+
+.result-pill {
+    min-width: 72px;
+    height: 58px;
+    padding: 0 16px;
+    margin-top: 14px;
+    background: #dff6e4;
+    border: 2.5px solid #59b36b;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    font-weight: bold;
+    color: #1d6e2e;
+    box-sizing: border-box;
+}
+
+.result-pill.empty {
+    background: #f5f7f7;
+    border-color: #c7dede;
+    color: #88a3a1;
+}
+
+/* Visual Stage where rows stack upwards from the base row */
+.stage-board {
+    width: 100%;
+    max-width: 620px;
+    min-height: 360px;
+    background: #ffffff;
+    border: 2px solid #c7dede;
+    border-radius: 22px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    box-shadow: inset 0 2px 8px rgba(120, 175, 172, 0.08);
+    box-sizing: border-box;
+    position: relative;
+}
+
+.blocks-tower {
+    display: flex;
+    flex-direction: column-reverse; /* Base row at bottom, new rows stack upward! */
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.block-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    animation: rowAppear 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.row-tag {
+    font-size: 13px;
+    color: #78AFAC;
+    width: 54px;
+    text-align: right;
+    padding-right: 4px;
+    user-select: none;
+}
+
+.unit-square {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: #f4a261;
+    border: 2px solid #c86d2d;
+    box-shadow: 0 3px 0 #b85d1e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: bold;
+    color: #ffffff;
+    transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+/* Highlight base row slightly so child sees what is being repeated */
+.block-row.base-row .unit-square {
+    background: #e76f51;
+    border-color: #b5482d;
+    box-shadow: 0 3px 0 #993921;
+}
+
+/* Special square highlight when A === B */
+.blocks-tower.is-square .unit-square {
+    background: #68c178;
+    border-color: #429651;
+    box-shadow: 0 3px 0 #337a40;
+}
+
+.explanation-caption {
+    margin-top: 8px;
+    padding: 8px 18px;
+    border-radius: 16px;
+    background: #f9fdfd;
+    border: 1px solid #c7dede;
+    font-size: 17px;
+    color: #3a3222;
+    text-align: center;
+    min-height: 26px;
+}
+
+.square-badge {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 2px 10px;
+    border-radius: 10px;
+    background: #dff6e4;
+    border: 1px solid #59b36b;
+    color: #1d6e2e;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+@keyframes rowAppear {
+    0% {
+        opacity: 0;
+        transform: translateY(-16px) scale(0.92);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.85); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@media (max-width: 600px) {
+    .main-title { font-size: 26px; }
+    .main-title img { width: 68px; }
+    .main-wrapper { padding: 18px 12px; }
+    .unit-square { width: 24px; height: 24px; border-radius: 5px; font-size: 10px; }
+    .block-row, .blocks-tower { gap: 4px; }
+    .row-tag { display: none; }
+    .num-box { width: 56px; height: 50px; font-size: 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<div class="main-title">
+    <img src="images/ytmath_logo.png" alt="YarnTale Logo" onerror="this.style.display='none'">
+    YarnTale Math Playground
+</div>
+
+<!-- ===== NAV MENU ===== -->
+<div class="link-grouph">
+    <a class="link-buttonh" href="https://studioyarntale.github.io/yt/" target="_blank">🏡YarnTale</a>
+    <a class="link-buttonh" href="https://studioyarntale.github.io/math1/" target="_blank">🧮Math Playground</a>
+    <a class="link-buttonh" href="https://studioyarntale.github.io/math1/storytime/" target="_blank">📖Story Time</a>
+    <a class="link-buttonh" href="https://studioyarntale.github.io/math1/storytime/mathmap_en.html" target="_blank">🎓Math School</a>
+    <a class="link-buttonh" href="https://studioyarntale.github.io/math1/quiz/" target="_blank">❓Questions and Quizzes</a>
+</div>
+
+<!-- ===== MAIN FRAME ===== -->
+<div class="main-wrapper">
+    <div class="content-area">
+        <div class="game-header">
+            <h2 class="game-title">Visual Multiplication Builder</h2>
+            <p class="game-subtitle">Enter two numbers (1–10) to see how rows of squares build up!</p>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls-bar">
+            <div class="control-group">
+                <label for="modeSelect">Mode:</label>
+                <select id="modeSelect" class="game-select">
+                    <option value="explore" selected>Free Builder (Explore)</option>
+                    <option value="practice">Practice Challenges</option>
+                </select>
+            </div>
+
+            <button id="swapBtn" class="game-btn" title="Swap the two numbers to see the Apple Law">Swap (A ↔ B)</button>
+            <button id="clearBtn" class="game-btn">Clear</button>
+            <button id="nextTaskBtn" class="game-btn" style="display:none;">Next Challenge</button>
+        </div>
+
+        <!-- Smiley Banner for Practice Mode -->
+        <div class="status-banner" id="statusBox"></div>
+
+        <!-- Practice Task Prompt -->
+        <div class="task-prompt" id="taskPrompt">
+            Build <span id="targetExpr">4 × 3</span> using the two boxes below
+        </div>
+
+        <!-- [ A ] × [ B ] = Result -->
+        <div class="equation-box">
+            <div class="num-input-wrap">
+                <span class="num-input-label">Squares in a row</span>
+                <input type="number" id="inputA" class="num-box" min="1" max="10" value="3" aria-label="First number">
+            </div>
+
+            <div class="eq-symbol">×</div>
+
+            <div class="num-input-wrap">
+                <span class="num-input-label">Number of rows</span>
+                <input type="number" id="inputB" class="num-box" min="1" max="10" value="2" aria-label="Second number">
+            </div>
+
+            <div class="eq-symbol">=</div>
+
+            <div class="result-pill" id="resultPill">6</div>
+        </div>
+
+        <!-- Visual Building Stage -->
+        <div class="stage-board">
+            <div class="blocks-tower" id="blocksTower"></div>
+            <div class="explanation-caption" id="explanationCaption"></div>
+        </div>
+    </div> <!-- content-area -->
+</div> <!-- main-wrapper -->
+
+<div class="olisoft-footer">2026 © OliSoft — YarnTale Math Playground</div>
+
+<script>
+(() => {
+    const modeSelect = document.getElementById('modeSelect');
+    const swapBtn = document.getElementById('swapBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const nextTaskBtn = document.getElementById('nextTaskBtn');
+
+    const statusBox = document.getElementById('statusBox');
+    const taskPrompt = document.getElementById('taskPrompt');
+    const targetExprEl = document.getElementById('targetExpr');
+
+    const inputA = document.getElementById('inputA');
+    const inputB = document.getElementById('inputB');
+    const resultPill = document.getElementById('resultPill');
+    const blocksTower = document.getElementById('blocksTower');
+    const explanationCaption = document.getElementById('explanationCaption');
+
+    const CHALLENGES = [
+        { a: 3, b: 2 },
+        { a: 4, b: 3 },
+        { a: 5, b: 2 },
+        { a: 3, b: 3 },
+        { a: 6, b: 4 },
+        { a: 4, b: 4 },
+        { a: 7, b: 3 },
+        { a: 5, b: 5 }
+    ];
+
+    let currentChallengeIdx = 0;
+
+    function clampVal(raw) {
+        if (raw === '' || raw === null) return null;
+        const n = parseInt(raw, 10);
+        if (isNaN(n)) return null;
+        return Math.max(1, Math.min(10, n));
+    }
+
+    function renderBlocks() {
+        const valA = clampVal(inputA.value);
+        const valB = clampVal(inputB.value);
+
+        // Keep input fields clean if user typed > 10 or < 1
+        if (valA !== null && String(valA) !== inputA.value && inputA.value !== '') {
+            inputA.value = valA;
+        }
+        if (valB !== null && String(valB) !== inputB.value && inputB.value !== '') {
+            inputB.value = valB;
+        }
+
+        blocksTower.innerHTML = '';
+        blocksTower.classList.remove('is-square');
+
+        // Case 1: Nothing entered yet
+        if (valA === null) {
+            resultPill.textContent = '?';
+            resultPill.classList.add('empty');
+            explanationCaption.textContent = 'Type a number (1–10) in the first box to place the base row of squares.';
+            checkPracticeChallenge(null, null);
+            return;
+        }
+
+        // If first box has a number (e.g. 3), draw 1 base row immediately;
+        // if second box also has a number (e.g. 2), stack that many rows!
+        const rowsToDraw = valB !== null ? valB : 1;
+        const totalSquares = valA * rowsToDraw;
+
+        if (valB !== null) {
+            resultPill.textContent = totalSquares;
+            resultPill.classList.remove('empty');
+        } else {
+            resultPill.textContent = '?';
+            resultPill.classList.add('empty');
+        }
+
+        if (valB !== null && valA === valB && valA > 1) {
+            blocksTower.classList.add('is-square');
+        }
+
+        let counter = 1;
+        for (let r = 0; r < rowsToDraw; r++) {
+            const rowDiv = document.createElement('div');
+            rowDiv.className = 'block-row' + (r === 0 ? ' base-row' : '');
+
+            const tag = document.createElement('span');
+            tag.className = 'row-tag';
+            tag.textContent = `Row ${r + 1}`;
+            rowDiv.appendChild(tag);
+
+            for (let c = 0; c < valA; c++) {
+                const sq = document.createElement('div');
+                sq.className = 'unit-square';
+                sq.textContent = counter++;
+                rowDiv.appendChild(sq);
+            }
+
+            blocksTower.appendChild(rowDiv);
+        }
+
+        // Update human-friendly explanation below the blocks
+        if (valB === null) {
+            explanationCaption.innerHTML =
+                `Base row of <strong>${valA}</strong> squares ready. Now enter how many rows to stack!`;
+        } else {
+            const sumTerms = Array(valB).fill(valA).join(' + ');
+            let html = `<strong>${valB}</strong> ${valB === 1 ? 'row' : 'rows'} of <strong>${valA}</strong> = ${sumTerms} = <strong>${totalSquares}</strong>`;
+            if (valA === valB && valA > 1) {
+                html += `<span class="square-badge">Square: ${valA}² = ${totalSquares}</span>`;
+            }
+            explanationCaption.innerHTML = html;
+        }
+
+        checkPracticeChallenge(valA, valB);
+    }
+
+    function checkPracticeChallenge(valA, valB) {
+        if (modeSelect.value !== 'practice') {
+            statusBox.innerHTML = '';
+            return;
+        }
+        const target = CHALLENGES[currentChallengeIdx];
+        if (valA === target.a && valB === target.b) {
+            statusBox.innerHTML =
+                `<span class="status-pill-success">😊 Well done! ${target.a} × ${target.b} = ${target.a * target.b}</span>`;
+        } else {
+            statusBox.innerHTML = '';
+        }
+    }
+
+    function loadChallenge(idx) {
+        currentChallengeIdx = idx % CHALLENGES.length;
+        const ch = CHALLENGES[currentChallengeIdx];
+        targetExprEl.textContent = `${ch.a} × ${ch.b}`;
+        inputA.value = '';
+        inputB.value = '';
+        statusBox.innerHTML = '';
+        renderBlocks();
+        inputA.focus();
+    }
+
+    // Event bindings
+    inputA.addEventListener('input', renderBlocks);
+    inputB.addEventListener('input', renderBlocks);
+
+    // Move focus smoothly to second box when a valid number is typed in the first
+    inputA.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+            inputB.focus();
+            inputB.select();
+        }
+    });
+
+    swapBtn.addEventListener('click', () => {
+        const temp = inputA.value;
+        inputA.value = inputB.value;
+        inputB.value = temp;
+        renderBlocks();
+    });
+
+    clearBtn.addEventListener('click', () => {
+        inputA.value = '';
+        inputB.value = '';
+        renderBlocks();
+        inputA.focus();
+    });
+
+    modeSelect.addEventListener('change', () => {
+        if (modeSelect.value === 'practice') {
+            taskPrompt.classList.add('visible');
+            nextTaskBtn.style.display = 'inline-block';
+            loadChallenge(0);
+        } else {
+            taskPrompt.classList.remove('visible');
+            nextTaskBtn.style.display = 'none';
+            statusBox.innerHTML = '';
+            inputA.value = '3';
+            inputB.value = '2';
+            renderBlocks();
+        }
+    });
+
+    nextTaskBtn.addEventListener('click', () => {
+        loadChallenge(currentChallengeIdx + 1);
+    });
+
+    // Boot with 3 × 2 already built as an inviting example
+    renderBlocks();
+})();
+</script>
+</body>
+</html>

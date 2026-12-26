@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connect the Pairs — Polar Grid — YarnTale Math Playground © OliSoft 2026</title>
+<meta name="description" content="Connect identical symbols on a polar coordinate grid — interactive math puzzle from YarnTale Math Playground.">
+<meta name="author" content="OliSoft">
+<link rel="icon" type="image/png" href="images/ytmath_icon.png">
+<style>
+:root{--page:#f9fdfd;--board:#fff5d9;--grid:#FA9A6B;--frame:#39998d;--ink:#267f79;--accent:#ed6938}
+*{box-sizing:border-box}
+body{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  min-height:100vh;
+  margin:0;
+  padding:20px;
+  background:var(--page);
+  font-family:"Comic Sans MS",Cambria,Arial,sans-serif,cursive;
+  text-align:center;
+  color:#214744;
+}
+
+/* ===== HEADER (from pie36YT_2.html) ===== */
+.main-title{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  font-size:34px;
+  font-weight:bold;
+  color:#78AFAC;
+  margin:10px;
+  text-align:center;
+}
+.main-title img{
+  width:90px;
+  margin:0;
+  margin-top:-10px;
+}
+
+/* ===== TOP HORIZONTAL MENU (from pie36YT_2.html) ===== */
+.link-grouph{
+  display:flex;
+  max-width:900px;
+  width:100%;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:center;
+  gap:10px;
+  margin-top:0;
+  margin-bottom:0;
+}
+.link-buttonh{
+  display:inline-block;
+  width:auto;
+  padding:5px 15px;
+  background:#e6f3f2;
+  border:1px solid #78AFAC;
+  border-radius:22px;
+  text-decoration:none;
+  font-size:16px;
+  color:#338877;
+  transition:all 0.2s ease;
+}
+.link-buttonh:hover{
+  background:#d4ecea;
+  border-color:#5a8d8a;
+  transform:translateY(-2px);
+  color:#006633;
+}
+
+/* ===== MAIN FRAME (from pie36YT_2.html) ===== */
+.main-wrapper{
+  max-width:960px;
+  width:100%;
+  margin:14px auto 0;
+  background:#ffffff;
+  border:1px solid #78AFAC;
+  border-radius:25px;
+  padding:24px 26px 28px;
+  box-shadow:0 10px 30px rgba(120,175,172,0.15);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+.content-area{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  width:100%;
+  font-family:"Trebuchet MS",Arial,sans-serif;
+}
+
+/* ===== FOOTER (from pie36YT_2.html) ===== */
+.olisoft-footer{
+  margin-top:14px;
+  margin-bottom:10px;
+  font-size:12px;
+  color:#78AFAC;
+  font-family:Cambria,serif;
+  font-style:italic;
+  text-align:center;
+}
+
+/* ===== POLAR CONNECT GAME ===== */
+h1{margin:0 0 6px;color:var(--ink);font-size:clamp(1.75rem,4vw,2.5rem);line-height:1.15}
+.subtitle{margin:0 0 20px;color:var(--accent);font-size:clamp(0.98rem,2.2vw,1.25rem)}
+.game{width:min(100%,820px);min-width:260px;margin:0 auto}
+.frame{padding:36px;border:6px solid var(--frame);border-radius:30px;background:#d8eee6;box-shadow:0 2px 0 #ccc,0 14px 28px rgba(120,175,172,0.18)}
+.board-shell{position:relative;width:100%;margin:auto}
+.board{position:relative;width:100%;aspect-ratio:1;border-radius:50%;overflow:visible;touch-action:manipulation}
+#grid,#paths{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#grid{z-index:0;pointer-events:none}
+#paths{z-index:1;pointer-events:none}
+.symbol{position:absolute;z-index:3;display:flex;align-items:center;justify-content:center;width:clamp(27px,5.2%,43px);height:clamp(27px,5.2%,43px);padding:0;border:2px solid white;border-radius:50%;background:#fffdf5;box-shadow:0 3px 8px #30534838;font-size:clamp(18px,3.8vw,28px);line-height:1;cursor:pointer;transform:translate(-50%,-50%);-webkit-tap-highlight-color:transparent}
+.symbol-glyph{display:flex;align-items:center;justify-content:center;width:100%;height:100%;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;transform:translateY(-1px)}
+.symbol.selected{outline:4px solid #f2a52c;outline-offset:2px}
+.symbol.connected{box-shadow:0 0 0 2px #2b916a40,0 3px 8px #30534833}
+.controls{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:22px 0 10px}
+.controls button{border:1.5px solid #72bdb2;border-radius:999px;padding:10px 25px;background:#e7f5f1;color:#258982;font:inherit;font-size:clamp(1rem,2.3vw,1.18rem);cursor:pointer;transition:all 0.2s ease}
+.controls button:hover{background:#d4eee7;transform:translateY(-1px)}
+.status{min-height:2.2em;margin:10px auto 0;font-size:clamp(.95rem,2.1vw,1.12rem)}
+.legend{margin-top:4px;color:#66827c;font-size:.86rem}
+
+@media(max-width:600px){
+  body{padding:14px 10px 24px}
+  .main-title{font-size:26px}
+  .main-title img{width:68px}
+  .main-wrapper{padding:16px 12px}
+  .game{width:100%;min-width:0}
+  .frame{padding:24px;border-width:4px;border-radius:16px}
+  .controls{gap:8px;margin-top:18px}
+  .controls button{padding:9px 19px}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<div class="main-title">
+  <img src="images/ytmath_logo.png" alt="YarnTale Logo" onerror="this.style.display='none'">
+  YarnTale Math Playground
+</div>
+
+<!-- ===== NAV MENU ===== -->
+<div class="link-grouph">
+  <a class="link-buttonh" href="https://studioyarntale.github.io/yt/" target="_blank">🏡YarnTale</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math1/" target="_blank">🧮Math Playground</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math1/storytime/" target="_blank">📖Story Time</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math1/storytime/mathmap_en.html" target="_blank">🎓Math School</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math1/quiz/" target="_blank">❓Questions and Quizzes</a>
+</div>
+
+<!-- ===== MAIN FRAME ===== -->
+<div class="main-wrapper">
+  <div class="content-area">
+    <h1>🌸 Connect the Pairs 🌸</h1>
+    <p class="subtitle">Connect identical symbols on a polar grid!</p>
+    <main class="game">
+      <div class="frame"><div class="board-shell">
+        <div class="board" id="board" aria-label="Polar coordinate grid with 10 circles and 12 directions">
+          <svg id="grid" viewBox="0 0 1000 1000" aria-hidden="true"></svg>
+          <svg id="paths" viewBox="0 0 1000 1000" aria-hidden="true"></svg>
+          <div id="symbols"></div>
+        </div>
+      </div></div>
+      <div class="controls"><button id="shuffle" type="button">Shuffle</button><button id="clear" type="button">Clear lines</button></div>
+      <div class="status" id="status" aria-live="polite">Tap a symbol, then follow the radial lines or circular arcs.</div>
+      <div class="legend">Tap the matching symbol to finish. Tap the previous point to undo one step.</div>
+    </main>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<div class="olisoft-footer">2026 © OliSoft — YarnTale Math Playground</div>
+
+<script>
+(()=>{
+"use strict";
+const RINGS=10,RAYS=12,PAIR_COUNT=7,CX=500,CY=500,STEP=450/RINGS;
+const EMOJI=["🌸","🌵","🌻","♥️","🦋","🍄","🔴","🟠","🔵","🟣","🟢","🐹","🐱","🐷","🐶"];
+const COLORS=["#ef426f","#7b43d6","#f08a19","#087fce","#16a56b","#e34b2f","#b04c9b"];
+const grid=document.getElementById("grid"),svg=document.getElementById("paths"),layer=document.getElementById("symbols"),status=document.getElementById("status");
+let ends=[],completed=[],active=null;
+const same=(a,b)=>a.r===b.r&&(a.r===0||a.a===b.a);
+const key=p=>p.r===0?"0:0":p.r+":"+p.a;
+const point=(r,a)=>{const t=a*2*Math.PI/RAYS,rad=r*STEP;return{x:CX+rad*Math.cos(t),y:CY-rad*Math.sin(t)}};
+const mod=a=>(a+RAYS)%RAYS;
+function say(s){status.textContent=s}
+function shuffled(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function endpointAt(p){return ends.find(e=>same(e,p))}
+function usedByOther(p){return completed.some(line=>line.nodes.some(n=>same(n,p)))}
+function neighbours(p){
+ const out=[];
+ if(p.r>0)out.push({r:p.r-1,a:p.a});
+ if(p.r===0){for(let a=0;a<RAYS;a++)out.push({r:1,a});}
+ else if(p.r<RINGS)out.push({r:p.r+1,a:p.a});
+ if(p.r>0){out.push({r:p.r,a:mod(p.a-1)},{r:p.r,a:mod(p.a+1)})}
+ return out;
+}
+function drawGrid(){
+ grid.innerHTML="";
+ const ns="http://www.w3.org/2000/svg";
+ const bg=document.createElementNS(ns,"circle");bg.setAttribute("cx",CX);bg.setAttribute("cy",CY);bg.setAttribute("r",RINGS*STEP);bg.setAttribute("fill","var(--board)");grid.appendChild(bg);
+ for(let r=1;r<=RINGS;r++){const c=document.createElementNS(ns,"circle");c.setAttribute("cx",CX);c.setAttribute("cy",CY);c.setAttribute("r",r*STEP);c.setAttribute("fill","none");c.setAttribute("stroke","var(--grid)");c.setAttribute("stroke-width","1");grid.appendChild(c)}
+ for(let a=0;a<RAYS;a++){const p=point(RINGS,a),l=document.createElementNS(ns,"line");l.setAttribute("x1",CX);l.setAttribute("y1",CY);l.setAttribute("x2",p.x);l.setAttribute("y2",p.y);l.setAttribute("stroke","var(--grid)");l.setAttribute("stroke-width","1");grid.appendChild(l)}
+ const center=document.createElementNS(ns,"circle");center.setAttribute("cx",CX);center.setAttribute("cy",CY);center.setAttribute("r","3");center.setAttribute("fill","var(--frame)");grid.appendChild(center);
+ // Concentric circles are labelled A-J horizontally along the positive X-axis, from the centre outwards.
+ const ringNames="ABCDEFGHIJ";
+ for(let r=1;r<=RINGS;r++){const p=point(r,0),t=document.createElementNS(ns,"text");t.setAttribute("x",p.x+8);t.setAttribute("y",p.y+5);t.setAttribute("text-anchor","start");t.setAttribute("font-size","17");t.setAttribute("font-weight","700");t.setAttribute("fill","var(--ink)");t.textContent=ringNames[r-1];grid.appendChild(t)}
+ // Angular coordinates are shown in degrees around the outer edge.
+ for(let a=0;a<RAYS;a++){const p=point(RINGS+0.78,a),t=document.createElementNS(ns,"text");t.setAttribute("x",p.x);t.setAttribute("y",p.y+4);t.setAttribute("text-anchor","middle");t.setAttribute("font-size","16");t.setAttribute("font-weight","700");t.setAttribute("fill","var(--ink)");t.textContent=(a*30)+"°";grid.appendChild(t)}
+}
+function edgeKey(a,b){return [key(a),key(b)].sort().join("|")}
+function routeExists(start,goal,blocked,usedEdges){
+ const q=[start],parents=new Map([[key(start),null]]);let found=false,head=0;
+ while(head<q.length&&!found){
+  const cur=q[head++];
+  for(const next of shuffled(neighbours(cur))){
+   const k=key(next),ek=edgeKey(cur,next);
+   if(parents.has(k)||blocked.has(k)||usedEdges.has(ek))continue;
+   parents.set(k,key(cur));
+   if(same(next,goal)){found=true;break}
+   q.push(next);
+  }
+ }
+ if(!found)return null;
+ const out=[];let k=key(goal);
+ while(k!==null){const [r,a]=k.split(":").map(Number);out.push({r,a});k=parents.get(k)}
+ return out.reverse();
+}
+function layoutIsSolvable(candidate){
+ const pairs=Array.from({length:PAIR_COUNT},(_,p)=>candidate.filter(e=>e.pair===p));
+ if(pairs.some(p=>p.length!==2))return false;
+ const all=new Set(candidate.map(key));
+ for(let attempt=0;attempt<20;attempt++){
+  const order=shuffled(pairs),usedNodes=new Set(),usedEdges=new Set();let ok=true;
+  for(const pair of order){
+   const [a,b]=pair,blocked=new Set([...all,...usedNodes]);blocked.delete(key(a));blocked.delete(key(b));
+   const route=routeExists(a,b,blocked,usedEdges);
+   if(!route){ok=false;break}
+   route.forEach((p,i)=>{usedNodes.add(key(p));if(i)usedEdges.add(edgeKey(route[i-1],p))});
+  }
+  if(ok)return true;
+ }
+ return false;
+}
+function newGame(){
+ const chosen=shuffled(EMOJI).slice(0,PAIR_COUNT);
+ let accepted=false;
+ for(let attempt=0;attempt<500&&!accepted;attempt++){
+  const pool=[];
+  for(let r=2;r<=RINGS;r++)for(let a=0;a<RAYS;a++)pool.push({r,a});
+  const positions=shuffled(pool).slice(0,PAIR_COUNT*2),candidate=[];
+  chosen.forEach((emoji,pair)=>{candidate.push({...positions[pair*2],emoji,pair,end:0},{...positions[pair*2+1],emoji,pair,end:1})});
+  if(layoutIsSolvable(candidate)){ends=shuffled(candidate);accepted=true}
+ }
+ if(!accepted){
+  // Simple guaranteed radial fallback: each pair occupies its own spoke.
+  ends=[];chosen.forEach((emoji,pair)=>{const a=pair;ends.push({r:2,a,emoji,pair,end:0},{r:10,a,emoji,pair,end:1})});
+ }
+ completed=[];active=null;render();
+ say("A new polar puzzle is ready! Move one step at a time along a radius or a circular arc.");
+}
+function pathData(nodes){
+ if(!nodes.length)return "";
+ let d="";const first=point(nodes[0].r,nodes[0].a);d=`M ${first.x} ${first.y}`;
+ for(let i=1;i<nodes.length;i++){
+  const a=nodes[i-1],b=nodes[i],p=point(b.r,b.a);
+  if(a.r===b.r&&a.r>0){
+   // A one-sector arc. Positive angle is counter-clockwise in the mathematical plane.
+   const sweep=mod(b.a-a.a)===1?0:1;
+   d+=` A ${a.r*STEP} ${a.r*STEP} 0 0 ${sweep} ${p.x} ${p.y}`;
+  }else d+=` L ${p.x} ${p.y}`;
+ }
+ return d;
+}
+function draw(nodes,color,preview){
+ if(!nodes.length)return;
+ const el=document.createElementNS("http://www.w3.org/2000/svg","path");
+ el.setAttribute("d",pathData(nodes));el.setAttribute("fill","none");el.setAttribute("stroke",color);
+ el.setAttribute("stroke-width",preview?"5":"5");el.setAttribute("stroke-linecap","round");el.setAttribute("stroke-linejoin","round");
+ if(preview)el.setAttribute("stroke-dasharray","10 6");
+ svg.appendChild(el);
+}
+function render(){
+ layer.innerHTML="";svg.innerHTML="";
+ completed.forEach(p=>draw(p.nodes,COLORS[p.pair],false));
+ if(active)draw(active.nodes,COLORS[active.pair],true);
+ ends.forEach(e=>{
+  const b=document.createElement("button");b.type="button";b.className="symbol";
+  if(completed.some(p=>p.pair===e.pair))b.classList.add("connected");
+  if(active&&active.pair===e.pair)b.classList.add("selected");
+  const glyph=document.createElement("span");glyph.className="symbol-glyph";glyph.textContent=e.emoji;b.appendChild(glyph);
+  const p=point(e.r,e.a);b.style.left=(p.x/10)+"%";b.style.top=(p.y/10)+"%";
+  b.addEventListener("click",()=>tapEndpoint(e));layer.appendChild(b);
+ });
+}
+function finish(e){
+ active.nodes.push({r:e.r,a:e.a});completed.push({pair:active.pair,nodes:active.nodes});active=null;render();
+ say(completed.length===PAIR_COUNT?"🎉 Wonderful! All seven pairs are connected!":`Lovely! ${completed.length} of ${PAIR_COUNT} pairs connected. Choose another symbol.`);
+}
+function tapEndpoint(e){
+ if(active){
+  if(e.pair===active.pair&&e.end!==active.startEnd){
+   const last=active.nodes[active.nodes.length-1];
+   if(!neighbours(last).some(p=>same(p,e))){say("Move one small step at a time, along a radius or an arc.");return}
+   finish(e);return;
+  }
+  if(e.pair===active.pair){active=null;render();say("Path cancelled. Choose a symbol to start again.");return}
+  say("Finish this path with its matching symbol first.");return;
+ }
+ if(completed.some(p=>p.pair===e.pair)){completed=completed.filter(p=>p.pair!==e.pair);render();say("That pair's path was cleared. Draw it again.");return}
+ active={pair:e.pair,startEnd:e.end,nodes:[{r:e.r,a:e.a}]};render();say("Now tap a neighbouring point along a radius or an arc.");
+}
+function tapNode(p){
+ if(!active)return;
+ const last=active.nodes[active.nodes.length-1];
+ if(active.nodes.length>1&&same(p,active.nodes[active.nodes.length-2])){active.nodes.pop();render();return}
+ if(!neighbours(last).some(n=>same(n,p))){say("Choose the next point along the same radius or neighbouring arc.");return}
+ const end=endpointAt(p);
+ if(end){if(end.pair===active.pair&&end.end!==active.startEnd){finish(end);return}say("You can't draw through another symbol.");return}
+ if(usedByOther(p)){say("That point is already used by another line.");return}
+ if(active.nodes.some(n=>same(n,p))){say("That point is already in this path. Tap the previous point to undo.");return}
+ active.nodes.push(p);render();
+}
+const board=document.getElementById("board");
+board.addEventListener("click",ev=>{
+ if(ev.target.closest(".symbol"))return;
+ const rect=board.getBoundingClientRect(),x=(ev.clientX-rect.left)/rect.width*1000,y=(ev.clientY-rect.top)/rect.height*1000;
+ const dx=x-CX,dy=CY-y,rad=Math.hypot(dx,dy),r=Math.round(rad/STEP),angle=Math.atan2(dy,dx);
+ const a=mod(Math.round(angle/(2*Math.PI)*RAYS));
+ const target=point(r,a);
+ if(r>=0&&r<=RINGS&&Math.hypot(target.x-x,target.y-y)<STEP*.36)tapNode({r,a});
+});
+document.getElementById("shuffle").addEventListener("click",newGame);
+document.getElementById("clear").addEventListener("click",()=>{completed=[];active=null;render();say("All lines cleared. Start connecting the pairs again!")});
+drawGrid();newGame();
+})();
+</script>
+</body>
+</html>

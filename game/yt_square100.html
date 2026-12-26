@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<title>Percentage Grid (100 Squares) — YT Maths Playground © OliSoft 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Interactive 10x10 percentage grid (100 squares) to visualise percentages and hundredths.">
+<meta name="author" content="OliSoft">
+<link rel="icon" type="image/png" href="images/ytmath_icon.png">
+
+<style>
+/* ===== общий layout (из math.css) ===== */
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    background: #f9fdfd;
+    font-family: "Comic Sans MS", Cambria, Arial, sans-serif, cursive;
+    box-sizing: border-box;
+}
+
+/* ===== HEADER ===== */
+.main-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 34px;
+    font-weight: bold;
+    color: #78AFAC;
+    margin: 10px;
+    text-align: center;
+}
+.main-title img {
+    width: 90px;
+    margin: 0px;
+    margin-top: -10px;
+}
+
+/* ===== TOP HORIZONTAL MENU ===== */
+.link-grouph {
+    display: flex;
+    max-width: 900px;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 0px;
+    margin-bottom: 0px;
+}
+
+.link-buttonh {
+    display: inline-block;
+    width: auto;
+    padding: 5px 15px;
+    background: #e6f3f2;
+    border: 1px solid #78AFAC;
+    border-radius: 22px;
+    text-decoration: none;
+    font-size: 16px;
+    color: #338877;
+    transition: all 0.2s ease;
+}
+
+.link-buttonh:hover {
+    background: #d4ecea;
+    border-color: #5a8d8a;
+    transform: translateY(-2px);
+    color: #006633;
+}
+
+/* ===== MAIN FRAME ===== */
+.main-wrapper {
+    max-width: 900px;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 14px;
+    background: #ffffff;
+    border: 1px solid #78AFAC;
+    border-radius: 25px;
+    padding: 28px 30px;
+    box-shadow: 0 10px 30px rgba(120, 175, 172, 0.15);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.content-area {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+/* ===== FOOTER ===== */
+.olisoft-footer {
+    margin-top: 14px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: #78AFAC;
+    font-family: Cambria, serif;
+    font-style: italic;
+}
+
+/* ===== PERCENTAGE GRID GAME STYLES ===== */
+.game-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 14px;
+    width: 100%;
+}
+
+.game-title {
+    color: #5a8d8a;
+    font-size: 28px;
+    font-weight: bold;
+    margin: 0 0 6px 0;
+    text-align: center;
+}
+
+.game-subtitle {
+    color: #6da8a4;
+    font-size: 15px;
+    margin: 0;
+    text-align: center;
+}
+
+.controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding: 10px 18px;
+    background: #f5f7f7;
+    border: 1px solid #c7dede;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 680px;
+    box-sizing: border-box;
+}
+
+.control-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 15px;
+    color: #338877;
+}
+
+.game-select {
+    padding: 5px 10px;
+    border: 1px solid #78AFAC;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #338877;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    cursor: pointer;
+}
+
+.game-btn {
+    padding: 6px 16px;
+    background: #e6f3f2;
+    border: 1px solid #78AFAC;
+    border-radius: 18px;
+    color: #338877;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.game-btn:hover {
+    background: #d4ecea;
+    border-color: #5a8d8a;
+    color: #006633;
+    transform: translateY(-1px);
+}
+
+.game-btn:active {
+    transform: translateY(0);
+}
+
+/* Status & Task Banner */
+.status-banner {
+    min-height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 6px;
+    font-size: 24px;
+    font-weight: bold;
+    color: #2b8a3e;
+    text-align: center;
+}
+
+.status-pill-success {
+    background: #dff6e4;
+    border: 2px solid #59b36b;
+    color: #1d6e2e;
+    padding: 6px 20px;
+    border-radius: 20px;
+    animation: popIn 0.25s ease;
+}
+
+.task-prompt {
+    font-size: 23px;
+    color: #3a3222;
+    margin: 4px 0 14px 0;
+    text-align: center;
+}
+
+.task-prompt .percent-badge {
+    display: inline-block;
+    padding: 3px 14px;
+    margin: 0 4px;
+    background: #f5e6c4;
+    border: 2px solid #d4b982;
+    border-radius: 12px;
+    color: #3a3222;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.grid-board {
+    background: #ffffff;
+    border: 2px solid #c7dede;
+    border-radius: 22px;
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: inset 0 2px 8px rgba(120, 175, 172, 0.08);
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* 10x10 Hundred Grid */
+.hundred-grid {
+    display: grid;
+    grid-template-columns: repeat(10, 34px);
+    grid-template-rows: repeat(10, 34px);
+    gap: 3px;
+    padding: 8px;
+    background: #e6f3f2;
+    border: 2.5px solid #78AFAC;
+    border-radius: 14px;
+    user-select: none;
+    touch-action: none;
+}
+
+.grid-cell {
+    width: 34px;
+    height: 34px;
+    background: #fdfbe8;
+    border: 1.5px solid #b5d4d2;
+    border-radius: 5px;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: background-color 0.12s ease, transform 0.08s ease;
+}
+
+/* Subtle midpoint divider after column 5 and row 5 for easy visual counting */
+.grid-cell.mid-col {
+    margin-right: 3px;
+}
+.grid-cell.mid-row {
+    margin-bottom: 3px;
+}
+
+.grid-cell:hover {
+    border-color: #5a8d8a;
+    transform: scale(1.05);
+}
+
+.grid-cell.filled {
+    background: #f4a261;
+    border-color: #d9823b;
+}
+
+.grid-cell.filled.solved {
+    background: #68c178;
+    border-color: #469e56;
+}
+
+.drag-tip {
+    margin-top: 10px;
+    font-size: 13px;
+    color: #6da8a4;
+    text-align: center;
+}
+
+.stats-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin-top: 14px;
+}
+
+.stat-pill {
+    padding: 7px 18px;
+    border-radius: 20px;
+    background: #f9fdfd;
+    border: 1px solid #c7dede;
+    font-size: 17px;
+    color: #5a8d8a;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.stat-pill strong {
+    font-size: 20px;
+    color: #111111;
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.85); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@media (max-width: 600px) {
+    .main-title { font-size: 26px; }
+    .main-title img { width: 68px; }
+    .main-wrapper { padding: 18px 12px; }
+    .hundred-grid {
+        grid-template-columns: repeat(10, 26px);
+        grid-template-rows: repeat(10, 26px);
+        gap: 2px;
+        padding: 6px;
+    }
+    .grid-cell {
+        width: 26px;
+        height: 26px;
+        border-radius: 4px;
+    }
+    .task-prompt { font-size: 19px; }
+    .status-banner { font-size: 19px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<div class="main-title">
+    <img src="images/ytmath_logo.png" alt="YarnTale Logo" onerror="this.style.display='none'">
+    YarnTale Math Playground
+</div>
+
+<!-- ===== NAV MENU ===== -->
+<div class="link-grouph">
+    <a class="link-buttonh" href="https://studioyarntale.github.io/yt/" target="_blank">🏡YarnTale</a>
+    <a class="link-buttonh" href="https://studioyarntale.github.io/math1/" target="_blank">🧮Math Playground</a>
+    <a class="link-buttonh" href="https://studioyarntale.github.io/math1/storytime/" target="_blank">📖Story Time</a>
+    <a class="link-buttonh" href="https://studioyarntale.github.io/math1/storytime/mathmap_en.html" target="_blank">🎓Math School</a>
+    <a class="link-buttonh" href="https://studioyarntale.github.io/math1/quiz/" target="_blank">❓Questions and Quizzes</a>
+</div>
+
+<!-- ===== MAIN FRAME ===== -->
+<div class="main-wrapper">
+    <div class="content-area">
+        <div class="game-header">
+            <h2 class="game-title">Percentage Grid (100 Squares)</h2>
+            <p class="game-subtitle">Click or drag across the 10 × 10 grid to colour the given percentage.</p>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls-bar">
+            <div class="control-group">
+                <label for="modeSelect">Level:</label>
+                <select id="modeSelect" class="game-select">
+                    <option value="round" selected>Round Percentages (10%, 25%, 50%, 75%)</option>
+                    <option value="exact">Exact Percentages (37%, 14%, 63%, 82%)</option>
+                    <option value="all">All Percentages Mixed</option>
+                </select>
+            </div>
+
+            <button id="clearBtn" class="game-btn">Clear Grid</button>
+            <button id="nextBtn" class="game-btn">Next Percentage</button>
+        </div>
+
+        <!-- Smiley & Well Done Banner -->
+        <div class="status-banner" id="statusBox"></div>
+
+        <!-- Question Prompt -->
+        <div class="task-prompt" id="taskText">
+            Colour <span class="percent-badge">50%</span> of the square
+        </div>
+
+        <!-- 10x10 Grid & Counter -->
+        <div class="grid-board">
+            <div class="hundred-grid" id="hundredGrid"></div>
+            <div class="drag-tip">Tip: Click individual squares or hold and drag across rows of 10!</div>
+
+            <div class="stats-bar">
+                <div class="stat-pill">
+                    <span>Selected:</span>
+                    <strong id="countLabel">0 / 100 (0%)</strong>
+                </div>
+                <div class="stat-pill">
+                    <span>Solved:</span>
+                    <strong id="solvedCount">0</strong>
+                </div>
+            </div>
+        </div>
+    </div> <!-- content-area -->
+</div> <!-- main-wrapper -->
+
+<div class="olisoft-footer">2026 © OliSoft — YarnTale Math Playground</div>
+
+<script>
+(() => {
+    const gridEl = document.getElementById('hundredGrid');
+    const modeSelect = document.getElementById('modeSelect');
+    const clearBtn = document.getElementById('clearBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const statusBox = document.getElementById('statusBox');
+    const taskText = document.getElementById('taskText');
+    const countLabel = document.getElementById('countLabel');
+    const solvedCountEl = document.getElementById('solvedCount');
+
+    const TASK_POOLS = {
+        round: [50, 25, 10, 75, 20, 30, 40, 60, 80, 90],
+        exact: [37, 14, 63, 82, 19, 45, 73, 56, 28, 91]
+    };
+    TASK_POOLS.all = [37, 25, 50, 14, 75, 63, 10, 82, 45, 91];
+
+    const TOTAL_CELLS = 100;
+    let cellsState = Array(TOTAL_CELLS).fill(false);
+    let cellElements = [];
+    let currentPool = TASK_POOLS.round;
+    let currentTaskIndex = 0;
+    let solvedTotal = 0;
+    let isCurrentSolved = false;
+
+    // Drag-painting state
+    let isDragging = false;
+    let dragTargetValue = true;
+
+    function buildGrid() {
+        gridEl.innerHTML = '';
+        cellElements = [];
+
+        for (let i = 0; i < TOTAL_CELLS; i++) {
+            const cell = document.createElement('div');
+            cell.className = 'grid-cell';
+            cell.dataset.index = i;
+
+            // Pointer events for seamless click + drag painting on mouse & touch
+            cell.addEventListener('pointerdown', (e) => {
+                e.preventDefault();
+                isDragging = true;
+                dragTargetValue = !cellsState[i];
+                setCellState(i, dragTargetValue);
+            });
+
+            cell.addEventListener('pointerenter', () => {
+                if (isDragging) {
+                    setCellState(i, dragTargetValue);
+                }
+            });
+
+            gridEl.appendChild(cell);
+            cellElements.push(cell);
+        }
+
+        // Touch drag move support across elements
+        gridEl.addEventListener('pointermove', (e) => {
+            if (!isDragging) return;
+            const target = document.elementFromPoint(e.clientX, e.clientY);
+            if (target && target.classList.contains('grid-cell')) {
+                const idx = parseInt(target.dataset.index, 10);
+                if (!isNaN(idx)) {
+                    setCellState(idx, dragTargetValue);
+                }
+            }
+        });
+
+        window.addEventListener('pointerup', () => {
+            isDragging = false;
+        });
+    }
+
+    function setCellState(index, value) {
+        if (cellsState[index] === value) return;
+        cellsState[index] = value;
+        updateUI();
+    }
+
+    function updateUI() {
+        const selectedCount = cellsState.filter(Boolean).length;
+        const targetPercent = currentPool[currentTaskIndex];
+
+        countLabel.textContent = `${selectedCount} / 100 (${selectedCount}%)`;
+
+        if (selectedCount === targetPercent) {
+            if (!isCurrentSolved) {
+                isCurrentSolved = true;
+                solvedTotal += 1;
+                solvedCountEl.textContent = solvedTotal;
+            }
+            statusBox.innerHTML =
+                `<span class="status-pill-success">😊 Well done! ${targetPercent}% = ${targetPercent}/100</span>`;
+        } else {
+            isCurrentSolved = false;
+            statusBox.innerHTML = '';
+        }
+
+        for (let i = 0; i < TOTAL_CELLS; i++) {
+            const el = cellElements[i];
+            if (cellsState[i]) {
+                el.classList.add('filled');
+                if (isCurrentSolved) {
+                    el.classList.add('solved');
+                } else {
+                    el.classList.remove('solved');
+                }
+            } else {
+                el.classList.remove('filled', 'solved');
+            }
+        }
+    }
+
+    function loadTask(index) {
+        currentTaskIndex = index % currentPool.length;
+        const pct = currentPool[currentTaskIndex];
+        taskText.innerHTML = `Colour <span class="percent-badge">${pct}%</span> of the square`;
+        cellsState.fill(false);
+        isCurrentSolved = false;
+        updateUI();
+    }
+
+    modeSelect.addEventListener('change', () => {
+        currentPool = TASK_POOLS[modeSelect.value];
+        loadTask(0);
+    });
+
+    clearBtn.addEventListener('click', () => {
+        cellsState.fill(false);
+        isCurrentSolved = false;
+        updateUI();
+    });
+
+    nextBtn.addEventListener('click', () => {
+        loadTask(currentTaskIndex + 1);
+    });
+
+    // Boot
+    buildGrid();
+    loadTask(0);
+})();
+</script>
+</body>
+</html>
