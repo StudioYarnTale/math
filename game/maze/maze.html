@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<title>The Maze of Treasure — YarnTale Math Playground © OliSoft 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A two-player treasure maze adventure from YarnTale Math Playground.">
+<meta name="author" content="OliSoft">
+<link rel="icon" type="image/png" href="images/ytmath_icon.png">
+<style>
+* { box-sizing: border-box; }
+body {
+    display:flex; flex-direction:column; align-items:center; justify-content:flex-start;
+    min-height:100vh; margin:0; padding:14px;
+    background:#f9fdfd; font-family:"Comic Sans MS", Cambria, Arial, sans-serif, cursive;
+    color:#214744;
+}
+.main-title {
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    font-size:34px; font-weight:bold; color:#78AFAC; margin:8px 10px; text-align:center;
+}
+.main-title img { width:90px; margin:0; margin-top:-10px; }
+.link-grouph {
+    display:flex; max-width:1100px; width:100%; flex-wrap:wrap; justify-content:center;
+    align-items:center; gap:10px;
+}
+.link-buttonh {
+    display:inline-block; width:auto; padding:5px 15px; background:#e6f3f2;
+    border:1px solid #78AFAC; border-radius:22px; text-decoration:none;
+    font-size:16px; color:#338877; transition:all .2s ease;
+}
+.link-buttonh:hover { background:#d4ecea; border-color:#5a8d8a; transform:translateY(-2px); color:#006633; }
+.main-wrapper {
+    max-width:1400px; width:100%; margin:12px auto 0; background:#fff;
+    border:1px solid #78AFAC; border-radius:25px; padding:18px 22px 22px;
+    box-shadow:0 10px 30px rgba(120,175,172,.15);
+    display:flex; flex-direction:column; align-items:center;
+}
+.content-area { display:flex; flex-direction:column; align-items:center; width:100%; }
+.game-header { display:flex; flex-direction:column; align-items:center; margin-bottom:8px; width:100%; }
+.game-title { color:#5a8d8a; font-size:32px; font-weight:bold; margin:0 0 4px; text-align:center; }
+.game-subtitle { color:#ed6938; font-size:17px; margin:0; text-align:center; }
+.dice-panel {
+    margin:0 0 10px; padding:7px 24px; /* top/bottom padding reduced by 5 px */
+    display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:16px;
+    background:#f5fbfa; border:1px solid #c7dede; border-radius:22px;
+}
+.dice-image-button {
+    width:88px; height:88px; padding:0; display:grid; place-items:center;
+    border:0; border-radius:18px; background:transparent; cursor:pointer;
+}
+.dice-image-button img { display:block; width:100%; height:100%; object-fit:contain; user-select:none; transition:transform 180ms ease; }
+.dice-image-button:hover img { transform:translateY(-3px); }
+.dice-image-button:active img { transform:scale(.96); }
+.dice-actions { display:flex; flex-direction:column; align-items:center; gap:5px; }
+.game-btn {
+    padding:8px 20px; background:#e6f3f2; border:1px solid #78AFAC; border-radius:22px;
+    color:#338877; font-family:inherit; font-size:16px; font-weight:bold; cursor:pointer; transition:all .2s ease;
+}
+.game-btn:hover { background:#d4ecea; border-color:#5a8d8a; color:#267f79; transform:translateY(-1px); }
+.game-btn:disabled { opacity:.5; cursor:not-allowed; transform:none; }
+.dice-result { min-width:190px; margin:0; color:#5a8d8a; font-size:14px; text-align:center; }
+.game-layout {
+    width:100%; display:grid; grid-template-columns:minmax(135px,1fr) minmax(0,675px) minmax(135px,1fr);
+    align-items:center; gap:14px;
+}
+.player-panel {
+    min-width:0; padding:14px 10px; background:#f3faf9; border:1px solid #c7dede;
+    border-radius:18px; text-align:center; transition:border-color .2s, box-shadow .2s;
+}
+.player-panel.active { border:2px solid #78AFAC; box-shadow:0 0 0 3px rgba(120,175,172,.13); }
+.player-name { font-size:19px; font-weight:bold; margin:0 0 8px; }
+.player-red .player-name { color:#c83b32; }
+.player-blue .player-name { color:#2456c8; }
+.player-stat { margin:5px 0; font-size:14px; color:#47736f; }
+.player-stat strong { font-size:19px; color:#214744; }
+.turn-label { min-height:18px; margin:7px 0 0; font-size:12px; color:#5a8d8a; }
+.maze-board {
+    width:100%; max-width:675px; justify-self:center; padding:7px;
+    background:#d9eeea; border:5px solid #39998d; border-radius:24px;
+    box-shadow:0 8px 18px rgba(45,117,107,.16);
+}
+.maze-stage { position:relative; width:100%; aspect-ratio:1 / 1; overflow:hidden; background:#fff5d9; }
+.maze-art { display:block; width:100%; height:100%; object-fit:fill; }
+.token {
+    position:absolute; width:4.1%; height:auto; transform:translate(-50%,-50%);
+    z-index:4; pointer-events:none; user-select:none; -webkit-user-drag:none;
+    filter:drop-shadow(0 1px 2px rgba(0,0,0,.22));
+}
+.move-cell {
+    position:absolute; width:4.3478%; height:4.3478%; transform:translate(-50%,-50%);
+    border:2px solid rgba(38,127,121,.8); border-radius:8px; background:rgba(120,175,172,.26);
+    z-index:3; cursor:pointer; padding:0;
+}
+.move-cell:hover { background:rgba(237,105,56,.35); border-color:#ed6938; }
+.maze-caption { margin:8px 0 0; color:#5a8d8a; font-size:13px; text-align:center; }
+.status-line { min-height:22px; margin:8px 0 0; color:#5a8d8a; font-size:14px; text-align:center; }
+.controls-row { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:8px; }
+.olisoft-footer { margin-top:10px; margin-bottom:6px; font-size:12px; color:#78AFAC; font-family:Cambria,serif; font-style:italic; }
+.win-overlay {
+    position:fixed; inset:0; display:none; align-items:center; justify-content:center;
+    padding:20px; background:rgba(25,65,61,.48); z-index:20;
+}
+.win-overlay.show { display:flex; }
+.win-card {
+    width:min(420px,95vw); padding:24px 24px 20px; text-align:center;
+    background:#fff; border:2px solid #78AFAC; border-radius:24px;
+    box-shadow:0 16px 50px rgba(0,0,0,.24);
+}
+.win-card img { width:150px; height:150px; object-fit:contain; }
+.win-card h2 { margin:6px 0; color:#5a8d8a; font-size:27px; }
+.win-card p { color:#47736f; margin:7px 0 16px; }
+@media(max-width:850px) {
+    .game-layout { grid-template-columns:1fr 1fr; }
+    .maze-board { grid-column:1 / -1; grid-row:1; width:min(100%,675px); }
+    .player-panel { grid-row:2; }
+}
+@media(max-width:560px) {
+    body { padding:8px; }
+    .main-title { font-size:24px; }
+    .main-title img { width:62px; }
+    .main-wrapper { padding:14px 9px; border-radius:18px; }
+    .game-title { font-size:25px; }
+    .game-subtitle { font-size:14px; }
+    .dice-panel { padding:5px 10px; gap:9px; }
+    .dice-image-button { width:70px; height:70px; }
+    .game-layout { gap:7px; }
+    .player-panel { padding:9px 5px; }
+    .player-name { font-size:16px; }
+    .player-stat { font-size:12px; }
+    .player-stat strong { font-size:17px; }
+    .maze-board { padding:4px; border-width:3px; border-radius:15px; }
+}
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { transition-duration:.01ms !important; } }
+</style>
+</head>
+<body>
+<div class="main-title">
+    <img src="images/ytmath_logo.png" alt="YarnTale Logo" onerror="this.style.display='none'">
+    YarnTale Math Playground
+</div>
+<div class="link-grouph">
+    <a class="link-buttonh" href="https://studioyarntale.github.io/yt/" target="_blank">🏡 YarnTale</a>
+    <a class="link-buttonh" href="https://studioyarntale.github.io/math1/" target="_blank">🧮 Math Playground</a>
+    <a class="link-buttonh" href="https://studioyarntale.github.io/math1/storytime/" target="_blank">📖 Story Time</a>
+    <a class="link-buttonh" href="https://studioyarntale.github.io/math1/storytime/mathmap_en.html" target="_blank">🎓 Math School</a>
+    <a class="link-buttonh" href="https://studioyarntale.github.io/math1/quiz/" target="_blank">❓ Questions and Quizzes</a>
+</div>
+
+<main class="main-wrapper">
+<div class="content-area">
+    <header class="game-header">
+        <h1 class="game-title">The Maze of Treasure</h1>
+        <p class="game-subtitle">Take turns, follow the yellow path, and find the treasure!</p>
+    </header>
+
+    <section class="dice-panel" aria-label="Dice and turn controls">
+        <button class="dice-image-button" id="diceImageButton" type="button" aria-label="Roll the dice" title="Click to roll">
+            <img id="diceImage" src="images/dice0.webp" alt="Dice ready to roll">
+        </button>
+        <div class="dice-actions">
+            <button class="game-btn" id="rollButton" type="button">🎲 Roll the dice</button>
+            <p class="dice-result" id="diceResult" aria-live="polite">Red player starts!</p>
+        </div>
+    </section>
+
+    <section class="game-layout" aria-label="Two-player maze game">
+        <aside class="player-panel player-red active" id="redPanel">
+            <p class="player-name">🔴 Red player</p>
+            <p class="player-stat">Steps moved<br><strong id="redSteps">0</strong></p>
+            <p class="player-stat">Dice rolls<br><strong id="redRolls">0</strong></p>
+            <p class="turn-label" id="redTurn">Your turn</p>
+        </aside>
+
+        <div class="maze-board">
+            <div class="maze-stage" id="mazeStage">
+                <img class="maze-art" src="images/maze.webp" alt="YarnTale maze with yellow paths and turquoise walls">
+                <div id="moveLayer"></div>
+                <img class="token" id="redToken" src="images/fishka1.webp" alt="Red player token">
+                <img class="token" id="blueToken" src="images/fishka2.webp" alt="Blue player token">
+            </div>
+        </div>
+
+        <aside class="player-panel player-blue" id="bluePanel">
+            <p class="player-name">🔵 Blue player</p>
+            <p class="player-stat">Steps moved<br><strong id="blueSteps">0</strong></p>
+            <p class="player-stat">Dice rolls<br><strong id="blueRolls">0</strong></p>
+            <p class="turn-label" id="blueTurn">Waiting</p>
+        </aside>
+    </section>
+    <p class="maze-caption">Move one square at a time. Only yellow squares are walkable.</p>
+    <p class="status-line" id="statusLine" aria-live="polite">Roll the dice to begin.</p>
+    <div class="controls-row">
+        <button class="game-btn" id="resetButton" type="button">↻ New game</button>
+    </div>
+</div>
+</main>
+
+<div class="olisoft-footer">2026 © OliSoft — YarnTale Math Playground</div>
+
+<div class="win-overlay" id="winOverlay" role="dialog" aria-modal="true" aria-labelledby="winTitle">
+    <div class="win-card">
+        <img src="images/treasure.webp" alt="A sparkling treasure chest">
+        <div class="win-title-row">
+            <img class="winner-token" id="winnerToken" src="images/fishka1.webp" alt="Winning player's token">
+            <h2 id="winTitle">You found the treasure!</h2>
+        </div>
+        <p id="winMessage">Congratulations!</p>
+        <button class="game-btn" id="playAgainButton" type="button">Play again</button>
+    </div>
+</div>
+
+<script>
+(() => {
+    // 23 × 23 walkability map sampled from the supplied maze artwork.
+    // # = closed; . = yellow path. The outer yellow margin is closed,
+    // except for the two equal-distance start squares and the entry between them.
+    const SIZE = 23;
+    const walkable = [
+        "#...###################",
+        "##.####################",
+        "##...................##",
+        "##.##########.######.##",
+        "##.#..........#....#.##",
+        "##.#.##########.##.#.##",
+        "##.#.#....#......#.#.##",
+        "##.###.#########.#.#.##",
+        "##.#.#.#.......#.#.#.##",
+        "##.#.#.#######.#.#.#.##",
+        "##.#.#...#...#.###...##",
+        "##.#.#.#.#.###.#.#.####",
+        "##.#.#.#.#.....#.#.#.##",
+        "##.#.#.#.#####.#.#.#.##",
+        "##.#.###.......#.#.#.##",
+        "##.#.#.###.#####.#.#.##",
+        "##.#.#...#.........#.##",
+        "##.#.###.###########.##",
+        "##.#.#...............##",
+        "##.#.########.######.##",
+        "##............#......##",
+        "#######################",
+        "#######################"
+    ].map(row => row.split(""));
+
+    const STARTS = [{r:0,c:1}, {r:0,c:3}];
+    const GOAL = {r:10,c:12};
+    const players = [
+        {name:"Red", pos:{...STARTS[0]}, steps:0, rolls:0, token:document.getElementById("redToken")},
+        {name:"Blue", pos:{...STARTS[1]}, steps:0, rolls:0, token:document.getElementById("blueToken")}
+    ];
+    const $ = id => document.getElementById(id);
+    let current = 0, remaining = 0, rolling = false, finished = false;
+
+    function same(a,b) { return a.r===b.r && a.c===b.c; }
+    function key(p) { return `${p.r},${p.c}`; }
+    function inside(p) { return p.r>=0 && p.r<SIZE && p.c>=0 && p.c<SIZE; }
+    function isOpen(p) { return inside(p) && walkable[p.r][p.c]==="."; }
+    function neighbours(p) {
+        return [{r:p.r-1,c:p.c},{r:p.r+1,c:p.c},{r:p.r,c:p.c-1},{r:p.r,c:p.c+1}].filter(isOpen);
+    }
+    function placeToken(player) {
+        player.token.style.left = `${(player.pos.c + .5) / SIZE * 100}%`;
+        player.token.style.top = `${(player.pos.r + .5) / SIZE * 100}%`;
+    }
+    function render() {
+        players.forEach((p,i) => {
+            placeToken(p);
+            $(`${i===0?"red":"blue"}Steps`).textContent = p.steps;
+            $(`${i===0?"red":"blue"}Rolls`).textContent = p.rolls;
+        });
+        $("redPanel").classList.toggle("active", current===0 && !finished);
+        $("bluePanel").classList.toggle("active", current===1 && !finished);
+        $("redTurn").textContent = current===0 && !finished ? (remaining ? `${remaining} step(s) left` : "Your turn") : "Waiting";
+        $("blueTurn").textContent = current===1 && !finished ? (remaining ? `${remaining} step(s) left` : "Your turn") : "Waiting";
+        $("rollButton").disabled = rolling || finished || remaining>0;
+        $("diceImageButton").disabled = rolling || finished || remaining>0;
+        drawMoveOptions();
+    }
+    function drawMoveOptions() {
+        const layer = $("moveLayer");
+        layer.innerHTML = "";
+        if (finished || rolling || remaining<=0) return;
+        const p = players[current];
+        const options = neighbours(p.pos);
+        options.forEach(next => {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "move-cell";
+            b.title = `Move to row ${next.r+1}, column ${next.c+1}`;
+            b.setAttribute("aria-label", "Move one square here");
+            b.style.left = `${(next.c + .5) / SIZE * 100}%`;
+            b.style.top = `${(next.r + .5) / SIZE * 100}%`;
+            b.addEventListener("click", () => moveOne(next));
+            layer.appendChild(b);
+        });
+    }
+    function endTurn(message) {
+        remaining = 0;
+        current = 1-current;
+        $("statusLine").textContent = message || `${players[current].name} player, roll the dice!`;
+        render();
+    }
+    function moveOne(next) {
+        if (finished || remaining<=0 || !isOpen(next)) return;
+        const p = players[current];
+        if (!neighbours(p.pos).some(n => same(n,next))) return;
+        p.pos = next;
+        p.steps++;
+        remaining--;
+        if (same(p.pos,GOAL)) {
+            finished = true;
+            render();
+            $("winnerToken").src = p.name === "Red" ? "images/fishka1.webp" : "images/fishka2.webp";
+            $("winnerToken").alt = `${p.name} player's token`;
+            $("winTitle").textContent = `${p.name} player wins!`;
+            $("winMessage").textContent = `You found the treasure in ${p.rolls} dice roll(s) and ${p.steps} step(s)!`;
+            $("winOverlay").classList.add("show");
+            $("statusLine").textContent = `${p.name} player wins! The treasure is yours!`;
+            return;
+        }
+        if (remaining===0) {
+            endTurn(`${p.name} player finished the move. ${players[1-current].name} player, your turn!`);
+            return;
+        }
+        const possible = neighbours(p.pos);
+        if (!possible.length) {
+            endTurn(`${p.name} player reached a dead end. Turn passes to ${players[current].name}.`);
+            return;
+        }
+        $("statusLine").textContent = `${p.name}: choose the next yellow square (${remaining} step(s) left).`;
+        render();
+    }
+    function rollDice() {
+        if (rolling || finished || remaining>0) return;
+        rolling = true;
+        render();
+        $("diceResult").textContent = `${players[current].name} is rolling…`;
+        let ticks=0;
+        const timer=setInterval(() => {
+            const face=Math.floor(Math.random()*6)+1;
+            $("diceImage").src=`images/dice${face}.webp`;
+            ticks++;
+            if (ticks>=10) {
+                clearInterval(timer);
+                const result=Math.floor(Math.random()*6)+1;
+                $("diceImage").src=`images/dice${result}.webp`;
+                $("diceImage").alt=`Dice showing ${result}`;
+                players[current].rolls++;
+                remaining=result;
+                rolling=false;
+                $("diceResult").textContent=`${players[current].name} rolled ${result}!`;
+                $("statusLine").textContent=`${players[current].name}: choose a neighbouring yellow square.`;
+                if (neighbours(players[current].pos).length===0) {
+                    endTurn(`${players[current].name} has no way forward. Turn passes to ${players[current].name==="Red"?"Blue":"Red"}.`);
+                } else render();
+            }
+        },75);
+    }
+    function resetGame() {
+        players.forEach((p,i) => { p.pos={...STARTS[i]}; p.steps=0; p.rolls=0; });
+        current=0; remaining=0; rolling=false; finished=false;
+        $("diceImage").src="images/dice0.webp";
+        $("diceImage").alt="Dice ready to roll";
+        $("diceResult").textContent="Red player starts!";
+        $("statusLine").textContent="Roll the dice to begin.";
+        $("winnerToken").src="images/fishka1.webp";
+        $("winTitle").textContent="You found the treasure!";
+        $("winOverlay").classList.remove("show");
+        render();
+    }
+    $("diceImageButton").addEventListener("click",rollDice);
+    $("rollButton").addEventListener("click",rollDice);
+    $("resetButton").addEventListener("click",resetGame);
+    $("playAgainButton").addEventListener("click",resetGame);
+    render();
+})();
+</script>
+</body>
+</html>

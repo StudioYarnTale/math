@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fox, Rabbit, and Cabbage Puzzle — YT Maths Playground © OliSoft 2026</title>
+<meta name="author" content="OliSoft">
+<link rel="icon" type="image/png" href="images/ytmath_icon.png">
+<style>
+  /* общий шаблон YarnTale Math Playground */
+  body { display:flex; flex-direction:column; align-items:center; min-height:100vh; margin:0; padding:20px;
+         background:#f9fdfd; color:#3f6f6d; text-align:center; box-sizing:border-box;
+         font-family:"Comic Sans MS",Cambria,Arial,sans-serif; }
+  .main-title { display:flex; align-items:center; justify-content:center; gap:8px; margin:10px;
+                font-size:34px; font-weight:bold; color:#78AFAC; }
+  .main-title img { width:90px; margin-top:-10px; }
+  .link-grouph { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; width:100%; max-width:900px; }
+  .link-buttonh { padding:5px 15px; background:#e6f3f2; border:1px solid #78AFAC; border-radius:22px;
+                  text-decoration:none; font-size:16px; color:#338877; transition:all .2s ease; }
+  .link-buttonh:hover { background:#d4ecea; border-color:#5a8d8a; transform:translateY(-2px); color:#006633; }
+  .main-wrapper { width:100%; max-width:900px; margin-top:14px; background:#fff; border:1px solid #78AFAC;
+                  border-radius:25px; padding:28px 30px; box-shadow:0 10px 30px rgba(120,175,172,.15);
+                  box-sizing:border-box; }
+  .game-title { color:#5a8d8a; font-size:28px; margin:0 0 8px; }
+  .olisoft-footer { margin:14px 0 10px; font-size:12px; color:#78AFAC; font-family:Cambria,serif; font-style:italic; }
+
+  /* игра */
+  .banner { width:100%; max-width:600px; height:auto; }
+  .task { font-size:16px; line-height:1.45; }
+  .task p { margin:6px 0; }
+  table { width:100%; margin-top:12px; border-collapse:collapse; table-layout:fixed; }
+  th, td { border:1px solid #b5d3d2; padding:3px; vertical-align:bottom; }
+  th { background:#e6f3f2; font-size:15px; }
+  .num { width:7%; vertical-align:middle; }
+  .dir { width:11%; vertical-align:middle; }
+  .dir img { width:100%; max-width:58px; }
+  .dir img.left { transform:scaleX(-1); }
+  .star { font-size:28px; color:#3bb5c4; }
+  .boatcol { width:24%; }
+  tbody tr:last-child { background:#f3fbfb; }
+  .bank { display:flex; justify-content:center; align-items:flex-end; gap:2px; }
+  .slot { width:32%; max-width:60px; padding:0; border:2px solid transparent; border-radius:12px; background:none; }
+  .slot img { display:block; width:100%; }
+  .hidden { visibility:hidden; }
+  button.slot { border-color:#78AFAC; background:#e6f3f2; cursor:pointer; }
+  button.slot:hover, button.slot:focus-visible { background:#c9e8e5; transform:translateY(-2px); }
+  .warn { height:36px; }
+  .warn img { height:36px; }
+  .boatbox { position:relative; max-width:160px; margin:0 auto; }
+  .boat { display:block; width:100%; padding:0; border:0; background:none; }
+  .boat img { display:block; width:100%; }
+  .boat:not(:disabled) { cursor:pointer; }
+  .boat:not(:disabled):hover, .boat:focus-visible { filter:drop-shadow(0 0 8px #7fd0e0); }
+  .rider { position:absolute; right:10%; bottom:25%; width:38%; padding:0; border:0; background:none; }
+  .rider img { display:block; width:100%; }
+  button.rider { cursor:pointer; }
+  img.rider { pointer-events:none; }
+  .action { font:inherit; font-weight:bold; font-size:15px; color:#338877; background:#e6f3f2;
+            border:1px solid #78AFAC; border-radius:18px; padding:8px 18px; margin:10px 6px 0; cursor:pointer; }
+  .action:disabled { opacity:.45; cursor:default; }
+  .message { border:3px solid #f0a53a; border-radius:24px; padding:12px; margin:14px auto 0; max-width:480px; font-size:18px; }
+  .result b { display:block; font-size:28px; }
+  @media (max-width:600px) {
+    body { padding:8px; }
+    .main-title { font-size:26px; } .main-title img { width:68px; }
+    .main-wrapper { padding:14px 6px; }
+    th { font-size:11px; } th, td { padding:1px; }
+    button.slot { border-width:1px; border-radius:7px; }
+    .warn, .warn img { height:24px; }
+  }
+</style>
+</head>
+<body>
+<div class="main-title">
+  <img src="images/ytmath_logo.png" alt="YarnTale Logo" onerror="this.style.display='none'">
+  YarnTale Math Playground
+</div>
+
+<div class="link-grouph">
+  <a class="link-buttonh" href="https://studioyarntale.github.io/yt/" target="_blank">🏡YarnTale</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math1/" target="_blank">🧮Math Playground</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math1/storytime/" target="_blank">📖Story Time</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math1/storytime/mathmap_en.html" target="_blank">🎓Math School</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math1/quiz/" target="_blank">❓Questions and Quizzes</a>
+</div>
+
+<main class="main-wrapper">
+  <h2 class="game-title">Fox, Rabbit, and Cabbage Puzzle</h2>
+  <img class="banner" src="images/fox_banner.jpg" alt="Uncle Alex with his boat, a fox, a rabbit and a cabbage">
+
+  <div class="task">
+    <p>Uncle Alex needs to take the fox, the rabbit and the cabbage across the river.<br>
+       His boat can carry Uncle Alex and only one passenger at a time.</p>
+    <p><strong>Be careful!</strong><br>
+       The fox must not be left alone with the rabbit.<br>
+       The rabbit must not be left alone with the cabbage.</p>
+    <p>Click a picture on the bank to put it in the boat. Click the boat to cross.<br>
+       Uncle Alex can also cross alone.</p>
+    <p>Can you help Uncle Alex get everyone safely across the river?</p>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th class="num">№</th><th>Left Bank</th><th class="dir">⇄</th><th class="boatcol">Boat</th><th>Right Bank</th></tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <div id="cheer" aria-live="polite"></div>
+  <div id="result" aria-live="polite"></div>
+  <button class="action" id="back">↶ Step back</button>
+  <button class="action" id="restart">Start again</button>
+</main>
+
+<div class="olisoft-footer">2026 © OliSoft — YarnTale Math Playground</div>
+
+<script>
+const ALL = ['fox', 'rabbit', 'cabbage'];
+const KEY = 'yarntale-fox-rabbit';
+const fresh = () => ({ moves: [], loaded: null, mistakes: 0, crossings: 0 });
+
+let game = fresh();
+try {
+  const saved = JSON.parse(localStorage.getItem(KEY));
+  if (saved && Array.isArray(saved.moves)) game = saved;
+} catch (e) { /* игра работает и без сохранения */ }
+
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(game)); } catch (e) {}
+}
+
+// Где кто находится после первых n переправ
+function stateAfter(n) {
+  const side = { fox: 'left', rabbit: 'left', cabbage: 'left' };
+  let boat = 'left';
+  for (const cargo of game.moves.slice(0, n)) {
+    boat = boat === 'left' ? 'right' : 'left';
+    if (cargo) side[cargo] = boat;
+  }
+  return { side, boat };
+}
+
+// Берег без Дяди Лёши, на котором опасно
+function danger(state) {
+  const other = state.boat === 'left' ? 'right' : 'left';
+  const here = who => state.side[who] === other;
+  const foxRabbit = here('fox') && here('rabbit');
+  const rabbitCabbage = here('rabbit') && here('cabbage');
+  return (foxRabbit || rabbitCabbage) ? { bank: other, foxRabbit } : null;
+}
+
+const solved = state => ALL.every(who => state.side[who] === 'right');
+
+function picture(name, extra = '') {
+  return `<img src="images/${name}.png" alt="${name.replace('img_', '').replace(/_/g, ' ')}" ${extra}>`;
+}
+
+function bankHTML(state, bank, cargo, active) {
+  const bad = danger(state);
+  const isBad = bad && bad.bank === bank;
+  const figures = ALL.map(who => {
+    let name = 'img_' + who;
+    if (isBad && bad.foxRabbit && who === 'fox') name = 'img_fox_sly';
+    if (isBad && bad.foxRabbit && who === 'rabbit') name = 'img_rabbit_scared';
+    if (state.side[who] !== bank || cargo === who) return '<span class="slot hidden"></span>';
+    // в текущей строке картинка на берегу у лодки работает как кнопка
+    return active && state.boat === bank
+      ? `<button class="slot" data-who="${who}" aria-label="Put the ${who} in the boat">${picture(name)}</button>`
+      : `<span class="slot">${picture(name)}</span>`;
+  }).join('');
+  return `<div class="warn">${isBad ? picture('img_wrong') : ''}</div><div class="bank">${figures}</div>`;
+}
+
+function render() {
+  const n = game.moves.length;
+  const now = stateAfter(n);
+  const bad = danger(now);
+  const win = solved(now);
+  let html = '';
+
+  for (let i = 0; i <= n; i++) {
+    const state = stateAfter(i);
+    const current = i === n;
+    const finished = current && win;
+    const cargo = current ? game.loaded : game.moves[i];
+    const active = current && !bad && !win;
+    let rider = '';
+    if (cargo) rider = active
+      ? `<button class="rider" data-who="${cargo}" aria-label="Take the ${cargo} out of the boat">${picture('img_' + cargo)}</button>`
+      : picture('img_' + cargo, 'class="rider"');
+    else if (active) rider = picture('img_quest', 'class="rider"');
+    const arrow = finished ? '<span class="star">★</span>'
+      : `<img src="images/arro.png" ${state.boat === 'left' ? 'alt="to the right"' : 'class="left" alt="to the left"'}>`;
+
+    html += `<tr>
+      <td class="num">${finished ? '' : i + 1}</td>
+      <td>${bankHTML(state, 'left', cargo, active)}</td>
+      <td class="dir">${arrow}</td>
+      <td><div class="boatbox"><button class="boat" ${active ? 'id="go" aria-label="Cross the river"' : 'disabled'}>
+            <img src="images/boat.png" alt="Uncle Alex in the boat"></button>${rider}</div></td>
+      <td>${bankHTML(state, 'right', cargo, active)}</td>
+    </tr>`;
+  }
+  document.getElementById('rows').innerHTML = html;
+
+  document.querySelectorAll('#rows [data-who]').forEach(b => b.onclick = () => choose(b.dataset.who));
+
+  const go = document.getElementById('go');
+  if (go) go.onclick = cross;
+
+  document.getElementById('back').disabled = n === 0 || win;
+
+  document.getElementById('cheer').innerHTML = (game.crossings >= 20 && !win)
+    ? `<div class="message"><strong>Well done, you are trying hard!</strong><br>Take your time and think. You can do it!</div>` : '';
+
+  document.getElementById('result').innerHTML = win
+    ? `<div class="message result"><strong>Well done! You solved the puzzle!</strong>
+         <b>Moves: ${n}</b><b>Mistakes: ${game.mistakes}</b>Share your result with your group!</div>` : '';
+
+  document.getElementById('restart').textContent = win ? 'Play again' : 'Start again';
+}
+
+function showLatest(id) {
+  const target = id ? document.getElementById(id).firstElementChild
+                    : document.querySelector('#rows tr:last-child');
+  if (target) target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function cross() {
+  game.moves.push(game.loaded);
+  game.loaded = null;
+  game.crossings++;
+  const now = stateAfter(game.moves.length);
+  if (danger(now)) game.mistakes++;
+  save();
+  render();
+  showLatest(solved(now) ? 'result' : null);
+}
+
+function choose(who) {
+  game.loaded = game.loaded === who ? null : who;
+  save();
+  render();
+  showLatest();
+}
+
+document.getElementById('back').onclick = () => {
+  game.moves.pop();
+  game.loaded = null;
+  save();
+  render();
+  showLatest();
+};
+
+document.getElementById('restart').onclick = () => {
+  const done = solved(stateAfter(game.moves.length));
+  if (!done && game.crossings > 0 && !confirm('Start the puzzle again?')) return;
+  game = fresh();
+  save();
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+render();
+</script>
+</body>
+</html>
