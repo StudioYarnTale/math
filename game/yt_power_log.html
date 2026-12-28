@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Powers, Roots and Logarithms — YT Maths Playground © OliSoft 2026</title>
+<meta name="author" content="OliSoft">
+<link rel="icon" type="image/png" href="images/ytmath_icon.png">
+<style>
+  body { display:flex; flex-direction:column; align-items:center; margin:0; padding:20px; background:#f9fdfd;
+         color:#3f6f6d; text-align:center; font-family:"Comic Sans MS",Cambria,Arial,sans-serif; }
+  .main-title { display:flex; align-items:center; justify-content:center; gap:8px; margin:10px;
+                font-size:32px; font-weight:bold; color:#78AFAC; }
+  .main-title img { width:90px; }
+  .menu { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; max-width:900px; }
+  .menu a { padding:5px 15px; background:#e6f3f2; border:1px solid #78AFAC; border-radius:22px;
+            text-decoration:none; color:#338877; }
+  main { width:100%; max-width:900px; margin-top:14px; background:#fff; border:1px solid #78AFAC; border-radius:25px;
+         padding:24px 16px; box-sizing:border-box; box-shadow:0 10px 30px rgba(120,175,172,.15); }
+  h2 { margin:0 0 14px; color:#5a8d8a; }
+  button, input { font:inherit; }
+  .btn { padding:8px 18px; margin:4px; background:#e6f3f2; border:1px solid #78AFAC; border-radius:20px;
+         color:#338877; font-weight:bold; cursor:pointer; }
+  .btn.active { background:#3f8d86; color:#fff; }
+  .task { font-size:clamp(44px,11vw,84px); color:#00b9cc; margin:28px 0 16px; white-space:nowrap; }
+  .task sup, .task sub { font-size:.4em; }
+  .task input { width:1.8em; height:1.25em; font-size:1em; color:#00b9cc; text-align:center;
+                border:3px solid #00c4d6; border-radius:18px; padding:0; -moz-appearance:textfield; }
+  .task sup input { font-size:1em; }
+  sup, sub { font-size:.65em; line-height:0; }
+  .big sup, .big sub { font-size:.55em; }
+  input::-webkit-inner-spin-button, input::-webkit-outer-spin-button { -webkit-appearance:none; margin:0; }
+  .task input.ok { background:#d7f5dc; border-color:#52b765; color:#1b6b2b; }
+  #feedback { min-height:56px; font-size:20px; }
+  .example { display:inline-block; margin:0 auto 14px; padding:8px 18px 10px; background:#fdfbe8; border:2px solid #78AFAC; border-radius:18px; }
+  .example .formula { display:flex; justify-content:center; align-items:flex-end; gap:14px; color:#00b9cc; font-size:40px; }
+  .example figure { display:flex; flex-direction:column; align-items:center; margin:0; line-height:1.1; }
+  .example figcaption { font-size:15px; color:#3f6f6d; }
+  .example .up { margin:0 0 22px -10px; }
+  .example .up span { font-size:21px; }
+  .part { position:relative; display:inline-block; cursor:help; }
+  .part::after { content:attr(data-name); position:absolute; left:50%; bottom:100%; transform:translateX(-50%);
+                 padding:3px 12px; background:#fffdf0; border:2px solid #f0a53a; border-radius:12px; color:#3f6f6d;
+                 font-size:18px; line-height:1.3; white-space:nowrap; pointer-events:none; visibility:hidden; z-index:5; }
+  .part:hover::after, .part:focus-within::after, .part:focus::after { visibility:visible; }
+  .stars { font-size:26px; color:#f0a53a; min-height:34px; }
+  .explain { margin:22px auto 0; max-width:620px; border:3px solid #f0a53a; border-radius:24px; padding:14px; font-size:18px; }
+  .big { font-size:34px; color:#00b9cc; margin:10px 0; white-space:nowrap; }
+  .root { border-top:3px solid; padding:0 4px; }
+  .idx { font-size:.4em; vertical-align:top; margin-right:-6px; }
+  [hidden] { display:none !important; }
+  #own { margin:20px auto 0; max-width:560px; background:#fdfbe8; border:2px solid #78AFAC; border-radius:20px; padding:16px; font-size:19px; }
+  #own label { display:inline-block; margin:6px 10px; }
+  #own input { width:4.5em; text-align:center; border:2px solid #00c4d6; border-radius:10px; padding:4px; color:#00808c; }
+  #ownNote { min-height:26px; color:#a6660a; }
+  footer { margin:14px 0; font-size:12px; color:#78AFAC; font-style:italic; font-family:Cambria,serif; }
+</style>
+</head>
+<body>
+<div class="main-title">
+  <img src="images/ytmath_logo.png" alt="YarnTale Logo" onerror="this.style.display='none'">
+  Studio YarnTale - The School of Mathematics
+</div>
+<nav class="menu">
+  <a href="https://studioyarntale.github.io/math/home/about_en.html">🏡 About Me</a>
+  <a href="https://studioyarntale.github.io/math/home/insight_en.html">🎓 Maths Insight</a>
+  <a href="https://studioyarntale.github.io/math/home/playground_en.html">🧮 Maths Playground</a>
+  <a href="https://studioyarntale.github.io/math/home/mathmap_en.html">📚 Maths Map</a>
+  <a href="https://studioyarntale.github.io/yt/">🔑 Studio YT</a>
+  <a href="https://studioyarntale.github.io/math/home/contact_en.html">✉️ Contact Us</a>
+</nav>
+
+<main>
+  <h2>Powers: can you find the missing number?</h2>
+  <div class="example">
+    <div class="formula">
+      <figure><span>3</span><figcaption>base</figcaption></figure>
+      <figure class="up"><span>4</span><figcaption>exponent</figcaption></figure>
+      <figure><span>=</span><figcaption>&nbsp;</figcaption></figure>
+      <figure><span>81</span><figcaption>power</figcaption></figure>
+    </div>
+  </div>
+  <div id="levels">
+    <button class="btn" data-level="0">1. Count the power</button>
+    <button class="btn" data-level="1">2. Find the base</button>
+    <button class="btn" data-level="2">3. Find the exponent</button>
+  </div>
+  <button class="btn" type="button" id="openOwn" hidden>⭐ You did it! Make your own puzzle</button>
+  <form id="own" autocomplete="off" hidden>
+    <strong>Make a puzzle for a friend or for yourself</strong><br>
+    <label>base <input id="ownBase" type="number" min="2" max="20" required></label>
+    <label>exponent <input id="ownExp" type="number" min="2" max="10" required></label>
+    <label>power <input id="ownPower" type="number" required></label>
+    <p>Which number will be hidden?</p>
+    <button class="btn" type="submit" value="0">power</button>
+    <button class="btn" type="submit" value="1">base</button>
+    <button class="btn" type="submit" value="2">exponent</button>
+    <button class="btn" type="submit" value="3">logarithm</button>
+    <div id="ownNote" aria-live="polite"></div>
+  </form>
+  <form id="form" autocomplete="off">
+    <div class="task" id="task"></div>
+    <button class="btn" type="submit" id="check">Check</button>
+    <button class="btn" type="button" id="next" hidden>Next →</button>
+  </form>
+  <div id="feedback" aria-live="polite"></div>
+  <div class="stars" id="stars"></div>
+  <div id="explain"></div>
+</main>
+<footer>2026 © OliSoft | Studio YarnTale — The School of Mathematics - All rights reserved.</footer>
+
+<script>
+// пары [основание, показатель]
+const EASY = [[2,2],[2,3],[2,4],[3,2],[3,3],[4,2],[5,2],[5,3],[6,2],[7,2],[8,2],[9,2],[10,2],[10,3],[4,3]];
+const HARD = [[2,3],[2,5],[2,7],[3,3],[3,5],[4,3],[5,3],[5,4],[6,3],[10,3],[2,6],[7,2],[9,2],[10,4]];
+const NEED = 3;                       // сколько верных ответов на каждой ступени
+const done = [0, 0, 0];
+let level = 0, task = EASY[0], solved = false;
+let own = false;                      // true, когда решают придуманную задачку (level 3 = логарифм)
+
+const $ = id => document.getElementById(id);
+const times = (b, e) => Array(e).fill(b).join(' × ');
+
+function newTask() {
+  const pool = level === 0 ? EASY : HARD;
+  let next;
+  do { next = pool[Math.floor(Math.random() * pool.length)]; }
+  // чтобы у основания был только один ответ, на 2-й ступени берём нечётные показатели
+  while (next === task || (level === 1 && next[1] % 2 === 0));
+  task = next;
+  own = false;
+  draw();
+}
+
+// рисует пример task, спрятано то, что задано в level
+function draw() {
+  solved = false;
+  $('own').hidden = true;
+  $('form').hidden = false;
+  const [b, e] = task, value = b ** e;
+  const box = '<input id="answer" type="number" inputmode="numeric" aria-label="your answer">';
+  // при наведении (или касании) на часть примера всплывает её название
+  const part = (name, inside) => `<span class="part" data-name="${name}" tabindex="0">${inside}</span>`;
+  const base = part('base', level === 1 ? box : b);
+  const exponent = part('exponent', level >= 2 ? box : e);
+  const result = part('power', level === 0 ? box : value);
+  $('task').innerHTML = level === 3
+    ? `log<sub>${base}</sub> ${result} = ${exponent}`
+    : `${base}<sup>${exponent}</sup> = ${result}`;
+  // при чётном показателе ответов два, поэтому уточняем
+  $('feedback').innerHTML = own && level === 1 && e % 2 === 0 ? 'The base here is a positive number.' : '';
+  $('explain').innerHTML = '';
+  $('check').hidden = false;
+  $('next').hidden = true;
+  show();
+}
+
+function show() {
+  document.querySelectorAll('[data-level]').forEach((button, i) => {
+    button.classList.toggle('active', !own && i === level);
+  });
+  $('openOwn').hidden = !done.every(count => count >= NEED);
+  $('stars').hidden = own;
+  $('stars').textContent = '★'.repeat(Math.min(done[level], NEED)) + '☆'.repeat(Math.max(NEED - done[level], 0));
+}
+
+$('form').onsubmit = event => {
+  event.preventDefault();
+  const input = $('answer');
+  if (solved || input.value === '') return;
+  const guess = Number(input.value);
+  const [b, e] = task, value = b ** e;
+  const kind = Math.min(level, 2);      // 0 степень, 1 основание, 2 показатель
+  const right = guess === [value, b, e][kind];
+
+  if (!right) {
+    // показываем, что получилось у ребёнка, но не правильный ответ
+    let message = 'Not yet. Try again!';
+    const gb = kind === 1 ? guess : b, ge = kind === 2 ? guess : e;
+    if (kind > 0 && Number.isInteger(guess) && guess > 0 && guess <= (kind === 1 ? 20 : 12)) {
+      message = `${times(gb, ge)} = ${gb ** ge}<br>We need ${value}. Try again!`;
+    }
+    $('feedback').innerHTML = message;
+    input.select();
+    return;
+  }
+
+  solved = true;
+  if (!own) done[level]++;
+  input.classList.add('ok');
+  input.readOnly = true;
+  $('feedback').innerHTML = `Well done! ${times(b, e)} = ${value}`;
+  $('check').hidden = true;
+  $('next').hidden = false;
+  $('next').textContent = own ? 'Make another one' : done[level] >= NEED && level < 2 ? 'Next step →' : 'Next →';
+  $('next').focus();
+  show();
+  explain();
+};
+
+// объяснение под примером: на каждой ступени своё
+function explain() {
+  const [b, e] = task, value = b ** e;
+  const power = `${b}<sup>${e}</sup>`;
+  const root = `${e === 2 ? '' : `<span class="idx">${e}</span>`}√<span class="root">${value}</span>`;
+  const text = [
+    `<strong>What is a power?</strong>
+     <div class="big">${power} = ${times(b, e)}</div>
+     <p><b>${b} to the power of ${e}</b> means: the base ${b} is multiplied by itself, ${e} copies of ${b} in all.</p>
+     <p><b>${b}</b> is the <b>base</b>, <b>${e}</b> is the <b>exponent</b>.</p>`,
+    `<strong>What is a root?</strong>
+     <div class="big">${root} = ${b}</div>
+     <p>A <b>root</b> helps us find the <b>base</b>.</p>
+     <p>Which number to the power of ${e} gives ${value}? It is ${b}, because ${power} = ${value}.</p>`,
+    `<strong>What is a logarithm?</strong>
+     <div class="big">log<sub>${b}</sub> ${value} = ${e}</div>
+     <p>A <b>logarithm</b> is the <b>exponent</b> to which the base must be raised to get the number.</p>
+     <p>The base ${b} must be raised to the power of ${e} to get ${value}: ${power} = ${value}.</p>`
+  ][Math.min(level, 2)];
+  $('explain').innerHTML = `<div class="explain">${text}</div>`;
+}
+
+function openOwn() {
+  own = true;
+  $('own').reset();
+  $('ownNote').textContent = '';
+  $('own').hidden = false;
+  $('form').hidden = true;
+  $('feedback').innerHTML = '';
+  $('explain').innerHTML = '';
+  show();
+  $('ownBase').focus();
+}
+$('openOwn').onclick = openOwn;
+
+$('own').onsubmit = event => {
+  event.preventDefault();
+  const b = Number($('ownBase').value), e = Number($('ownExp').value);
+  if (!Number.isInteger(b) || !Number.isInteger(e) || b ** e > 100000) {
+    $('ownNote').textContent = 'Choose whole numbers. The power must not be bigger than 100000.';
+    return;
+  }
+  // автор задачки сначала сам считает степень
+  if (Number($('ownPower').value) !== b ** e) {
+    $('ownNote').textContent = `Check your power: ${times(b, e)} = ?`;
+    return;
+  }
+  task = [b, e];
+  level = Number(event.submitter.value);
+  draw();
+};
+
+$('next').onclick = () => {
+  if (own) { openOwn(); return; }
+  if (done[level] >= NEED && level < 2 && $('next').textContent === 'Next step →') level++;
+  newTask();
+  $('answer').focus();
+};
+
+document.querySelectorAll('[data-level]').forEach(button => button.onclick = () => {
+  level = Number(button.dataset.level);
+  newTask();
+});
+
+newTask();
+</script>
+</body>
+</html>

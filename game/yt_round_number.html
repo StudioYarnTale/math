@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rounding Numbers — YT Maths Playground © OliSoft 2026</title>
+<meta name="author" content="OliSoft">
+<link rel="icon" type="image/png" href="images/ytmath_icon.png">
+<style>
+  body { display:flex; flex-direction:column; align-items:center; margin:0; padding:20px; background:#f9fdfd;
+         color:#3f6f6d; text-align:center; font-family:"Comic Sans MS",Cambria,Arial,sans-serif; }
+  .main-title { display:flex; align-items:center; justify-content:center; gap:8px; margin:10px;
+                font-size:32px; font-weight:bold; color:#78AFAC; }
+  .main-title img { width:90px; }
+  .menu { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; max-width:900px; }
+  .menu a { padding:5px 15px; background:#e6f3f2; border:1px solid #78AFAC; border-radius:22px;
+            text-decoration:none; color:#338877; }
+  main { width:100%; max-width:900px; margin-top:14px; background:#fff; border:1px solid #78AFAC; border-radius:25px;
+         padding:24px 16px; box-sizing:border-box; box-shadow:0 10px 30px rgba(120,175,172,.15); }
+  h2 { margin:0 0 14px; color:#5a8d8a; }
+  button, input { font:inherit; }
+  .btn { padding:8px 18px; margin:4px; background:#e6f3f2; border:1px solid #78AFAC; border-radius:20px; color:#338877; font-weight:bold; cursor:pointer; }
+  .btn.active { background:#3f8d86; color:#fff; }
+  .btn:disabled { opacity:.45; cursor:default; }
+  .define { max-width:640px; margin:0 auto 14px; padding:10px 16px; background:#fdfbe8; border:2px solid #78AFAC; border-radius:18px; line-height:1.5; }
+  .define p { margin:6px 0; }
+  .group { margin:6px 0; }
+  .question { font-size:20px; margin:18px 0 4px; }
+  .task { font-size:clamp(30px,8vw,56px); color:#00b9cc; margin:6px 0 10px; }
+  .task mark { background:#ffe2a8; color:#b35c00; border-radius:8px; }
+  .task u { text-decoration-thickness:4px; text-underline-offset:8px; }
+  .task input { width:5em; font-size:.8em; color:#00808c; text-align:center; border:3px solid #00c4d6; border-radius:14px; }
+  .task input:disabled { background:#f0f3f3; border-color:#b5d3d2; }
+  .why { max-width:620px; margin:10px auto; border:3px solid #f0a53a; border-radius:20px; padding:10px 14px; font-size:18px; line-height:1.5; }
+  .why:empty { display:none; }
+  svg { display:block; width:100%; height:auto; margin-top:8px; }
+  svg text { fill:#3f6f6d; font-size:15px; text-anchor:middle; }
+  svg .end { font-weight:bold; font-size:19px; }
+  svg .point { fill:#b35c00; font-weight:bold; font-size:19px; }
+  .question b { display:inline-block; padding:0 12px; background:#f8e3f1; color:#a3207a; border-radius:14px; font-size:1.2em; }
+  svg .hit { fill:transparent; cursor:pointer; outline:none; }
+  svg .hit:hover, svg .hit:focus-visible { fill:rgba(0,196,214,.3); }
+  svg .answer.good { fill:#2e9e4f; }
+  svg text.answer.good { fill:#2e9e4f; }
+  svg .answer.bad { fill:#d9303a; }
+  svg text.answer.bad { fill:#d9303a; }
+  [hidden] { display:none !important; }
+  footer { margin:14px 0; font-size:12px; color:#78AFAC; font-style:italic; font-family:Cambria,serif; }
+  @media (max-width:600px) { svg .small { display:none; } svg text { font-size:24px; } svg .end, svg .point { font-size:28px; } }
+</style>
+</head>
+<body>
+<div class="main-title">
+  <img src="images/ytmath_logo.png" alt="YarnTale Logo" onerror="this.style.display='none'">
+  Studio YarnTale - The School of Mathematics
+</div>
+<nav class="menu">
+  <a href="https://studioyarntale.github.io/math/home/about_en.html">🏡 About Me</a>
+  <a href="https://studioyarntale.github.io/math/home/insight_en.html">🎓 Maths Insight</a>
+  <a href="https://studioyarntale.github.io/math/home/playground_en.html">🧮 Maths Playground</a>
+  <a href="https://studioyarntale.github.io/math/home/mathmap_en.html">📚 Maths Map</a>
+  <a href="https://studioyarntale.github.io/yt/">🔑 Studio YT</a>
+  <a href="https://studioyarntale.github.io/math/home/contact_en.html">✉️ Contact Us</a>
+</nav>
+
+<main>
+  <h2>Rounding numbers</h2>
+  <div class="define">
+    <p><b>To round a number</b> means to replace it with a nearby number that is simpler.</p>
+    <p><b>Why?</b> A simple number is easier to remember and to count with. If a toy costs £19.90, we say “about £20”.</p>
+    <p><b>Rule:</b> look at the next digit only. <b>0, 1, 2, 3, 4</b>: the digit stays the same. <b>5, 6, 7, 8, 9</b>: add 1.</p>
+  </div>
+
+  <div class="group">Whole numbers:
+    <button class="btn" data-place="1">tens</button><button class="btn" data-place="2">hundreds</button><button class="btn" data-place="3">thousands</button>
+  </div>
+  <div class="group">Decimals:
+    <button class="btn" data-place="0">units</button><button class="btn" data-place="-1">tenths</button><button class="btn" data-place="-2">hundredths</button><button class="btn" data-place="-3">thousandths</button>
+  </div>
+  <div class="group"><button class="btn" id="try">✏️ Try it yourself</button></div>
+
+  <div class="question" id="question"></div>
+  <form id="form" autocomplete="off">
+    <div class="task" id="task"></div>
+    <button class="btn" type="submit" id="check">Check</button>
+    <button class="btn" type="button" id="next">Next example →</button>
+  </form>
+  <div class="why" id="why" aria-live="polite"></div>
+  <div id="line"></div>
+</main>
+<footer>2026 © OliSoft | Studio YarnTale — The School of Mathematics - All rights reserved.</footer>
+
+<script>
+// разряд: 1 = десятки, 0 = единицы, -1 = десятые ...
+const NAMES = { 3:'thousand', 2:'hundred', 1:'ten', 0:'unit', '-1':'tenth', '-2':'hundredth', '-3':'thousandth' };
+const EXAMPLES = {
+  1: ['232','239','34565'],          2: ['232','651','34565'],     3: ['2300','6500','34565'],
+  0: ['7.3','7.8','123.874631'],  '-1': ['2.449','9.96','123.874631'],
+  '-2': ['3.142','5.678','123.874631'],  '-3': ['2.7182','0.4625','123.874631']
+};
+// задания для самостоятельной работы: [число, разряд]
+const PRACTICE = [['4567',1],['398',1],['4567',2],['398',2],['4567',3],['8.5',0],['5.449',-1],['9.98',-1],['3.14159',-2],['0.6666',-3]];
+
+const S = 1000000;                    // считаем в миллионных долях, чтобы не было ошибок с дробями
+const $ = id => document.getElementById(id);
+let place = 1, index = 0, practice = false, solved = false;
+
+function current() {
+  const [text, p] = practice ? PRACTICE[index] : [EXAMPLES[place][index], place];
+  const n = Math.round(Number(text) * S), step = Math.round(10 ** p * S);
+  const low = Math.floor(n / step) * step;
+  return { text, p, n, step, low, high: low + step, result: n - low >= step / 2 ? low + step : low };
+}
+
+const show = (value, decimals) => (value / S).toFixed(Math.max(decimals, 0));
+
+// подсвечивает разряд округления (черта) и следующую цифру (цвет)
+function highlight(text, p) {
+  const dot = text.includes('.') ? text.indexOf('.') : text.length;
+  const at = k => k >= 0 ? dot - 1 - k : dot - k;
+  return [...text].map((c, i) => i === at(p) ? `<u>${c}</u>` : i === at(p - 1) ? `<mark>${c}</mark>` : c).join('');
+}
+
+// кусочек числовой прямой между двумя круглыми соседями
+function numberLine(q) {
+  const x = i => 60 + i * 68, own = q.text.split('.')[1]?.length || 0;
+  let svg = '<svg viewBox="0 0 800 150" role="group" aria-label="number line"><path d="M20 65H780" stroke="#3f6f6d" stroke-width="3"/>';
+  for (let i = 0; i <= 10; i++) {
+    const end = i === 0 || i === 10, value = q.low + q.step * i / 10;
+    svg += `<path d="M${x(i)} ${end ? 45 : 55}V${end ? 85 : 75}" stroke="${i === 5 ? '#f0a53a' : '#3f6f6d'}" stroke-width="${end || i === 5 ? 4 : 2}"/>`;
+    const label = show(value, end ? -q.p : 1 - q.p);
+    svg += `<text x="${x(i)}" y="108" class="${end ? 'end' : i === 5 ? '' : 'small'}">${label}</text>`;
+  }
+  const px = 60 + 680 * (q.n - q.low) / q.step;
+  svg += `<circle cx="${px}" cy="65" r="9" fill="#b35c00"/><text class="point" x="${Math.min(Math.max(px, 70), 730)}" y="30">${show(q.n, own)}</text><g id="mark"></g>`;
+  if (practice) {
+    for (let i = 0; i <= 10; i++) {
+      const value = q.low + q.step * i / 10;
+      svg += `<circle class="hit" cx="${x(i)}" cy="65" r="30" data-value="${value}" tabindex="0" role="button" aria-label="${show(value, 1 - q.p)}"/>`;
+    }
+  }
+  return svg + '</svg>';
+}
+
+function explanation(q) {
+  const digit = Math.floor(q.n / (q.step / 10)) % 10, up = digit >= 5;
+  const answer = show(q.result, -q.p);
+  return `The neighbours are <b>${show(q.low, -q.p)}</b> and <b>${show(q.high, -q.p)}</b>.<br>
+    The next digit is <b>${digit}</b>. ${up ? 'It is 5 or more, so we add 1 to the ' : 'It is less than 5, so we keep the '}${NAMES[q.p]}s digit.<br>
+    ${up && Math.floor(q.n / q.step) % 10 === 9 ? '9 + 1 = 10, so we write 0 and carry 1 to the next place.<br>' : ''}
+    ${q.p > 0 ? 'All the digits to the right become 0.<br>' : 'We drop all the digits to the right of it.<br>'}
+    ${q.n - q.low === q.step / 2 ? 'The point is exactly in the middle. We agreed to go up.<br>' : `The point is closer to <b>${answer}</b>.<br>`}
+    <b>${q.text} ≈ ${answer}</b>`;
+}
+
+function render() {
+  const q = current();
+  solved = false;
+  document.querySelectorAll('[data-place]').forEach(b => b.classList.toggle('active', !practice && Number(b.dataset.place) === place));
+  $('try').classList.toggle('active', practice);
+  $('question').innerHTML = `Round ${q.text} to the nearest <b>${NAMES[q.p]}</b>.`;
+  $('line').innerHTML = numberLine(q);
+  $('check').hidden = !practice;
+  $('check').disabled = true;
+  $('next').textContent = practice ? 'Next task →' : 'Next example →';
+  if (practice) {
+    $('task').innerHTML = `${q.text} ≈ <input id="answer" inputmode="decimal" aria-label="your answer">`;
+    $('why').innerHTML = 'Write your answer in the box, or click it on the number line.';
+    $('check').disabled = false;
+    $('answer').focus({ preventScroll: true });
+    document.querySelectorAll('.hit').forEach(dot => {
+      const choose = () => {
+        const value = Number(dot.dataset.value);
+        if (solved) return;
+        $('answer').value = show(value, value === current().result ? -current().p : 1 - current().p);
+        answer(value, $('answer').value);
+      };
+      dot.onclick = choose;
+      dot.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(); } };
+    });
+  } else {
+    $('task').innerHTML = `${highlight(q.text, q.p)} ≈ ${show(q.result, -q.p)}`;
+    $('why').innerHTML = explanation(q);
+  }
+}
+
+// ставит на ось точку ответа: зелёную, если верно, красную, если нет
+function mark(q, value, text, right) {
+  const exact = 60 + 680 * (value - q.low) / q.step;
+  const px = Math.min(Math.max(exact, 25), 775);      // число вне отрезка показываем у края
+  $('line').querySelector('#mark').innerHTML =
+    `<circle class="answer ${right ? 'good' : 'bad'}" cx="${px}" cy="65" r="13"/>
+     <text class="answer point ${right ? 'good' : 'bad'}" x="${Math.min(Math.max(px, 80), 720)}" y="140">${right ? '✓' : '✗'} ${text}</text>`;
+}
+
+function answer(value, typed) {
+  const q = current(), right = value === q.result;
+  mark(q, value, typed, right);
+  if (!right) {
+    $('why').innerHTML = 'Not yet. Try again!';
+    return;
+  }
+  solved = true;
+  $('answer').disabled = $('check').disabled = true;
+  const full = show(q.result, -q.p);
+  const zero = (typed.split('.')[1]?.length || 0) < -q.p ? `<br>Write it as <b>${full}</b>: the zero shows how exactly we rounded.` : '';
+  $('why').innerHTML = `Well done!${zero}<br>${explanation(q)}`;
+}
+
+$('form').onsubmit = event => {
+  event.preventDefault();
+  if (!practice || solved) return;
+  const typed = $('answer').value.replace(/\s/g, '').replace(',', '.');
+  const value = Math.round(Number(typed) * S);
+  if (typed === '' || Number.isNaN(value)) {
+    $('why').innerHTML = 'Write a number, please.';
+    return;
+  }
+  // в подпись попадает только само число, а не произвольный текст
+  answer(value, String(Number(typed)) === typed ? typed : show(value, typed.split('.')[1]?.length || 0));
+};
+
+$('next').onclick = () => {
+  index = (index + 1) % (practice ? PRACTICE.length : EXAMPLES[place].length);
+  render();
+};
+document.querySelectorAll('[data-place]').forEach(b => b.onclick = () => {
+  practice = false; place = Number(b.dataset.place); index = 0; render();
+});
+$('try').onclick = () => { practice = true; index = 0; render(); };
+
+render();
+</script>
+</body>
+</html>
