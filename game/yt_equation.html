@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Equations: Boxes, Emoji &amp; x, y — YT Maths Playground © OliSoft 2026</title>
+<meta name="author" content="OliSoft">
+<meta name="description" content="A gentle, step-by-step transition to solving equations: start with empty boxes, move to emoji, and meet x and y naturally.">
+<link rel="icon" type="image/png" href="images/ytmath_icon.png">
+<style>
+  /* ===== general layout ===== */
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    background: #f9fdfd;
+    color: #3f6f6d;
+    text-align: center;
+    font-family: "Comic Sans MS", Cambria, Arial, sans-serif, cursive;
+    box-sizing: border-box;
+  }
+
+  /* ===== HEADER ===== */
+  .main-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 34px;
+    font-weight: bold;
+    color: #78AFAC;
+    margin: 10px;
+    text-align: center;
+  }
+  .main-title img {
+    width: 90px;
+    margin: 0;
+    margin-top: -10px;
+  }
+
+  /* ===== TOP HORIZONTAL MENU (from yt_plus_minus.html) ===== */
+  .link-grouph {
+    display: flex;
+    max-width: 900px;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+  }
+
+  .link-buttonh {
+    display: inline-block;
+    width: auto;
+    padding: 5px 15px;
+    background: #e6f3f2;
+    border: 1px solid #78AFAC;
+    border-radius: 22px;
+    text-decoration: none;
+    font-size: 16px;
+    color: #338877;
+    transition: all 0.2s ease;
+  }
+
+  .link-buttonh:hover {
+    background: #d4ecea;
+    border-color: #5a8d8a;
+    transform: translateY(-2px);
+    color: #006633;
+  }
+
+  /* ===== MAIN CARD (from yt_power_log_2.html) ===== */
+  main {
+    width: 100%;
+    max-width: 900px;
+    margin-top: 14px;
+    background: #fff;
+    border: 1px solid #78AFAC;
+    border-radius: 25px;
+    padding: 24px 18px 28px;
+    box-sizing: border-box;
+    box-shadow: 0 10px 30px rgba(120, 175, 172, 0.15);
+  }
+
+  h2 {
+    margin: 0 0 8px;
+    color: #5a8d8a;
+    font-size: 26px;
+  }
+
+  .subtitle {
+    margin: 0 0 14px;
+    font-size: 15px;
+    color: #6da8a4;
+  }
+
+  button, input {
+    font: inherit;
+  }
+
+  .btn {
+    padding: 8px 16px;
+    margin: 4px;
+    background: #e6f3f2;
+    border: 1px solid #78AFAC;
+    border-radius: 20px;
+    color: #338877;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+
+  .btn:hover:not(:disabled) {
+    background: #d4ecea;
+    border-color: #5a8d8a;
+    color: #006633;
+    transform: translateY(-1px);
+  }
+
+  .btn.active {
+    background: #3f8d86;
+    border-color: #3f8d86;
+    color: #fff;
+  }
+
+  .btn.step-btn {
+    background: #fdfbe8;
+    border-color: #d4b982;
+    color: #5c4e36;
+  }
+
+  .btn.step-btn.active {
+    background: #f0a53a;
+    border-color: #d48a20;
+    color: #fff;
+  }
+
+  .btn.ghost {
+    background: #ffffff;
+    border-style: dashed;
+    font-size: 14px;
+    padding: 6px 14px;
+  }
+
+  .selector-panel {
+    background: #f4fbfa;
+    border: 1px solid #d4ecea;
+    border-radius: 18px;
+    padding: 10px 12px;
+    margin: 0 auto 14px;
+    max-width: 820px;
+  }
+
+  .selector-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    margin: 4px 0;
+  }
+
+  .row-label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #5a8d8a;
+    margin-right: 4px;
+  }
+
+  .bridge-note {
+    display: inline-block;
+    margin: 4px auto 12px;
+    padding: 6px 16px;
+    background: #fdfbe8;
+    border: 2px solid #78AFAC;
+    border-radius: 16px;
+    font-size: 16px;
+    color: #3f6f6d;
+  }
+
+  /* ===== TASK DISPLAY ===== */
+  .task-box {
+    margin: 14px auto 10px;
+    padding: 18px 14px;
+    min-height: 96px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .eq-line {
+    font-size: clamp(32px, 7.5vw, 56px);
+    color: #00b9cc;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+
+  .eq-line.multi {
+    font-size: clamp(26px, 6vw, 44px);
+    margin: 2px 0;
+  }
+
+  .eq-line sup, .eq-line sub {
+    font-size: 0.45em;
+    line-height: 0;
+  }
+
+  .eq-line sup input {
+    font-size: 1em;
+    width: 2.2ch;
+    min-width: 2.2ch;
+    max-width: 4.6ch;
+    height: 1.22em;
+    vertical-align: middle;
+  }
+
+  .sym {
+    display: inline-block;
+    min-width: 0.9em;
+    color: #e06d2b;
+    font-style: normal;
+    font-weight: bold;
+  }
+
+  .sym.letter {
+    font-family: Georgia, Cambria, serif;
+    font-style: italic;
+    color: #d94f70;
+  }
+
+  .blank-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.3ch;
+    min-width: 2.3ch;
+    max-width: 6.8ch;
+    height: 1.18em;
+    padding: 0 5px;
+    margin: 0 3px;
+    font-size: 0.86em;
+    color: #00b9cc;
+    background: #ffffff;
+    border: 3px solid #00c4d6;
+    border-radius: 12px;
+    vertical-align: middle;
+    box-sizing: border-box;
+    text-align: center;
+    outline: none;
+    -moz-appearance: textfield;
+    transition: width 0.12s ease;
+  }
+
+  .blank-box.var-a {
+    border-color: #00c4d6;
+    background: #f0fdff;
+  }
+
+  .blank-box.var-b {
+    border-color: #f0a53a;
+    background: #fffaf0;
+    border-radius: 50%;
+    min-width: 1.35em;
+  }
+
+  .blank-box.ok, .ans-field input.ok {
+    background: #d7f5dc !important;
+    border-color: #52b765 !important;
+    color: #1b6b2b !important;
+  }
+
+  .blank-box.wrong, .ans-field input.wrong {
+    background: #ffe5e5 !important;
+    border-color: #e05252 !important;
+    color: #a61c1c !important;
+  }
+
+  input::-webkit-inner-spin-button,
+  input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  /* Answer row for Emoji / x, y modes */
+  .answers-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    margin: 6px 0 14px;
+  }
+
+  .ans-field {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    background: #f4fbfa;
+    border: 2px solid #b9deda;
+    border-radius: 18px;
+    font-size: 28px;
+    color: #3f6f6d;
+  }
+
+  .ans-field input {
+    width: 2.3em;
+    height: 1.35em;
+    font-size: 26px;
+    text-align: center;
+    color: #00808c;
+    background: #ffffff;
+    border: 3px solid #00c4d6;
+    border-radius: 12px;
+    outline: none;
+    -moz-appearance: textfield;
+  }
+
+  .actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+  }
+
+  #feedback {
+    min-height: 44px;
+    margin-top: 12px;
+    font-size: 19px;
+    color: #3f6f6d;
+  }
+
+  #feedback.ok {
+    color: #1b6b2b;
+    font-weight: bold;
+  }
+
+  #feedback.bad {
+    color: #b54516;
+  }
+
+  .stars {
+    font-size: 26px;
+    color: #f0a53a;
+    min-height: 34px;
+    margin-top: 4px;
+  }
+
+  .explain {
+    margin: 16px auto 0;
+    max-width: 640px;
+    border: 3px solid #f0a53a;
+    border-radius: 22px;
+    padding: 14px 18px;
+    font-size: 17px;
+    background: #fffdf5;
+    line-height: 1.5;
+  }
+
+  .explain .big {
+    font-size: 28px;
+    color: #00b9cc;
+    margin: 8px 0;
+  }
+
+  .peek-box {
+    margin: 10px auto 0;
+    display: inline-block;
+    padding: 8px 16px;
+    background: #eef7f6;
+    border: 2px dashed #78AFAC;
+    border-radius: 16px;
+    font-size: 19px;
+    color: #336663;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  footer {
+    margin: 14px 0 10px;
+    font-size: 12px;
+    color: #78AFAC;
+    font-style: italic;
+    font-family: Cambria, serif;
+  }
+
+  @media (max-width: 600px) {
+    .main-title { font-size: 26px; }
+    .main-title img { width: 68px; }
+    main { padding: 18px 12px; }
+    .eq-line { white-space: normal; }
+    .ans-field { font-size: 22px; }
+    .ans-field input { font-size: 22px; width: 2.1em; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<div class="main-title">
+  <img src="images/ytmath_logo.png" alt="YarnTale Logo" onerror="this.style.display='none'">
+  Studio YarnTale - The School of Mathematics
+</div>
+
+<!-- ===== TOP HORIZONTAL MENU (from yt_plus_minus.html) ===== -->
+<div class="link-grouph">
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math/home/main_en.html" target="_blank">🏡 YarnTale</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math/home/playground_en.html" target="_blank">Maths Playground</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math/home/insight_en.html" target="_blank">🎓 Maths Insight</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math/home/children_en.html" target="_blank">🧮 Maths Lab</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math/storytime/" target="_blank">📖 Story Time</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math/home/mathmap_en.html" target="_blank">Maths Map</a>
+</div>
+
+<main>
+  <h2>Equations: from Boxes to <i>x</i> and <i>y</i></h2>
+  <p class="subtitle">Start with an empty box, give it a friendly picture, and then meet <i>x</i> and <i>y</i>.</p>
+
+  <!-- Two-dimensional selector: Topic x Representation -->
+  <div class="selector-panel">
+    <div class="selector-row" id="topicRow">
+      <span class="row-label">Topic:</span>
+      <button class="btn" type="button" data-topic="linear">1. Linear</button>
+      <button class="btn" type="button" data-topic="systems">2. Systems</button>
+      <button class="btn" type="button" data-topic="quadratic">3. Quadratic</button>
+      <button class="btn" type="button" data-topic="exp_log">4. Powers &amp; Logs</button>
+    </div>
+    <div class="selector-row" id="modeRow">
+      <span class="row-label">Unknown as:</span>
+      <button class="btn step-btn" type="button" data-mode="box">Step 1: □ Boxes</button>
+      <button class="btn step-btn" type="button" data-mode="emoji">Step 2: 🍄 Emoji</button>
+      <button class="btn step-btn" type="button" data-mode="xy">Step 3: x, y Letters</button>
+    </div>
+  </div>
+
+  <div class="bridge-note" id="bridgeNote"></div>
+
+  <form id="form" autocomplete="off">
+    <div class="task-box" id="taskBox"></div>
+    <div class="answers-row" id="answersRow" hidden></div>
+
+    <div class="actions-row">
+      <button class="btn" type="submit" id="checkBtn">Check</button>
+      <button class="btn ghost" type="button" id="peekBtn" hidden>👀 Peek with emoji</button>
+      <button class="btn" type="button" id="nextBtn" hidden>Next →</button>
+    </div>
+  </form>
+
+  <div id="peekBox" class="peek-box" hidden></div>
+  <div id="feedback" aria-live="polite"></div>
+  <div class="stars" id="stars"></div>
+  <div id="explain"></div>
+</main>
+
+<footer>2026 © OliSoft | Studio YarnTale — The School of Mathematics - All rights reserved.</footer>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+
+  const NEED = 3; // stars per topic + mode
+  const MODES = ['box', 'emoji', 'xy'];
+
+  const EMOJI_SETS = [
+    ['🍄', '🌵'],
+    ['☘️', '🦋'],
+    ['🌸', '🍄'],
+    ['🍎', '🍋'],
+    ['🍒', '🍌']
+  ];
+
+  const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+  const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+  const fmtSign = n => (n < 0 ? `− ${Math.abs(n)}` : `+ ${n}`);
+
+  function genLinear() {
+    const x = randInt(-20, 20);
+    const kind = randInt(0, 3);
+    const em = [pick(['🍄', '🌵', '☘️', '🦋', '🌸'])];
+    if (kind === 0) {
+      const b = randInt(-20, 20);
+      const c = x + b;
+      return {
+        eq: v => `${v[0]} ${fmtSign(b)} = ${c}`,
+        ans: [x],
+        emoji: em,
+        vars: ['x'],
+        hint: `Opposite operation: ${c} ${b >= 0 ? '−' : '+'} ${Math.abs(b)} = ${x}.`
+      };
+    }
+    if (kind === 1) {
+      const a = randInt(-20, 20);
+      const c = a - x;
+      return {
+        eq: v => `${a} − ${v[0]} = ${c}`,
+        ans: [x],
+        emoji: em,
+        vars: ['x'],
+        hint: `Subtract the result from the start: ${a} − ${c} = ${x}.`
+      };
+    }
+    if (kind === 2) {
+      let a = randInt(-6, 6);
+      if (a === 0) a = 2;
+      const c = a * x;
+      return {
+        eq: v => `${a} × ${v[0]} = ${c}`,
+        ans: [x],
+        emoji: em,
+        vars: ['x'],
+        hint: `Divide both sides by ${a}: ${c} ÷ ${a} = ${x}.`
+      };
+    }
+    const a = randInt(2, 5);
+    const b = randInt(-10, 10);
+    const c = a * x + b;
+    return {
+      eq: v => `${a} × ${v[0]} ${fmtSign(b)} = ${c}`,
+      ans: [x],
+      emoji: em,
+      vars: ['x'],
+      hint: `Undo ${fmtSign(b)} first, then divide by ${a}: unknown = ${x}.`
+    };
+  }
+
+  function genSystem() {
+    const x = randInt(-10, 10);
+    const y = randInt(-10, 10);
+    const em = pick(EMOJI_SETS);
+    const s1 = x + y;
+    const d1 = x - y;
+    return {
+      eqs: v => [`${v[0]} + ${v[1]} = ${s1}`, `${v[0]} − ${v[1]} = ${d1}`],
+      ans: [x, y],
+      emoji: em,
+      vars: ['x', 'y'],
+      hint: `Add both lines to find the first (${x}), then use either line to find the second (${y}).`
+    };
+  }
+
+  function genQuadratic() {
+    const r = randInt(1, 10);
+    const em = [pick(['🍄', '🌵', '☘️', '🦋', '🌸'])];
+    const kind = randInt(0, 2);
+    if (kind === 0) {
+      return {
+        eq: v => `${v[0]}² = ${r * r}`,
+        ans: [r],
+        note: 'Find the positive number.',
+        emoji: em,
+        vars: ['x'],
+        hint: `${r} × ${r} = ${r * r}. (And (−${r})² = ${r * r} too!)`
+      };
+    }
+    if (kind === 1) {
+      return {
+        eq: v => `${v[0]}² − ${r * r} = 0`,
+        ans: [r],
+        note: 'Find the positive number.',
+        emoji: em,
+        vars: ['x'],
+        hint: `Move ${r * r} to the right: unknown² = ${r * r}, so positive root is ${r}.`
+      };
+    }
+    const shift = randInt(1, 10);
+    return {
+      eq: v => `${v[0]}² + ${shift} = ${r * r + shift}`,
+      ans: [r],
+      note: 'Find the positive number.',
+      emoji: em,
+      vars: ['x'],
+      hint: `Subtract ${shift}: unknown² = ${r * r}, so positive root is ${r}.`
+    };
+  }
+
+  function genExpLog() {
+    const em = [pick(['🍄', '🌵', '☘️', '🦋', '🌸'])];
+    let base, exp, val;
+    do {
+      base = randInt(2, 10); // base 1 excluded so answers stay unique and log is defined
+      exp = randInt(0, 8);
+      val = base ** exp;
+    } while (val > 300);
+
+    const modePick = randInt(0, 2);
+    if (modePick === 0) {
+      return {
+        eq: v => `${base}<sup>${v[0]}</sup> = ${val}`,
+        ans: [exp],
+        emoji: em,
+        vars: ['x'],
+        hint: `${base} to the power of ${exp} equals ${val}.`
+      };
+    }
+    if (modePick === 1) {
+      return {
+        eq: v => `log<sub>${base}</sub> ${val} = ${v[0]}`,
+        ans: [exp],
+        emoji: em,
+        vars: ['x'],
+        hint: `Ask: how many times do we multiply ${base} to get ${val}? Answer: ${exp}.`
+      };
+    }
+    const oddExp = exp === 0 ? 1 : (exp % 2 === 0 ? exp + 1 : exp);
+    const b2 = randInt(2, 10);
+    const v2 = b2 ** oddExp;
+    if (v2 <= 300) {
+      return {
+        eq: v => `${v[0]}<sup>${oddExp}</sup> = ${v2}`,
+        ans: [b2],
+        note: 'Find the positive base.',
+        emoji: em,
+        vars: ['x'],
+        hint: `${b2}<sup>${oddExp}</sup> = ${v2}.`
+      };
+    }
+    return {
+      eq: v => `${base}<sup>${v[0]}</sup> = ${val}`,
+      ans: [exp],
+      emoji: em,
+      vars: ['x'],
+      hint: `${base}<sup>${exp}</sup> = ${val}.`
+    };
+  }
+
+  const GENERATORS = {
+    linear: genLinear,
+    systems: genSystem,
+    quadratic: genQuadratic,
+    exp_log: genExpLog
+  };
+
+  const progress = {
+    linear: { box: 0, emoji: 0, xy: 0 },
+    systems: { box: 0, emoji: 0, xy: 0 },
+    quadratic: { box: 0, emoji: 0, xy: 0 },
+    exp_log: { box: 0, emoji: 0, xy: 0 }
+  };
+
+  let topic = 'linear';
+  let mode = 'box';
+  let idx = 0;
+  let solved = false;
+  let peeking = false;
+  let activeProblem = null;
+
+  const current = () => activeProblem || (activeProblem = GENERATORS[topic]());
+
+  function symbolHtml(prob, i) {
+    if (mode === 'emoji') {
+      return `<span class="sym">${prob.emoji[i]}</span>`;
+    }
+    return `<span class="sym letter">${prob.vars[i]}</span>`;
+  }
+
+  function renderBridge() {
+    const map = {
+      box: 'Step 1: Type the missing number straight into the empty box □.',
+      emoji: 'Step 2: Now the number hides behind a picture. Write its value below.',
+      xy: 'Step 3: Same idea — just a short letter name (x or y) instead of a picture!'
+    };
+    $('bridgeNote').textContent = map[mode];
+  }
+
+  function renderTask() {
+    solved = false;
+    peeking = false;
+    $('peekBox').hidden = true;
+    $('feedback').textContent = '';
+    $('feedback').className = '';
+    $('explain').innerHTML = '';
+    $('checkBtn').hidden = false;
+    $('nextBtn').hidden = true;
+
+    const prob = current();
+    renderBridge();
+
+    document.querySelectorAll('[data-topic]').forEach(b => {
+      b.classList.toggle('active', b.dataset.topic === topic);
+    });
+    document.querySelectorAll('[data-mode]').forEach(b => {
+      b.classList.toggle('active', b.dataset.mode === mode);
+    });
+
+    $('peekBtn').hidden = mode !== 'xy';
+
+    const taskBox = $('taskBox');
+    const answersRow = $('answersRow');
+    taskBox.innerHTML = '';
+    answersRow.innerHTML = '';
+
+    if (mode === 'box') {
+      answersRow.hidden = true;
+      if (topic === 'systems') {
+        const lines = prob.eqs([
+          '<span class="blank-box var-a">□</span>',
+          '<span class="blank-box var-b">◯</span>'
+        ]);
+        lines.forEach(line => {
+          const div = document.createElement('div');
+          div.className = 'eq-line multi';
+          div.innerHTML = line;
+          taskBox.appendChild(div);
+        });
+        answersRow.hidden = false;
+        answersRow.innerHTML = `
+          <label class="ans-field"><span class="blank-box var-a" style="min-width:1.2em;height:1.1em;font-size:20px;">□</span> = <input type="number" inputmode="numeric" data-idx="0" aria-label="first number"></label>
+          <label class="ans-field"><span class="blank-box var-b" style="min-width:1.2em;height:1.1em;font-size:20px;">◯</span> = <input type="number" inputmode="numeric" data-idx="1" aria-label="second number"></label>
+        `;
+      } else {
+        const tokens = ['<input class="blank-box" type="number" inputmode="numeric" data-idx="0" aria-label="missing number">'];
+        const div = document.createElement('div');
+        div.className = 'eq-line';
+        div.innerHTML = prob.eq(tokens);
+        taskBox.appendChild(div);
+      }
+    } else {
+      answersRow.hidden = false;
+      const tokens = prob.ans.map((_, i) => symbolHtml(prob, i));
+      if (topic === 'systems') {
+        prob.eqs(tokens).forEach(line => {
+          const div = document.createElement('div');
+          div.className = 'eq-line multi';
+          div.innerHTML = line;
+          taskBox.appendChild(div);
+        });
+      } else {
+        const div = document.createElement('div');
+        div.className = 'eq-line';
+        div.innerHTML = prob.eq(tokens);
+        taskBox.appendChild(div);
+      }
+
+      prob.ans.forEach((_, i) => {
+        const label = document.createElement('label');
+        label.className = 'ans-field';
+        label.innerHTML = `${symbolHtml(prob, i)} = <input type="number" inputmode="numeric" data-idx="${i}" aria-label="answer ${i + 1}">`;
+        answersRow.appendChild(label);
+      });
+    }
+
+    if (prob.note) {
+      const note = document.createElement('div');
+      note.style.fontSize = '15px';
+      note.style.color = '#6da8a4';
+      note.textContent = prob.note;
+      taskBox.appendChild(note);
+    }
+
+    function syncBoxWidth(inp) {
+      if (!inp.classList.contains('blank-box')) return;
+      const len = inp.value.trim().length;
+      const ch = Math.min(6.8, Math.max(2.3, len + 1.3));
+      inp.style.width = `${ch}ch`;
+    }
+
+    $('form').querySelectorAll('input.blank-box').forEach(inp => {
+      syncBoxWidth(inp);
+      inp.addEventListener('input', () => syncBoxWidth(inp));
+    });
+
+    updateStars();
+    const firstInput = $('form').querySelector('input[data-idx="0"]');
+    if (firstInput) firstInput.focus({ preventScroll: true });
+  }
+
+  function updateStars() {
+    const done = progress[topic][mode];
+    $('stars').textContent = '★'.repeat(Math.min(done, NEED)) + '☆'.repeat(Math.max(NEED - done, 0));
+  }
+
+  function renderExplain(prob) {
+    const pairs = prob.ans.map((val, i) => {
+      if (mode === 'box') {
+        return topic === 'systems' ? `${i === 0 ? '□' : '◯'} = ${val}` : `□ = ${val}`;
+      }
+      const sym = mode === 'emoji' ? prob.emoji[i] : `<i>${prob.vars[i]}</i>`;
+      return `${sym} = ${val}`;
+    }).join(',  ');
+
+    $('explain').innerHTML = `
+      <div class="explain">
+        <strong>How to see it:</strong>
+        <div class="big">${pairs}</div>
+        <p>${prob.hint}</p>
+      </div>
+    `;
+  }
+
+  $('form').addEventListener('submit', e => {
+    e.preventDefault();
+    if (solved) return;
+    const prob = current();
+    const inputs = [...$('form').querySelectorAll('input[data-idx]')];
+    if (inputs.some(inp => inp.value.trim() === '')) {
+      $('feedback').textContent = 'Please fill in all boxes first!';
+      $('feedback').className = 'bad';
+      return;
+    }
+
+    let allOk = true;
+    inputs.forEach(inp => {
+      const i = Number(inp.dataset.idx);
+      const val = Number(inp.value);
+      const ok = val === prob.ans[i];
+      inp.classList.toggle('ok', ok);
+      inp.classList.toggle('wrong', !ok);
+      if (!ok) allOk = false;
+    });
+
+    if (!allOk) {
+      $('feedback').textContent = 'Not yet — check the red box and try again!';
+      $('feedback').className = 'bad';
+      return;
+    }
+
+    solved = true;
+    progress[topic][mode]++;
+    inputs.forEach(inp => { inp.readOnly = true; });
+    $('feedback').textContent = 'Well done! 🎉';
+    $('feedback').className = 'ok';
+    $('checkBtn').hidden = true;
+    $('nextBtn').hidden = false;
+
+    const done = progress[topic][mode];
+    const modeIndex = MODES.indexOf(mode);
+    if (done >= NEED && modeIndex < MODES.length - 1) {
+      $('nextBtn').textContent = `Try ${MODES[modeIndex + 1] === 'emoji' ? 'Emoji 🍄' : 'x, y Letters'} →`;
+    } else {
+      $('nextBtn').textContent = 'Next →';
+    }
+    $('nextBtn').focus();
+    updateStars();
+    renderExplain(prob);
+  });
+
+  $('peekBtn').addEventListener('click', () => {
+    const prob = current();
+    peeking = !peeking;
+    $('peekBox').hidden = !peeking;
+    if (peeking) {
+      const em = prob.emoji.map(e => `<span class="sym">${e}</span>`);
+      const preview = topic === 'systems' ? prob.eqs(em).join(' &nbsp;|&nbsp; ') : prob.eq(em);
+      $('peekBox').innerHTML = `Same task in emoji: <strong>${preview}</strong>`;
+    }
+  });
+
+  $('nextBtn').addEventListener('click', () => {
+    const done = progress[topic][mode];
+    const modeIndex = MODES.indexOf(mode);
+    if (done >= NEED && modeIndex < MODES.length - 1 && $('nextBtn').textContent.startsWith('Try ')) {
+      mode = MODES[modeIndex + 1];
+    }
+    idx++;
+    activeProblem = GENERATORS[topic]();
+    renderTask();
+  });
+
+  document.querySelectorAll('[data-topic]').forEach(b => {
+    b.addEventListener('click', () => {
+      topic = b.dataset.topic;
+      idx = 0;
+      activeProblem = GENERATORS[topic]();
+      renderTask();
+    });
+  });
+
+  document.querySelectorAll('[data-mode]').forEach(b => {
+    b.addEventListener('click', () => {
+      mode = b.dataset.mode;
+      renderTask();
+    });
+  });
+
+  renderTask();
+})();
+</script>
+</body>
+</html>
+'''
+
+with open('yt_equations_3.html', 'w', encoding='utf-8') as f:
+    f.write(html)
+
+print("Saved yt_equations_3.html, length:", len(html))
