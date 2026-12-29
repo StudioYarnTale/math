@@ -41,7 +41,7 @@ body {
 .game-title { color:#5a8d8a; font-size:32px; font-weight:bold; margin:0 0 4px; text-align:center; }
 .game-subtitle { color:#ed6938; font-size:17px; margin:0; text-align:center; }
 .dice-panel {
-    margin:0 0 10px; padding:7px 24px; /* top/bottom padding reduced by 5 px */
+    margin:0 0 10px; padding:7px 24px;
     display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:16px;
     background:#f5fbfa; border:1px solid #c7dede; border-radius:22px;
 }
@@ -61,11 +61,18 @@ body {
 .game-btn:disabled { opacity:.5; cursor:not-allowed; transform:none; }
 .dice-result { min-width:190px; margin:0; color:#5a8d8a; font-size:14px; text-align:center; }
 .game-layout {
-    width:100%; display:grid; grid-template-columns:minmax(135px,1fr) minmax(0,675px) minmax(135px,1fr);
-    align-items:center; gap:14px;
+    width:100%; display:grid; grid-template-columns:minmax(180px,1fr) minmax(0,675px) minmax(180px,1fr);
+    align-items:center; gap:16px;
+}
+.player-column {
+    display:flex; flex-direction:column; align-items:center; gap:14px; min-width:0;
+}
+.player-character {
+    width:100%; max-width:260px; height:auto; display:block; object-fit:contain;
+    user-select:none; pointer-events:none;
 }
 .player-panel {
-    min-width:0; padding:14px 10px; background:#f3faf9; border:1px solid #c7dede;
+    width:100%; min-width:0; padding:14px 10px; background:#f3faf9; border:1px solid #c7dede;
     border-radius:18px; text-align:center; transition:border-color .2s, box-shadow .2s;
 }
 .player-panel.active { border:2px solid #78AFAC; box-shadow:0 0 0 3px rgba(120,175,172,.13); }
@@ -110,10 +117,11 @@ body {
 .win-card img { width:150px; height:150px; object-fit:contain; }
 .win-card h2 { margin:6px 0; color:#5a8d8a; font-size:27px; }
 .win-card p { color:#47736f; margin:7px 0 16px; }
-@media(max-width:850px) {
+@media(max-width:950px) {
     .game-layout { grid-template-columns:1fr 1fr; }
     .maze-board { grid-column:1 / -1; grid-row:1; width:min(100%,675px); }
-    .player-panel { grid-row:2; }
+    .player-column { grid-row:2; gap:10px; }
+    .player-character { max-width:170px; }
 }
 @media(max-width:560px) {
     body { padding:8px; }
@@ -125,6 +133,7 @@ body {
     .dice-panel { padding:5px 10px; gap:9px; }
     .dice-image-button { width:70px; height:70px; }
     .game-layout { gap:7px; }
+    .player-character { max-width:120px; }
     .player-panel { padding:9px 5px; }
     .player-name { font-size:16px; }
     .player-stat { font-size:12px; }
@@ -166,12 +175,15 @@ body {
     </section>
 
     <section class="game-layout" aria-label="Two-player maze game">
-        <aside class="player-panel player-red active" id="redPanel">
-            <p class="player-name">🔴 Red player</p>
-            <p class="player-stat">Steps moved<br><strong id="redSteps">0</strong></p>
-            <p class="player-stat">Dice rolls<br><strong id="redRolls">0</strong></p>
-            <p class="turn-label" id="redTurn">Your turn</p>
-        </aside>
+        <div class="player-column">
+            <img class="player-character" src="images/nastia_dice.png" alt="Nastenka rolling a dice">
+            <aside class="player-panel player-red active" id="redPanel">
+                <p class="player-name">🔴 Red player</p>
+                <p class="player-stat">Steps moved<br><strong id="redSteps">0</strong></p>
+                <p class="player-stat">Dice rolls<br><strong id="redRolls">0</strong></p>
+                <p class="turn-label" id="redTurn">Your turn</p>
+            </aside>
+        </div>
 
         <div class="maze-board">
             <div class="maze-stage" id="mazeStage">
@@ -182,12 +194,15 @@ body {
             </div>
         </div>
 
-        <aside class="player-panel player-blue" id="bluePanel">
-            <p class="player-name">🔵 Blue player</p>
-            <p class="player-stat">Steps moved<br><strong id="blueSteps">0</strong></p>
-            <p class="player-stat">Dice rolls<br><strong id="blueRolls">0</strong></p>
-            <p class="turn-label" id="blueTurn">Waiting</p>
-        </aside>
+        <div class="player-column">
+            <img class="player-character" src="images/liumy_dice.png" alt="Liumy the fox rolling a dice">
+            <aside class="player-panel player-blue" id="bluePanel">
+                <p class="player-name">🔵 Blue player</p>
+                <p class="player-stat">Steps moved<br><strong id="blueSteps">0</strong></p>
+                <p class="player-stat">Dice rolls<br><strong id="blueRolls">0</strong></p>
+                <p class="turn-label" id="blueTurn">Waiting</p>
+            </aside>
+        </div>
     </section>
     <p class="maze-caption">Move one square at a time. Only yellow squares are walkable.</p>
     <p class="status-line" id="statusLine" aria-live="polite">Roll the dice to begin.</p>
