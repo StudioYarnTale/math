@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Probability: Liumy's Dice — YT Maths Playground © OliSoft 2026</title>
+<meta name="author" content="OliSoft">
+<meta name="description" content="Interactive probability with Liumy and dice: one roll, three rolls in a row, and three numbers in any order.">
+<link rel="icon" type="image/png" href="images/ytmath_icon.png">
+<style>
+  /* ===== general layout ===== */
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    background: #f9fdfd;
+    color: #3f6f6d;
+    text-align: center;
+    font-family: "Comic Sans MS", Cambria, Arial, sans-serif, cursive;
+    box-sizing: border-box;
+  }
+
+  /* ===== HEADER ===== */
+  .main-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 34px;
+    font-weight: bold;
+    color: #78AFAC;
+    margin: 10px;
+    text-align: center;
+  }
+  .main-title img {
+    width: 90px;
+    margin: 0;
+    margin-top: -10px;
+  }
+
+  /* ===== TOP HORIZONTAL MENU ===== */
+  .link-grouph {
+    display: flex;
+    max-width: 1050px;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+  }
+
+  .link-buttonh {
+    display: inline-block;
+    width: auto;
+    padding: 5px 15px;
+    background: #e6f3f2;
+    border: 1px solid #78AFAC;
+    border-radius: 22px;
+    text-decoration: none;
+    font-size: 16px;
+    color: #338877;
+    transition: all 0.2s ease;
+  }
+
+  .link-buttonh:hover {
+    background: #d4ecea;
+    border-color: #5a8d8a;
+    transform: translateY(-2px);
+    color: #006633;
+  }
+
+  /* ===== MAIN CARD ===== */
+  main {
+    width: 100%;
+    max-width: 1050px;
+    margin-top: 14px;
+    background: #fff;
+    border: 1px solid #78AFAC;
+    border-radius: 25px;
+    padding: 24px 20px 28px;
+    box-sizing: border-box;
+    box-shadow: 0 10px 30px rgba(120, 175, 172, 0.15);
+  }
+
+  h2 {
+    margin: 0 0 8px;
+    color: #5a8d8a;
+    font-size: 28px;
+  }
+
+  .subtitle {
+    margin: 0 0 14px;
+    font-size: 15px;
+    color: #6da8a4;
+  }
+
+  .rule-banner {
+    display: inline-block;
+    margin: 4px auto 18px;
+    padding: 10px 20px;
+    background: #fdfbe8;
+    border: 2px solid #f0a53a;
+    border-radius: 18px;
+    font-size: 18px;
+    color: #4d4530;
+    line-height: 1.5;
+  }
+
+  .rule-banner strong {
+    color: #c86f10;
+  }
+
+  /* ===== TWO-COLUMN LAYOUT ===== */
+  .layout {
+    display: grid;
+    grid-template-columns: 400px 1fr;
+    gap: 24px;
+    align-items: start;
+    text-align: left;
+  }
+
+  .jar-panel {
+    position: sticky;
+    top: 16px;
+    background: #f4fbfa;
+    border: 2px solid #b9deda;
+    border-radius: 22px;
+    padding: 14px;
+    text-align: center;
+    box-sizing: border-box;
+  }
+
+  .jar-panel img {
+    width: 100%;
+    max-width: 372px;
+    height: auto;
+    display: block;
+    margin: 0 auto 10px;
+    border-radius: 14px;
+  }
+
+  .jar-label {
+    background: #fffdf5;
+    border: 2px dashed #d4b982;
+    border-radius: 16px;
+    padding: 10px 12px;
+    font-size: 20px;
+    color: #3f6f6d;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-weight: bold;
+  }
+
+  .total-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    font-size: 17px;
+    margin-bottom: 8px;
+  }
+
+  .num-input {
+    width: 68px;
+    height: 36px;
+    font: inherit;
+    font-size: 18px;
+    text-align: center;
+    color: #00808c;
+    background: #ffffff;
+    border: 2px solid #00c4d6;
+    border-radius: 10px;
+    outline: none;
+    -moz-appearance: textfield;
+  }
+
+  .num-input.small {
+    width: 56px;
+    height: 32px;
+    font-size: 16px;
+  }
+
+  .num-input.ok {
+    background: #d7f5dc !important;
+    border-color: #52b765 !important;
+    color: #1b6b2b !important;
+  }
+
+  .num-input.wrong {
+    background: #ffe5e5 !important;
+    border-color: #e05252 !important;
+    color: #a61c1c !important;
+  }
+
+  input::-webkit-inner-spin-button,
+  input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  .btn {
+    padding: 7px 16px;
+    margin: 3px;
+    background: #e6f3f2;
+    border: 1px solid #78AFAC;
+    border-radius: 20px;
+    color: #338877;
+    font-family: inherit;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+
+  .btn:hover:not(:disabled) {
+    background: #d4ecea;
+    border-color: #5a8d8a;
+    color: #006633;
+    transform: translateY(-1px);
+  }
+
+  .btn.primary {
+    background: #3f8d86;
+    border-color: #3f8d86;
+    color: #fff;
+  }
+
+  .btn.primary:hover {
+    background: #2f726c;
+    color: #fff;
+  }
+
+  .btn.warn {
+    background: #fdfbe8;
+    border-color: #d4b982;
+    color: #5c4e36;
+  }
+
+  .feedback {
+    font-size: 15px;
+    min-height: 22px;
+    margin-top: 6px;
+  }
+
+  .feedback.ok { color: #1b6b2b; font-weight: bold; }
+  .feedback.bad { color: #b54516; }
+
+
+
+  /* ===== THEORY PANEL UNDER LIUMY'S JAR ===== */
+  .theory-panel {
+    margin-top: 18px;
+    padding: 15px 16px;
+    background: #fffdf5;
+    border: 2px solid #e8d5a8;
+    border-radius: 18px;
+    text-align: left;
+    color: #526f68;
+    line-height: 1.45;
+  }
+
+  .theory-panel h3 {
+    margin: 0 0 12px;
+    color: #b97825;
+    font-size: 20px;
+    text-align: center;
+  }
+
+  .theory-item {
+    padding: 10px 0;
+    border-top: 1px solid #eadfbe;
+  }
+
+  .theory-item:first-of-type {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .theory-item h4 {
+    margin: 0 0 5px;
+    color: #3f8d86;
+    font-size: 16px;
+  }
+
+  .theory-item p {
+    margin: 4px 0;
+    font-size: 13px;
+  }
+
+  .theory-formula {
+    display: block;
+    margin: 7px 0;
+    padding: 7px 8px;
+    background: #f4fbfa;
+    border: 1px solid #d4ecea;
+    border-radius: 10px;
+    color: #277d78;
+    text-align: center;
+    font-family: Cambria, Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+  }
+
+  .theory-note {
+    color: #8a7956;
+    font-size: 12px !important;
+  }
+
+  /* ===== RIGHT COLUMN STEPS ===== */
+  .steps-col {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .step-card {
+    background: #ffffff;
+    border: 2px solid #d4ecea;
+    border-radius: 20px;
+    padding: 16px 18px;
+    box-shadow: 0 4px 12px rgba(120, 175, 172, 0.08);
+  }
+
+  .step-card h3 {
+    margin: 0 0 6px;
+    color: #3f8d86;
+    font-size: 20px;
+  }
+
+  .step-desc {
+    margin: 0 0 12px;
+    font-size: 15px;
+    color: #557b79;
+    line-height: 1.45;
+  }
+
+  .q-block {
+    background: #f9fdfd;
+    border: 1px solid #d4ecea;
+    border-radius: 14px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+  }
+
+  .q-block:last-child {
+    margin-bottom: 0;
+  }
+
+  .question-text {
+    margin: 0 0 8px;
+    color: #557b79;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  .q-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+  }
+
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 2px;
+  }
+
+  .frac-line {
+    width: 100%;
+    min-width: 56px;
+    height: 2px;
+    background: #3f6f6d;
+    margin: 3px 0;
+  }
+
+  .hint-text {
+    font-size: 13px;
+    color: #789a98;
+    margin-top: 4px;
+  }
+
+  .result-pill {
+    display: inline-block;
+    padding: 3px 10px;
+    background: #e6f7ea;
+    border: 1px solid #52b765;
+    border-radius: 12px;
+    color: #1b6b2b;
+    font-weight: bold;
+    font-size: 15px;
+  }
+
+  .summary-card {
+    background: #fffdf5;
+    border: 3px solid #f0a53a;
+    border-radius: 20px;
+    padding: 14px 18px;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .summary-card h3 {
+    margin: 0 0 8px;
+    color: #c86f10;
+  }
+
+  footer {
+    margin: 14px 0 10px;
+    font-size: 12px;
+    color: #78AFAC;
+    font-style: italic;
+    font-family: Cambria, serif;
+  }
+
+  @media (max-width: 860px) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+    .jar-panel {
+      position: static;
+    }
+  }
+
+  .die { width: 54px; height: 54px; vertical-align: middle; }
+  .die.small { width: 34px; height: 34px; }
+  .dice-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; font-size: 20px; }
+  .orders { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 8px; }
+  .orders[hidden] { display: none; }
+  .rule-banner { display: block; text-align: center; }
+  .jar-panel { position: static; }
+  .jar-panel img.die { width: 34px; height: 34px; margin: 0; border-radius: 0; }
+  .tree div, #exDice { justify-content: center; }
+  .tree { display: flex; flex-direction: column; gap: 6px; }
+  .tree div { display: flex; align-items: center; gap: 4px; }
+</style>
+</head>
+<body>
+
+<div class="main-title">
+  <img src="images/ytmath_logo.png" alt="YarnTale Logo" onerror="this.style.display='none'">
+  Studio YarnTale - The School of Mathematics
+</div>
+
+<div class="link-grouph">
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math/home/main_en.html" target="_blank">🏡 YarnTale</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math/home/playground_en.html" target="_blank">Maths Playground</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math/home/insight_en.html" target="_blank">🎓 Maths Insight</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math/home/children_en.html" target="_blank">🧮 Maths Lab</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math/storytime/" target="_blank">📖 Story Time</a>
+  <a class="link-buttonh" href="https://studioyarntale.github.io/math/home/mathmap_en.html" target="_blank">Maths Map</a>
+</div>
+
+<main>
+  <h2>Probability: Liumy's Dice</h2>
+  <p class="subtitle">A fair die has six faces: 1, 2, 3, 4, 5 and 6. Each face is equally likely.</p>
+
+  <div class="rule-banner">
+    <strong>P(A)</strong> is the probability that event <strong>A</strong> happens.<br>
+    <strong>P(A) = favourable outcomes ÷ total possible outcomes</strong><br>
+    <span style="font-size:15px;color:#6b6248;">0 means impossible, 1 means certain.</span>
+  </div>
+
+  <div class="layout">
+    <aside class="jar-panel">
+      <img src="images/liumy_dice.png" alt="Liumy throwing a die" onerror="this.onerror=null;this.src='images/liumy_dice.webp'">
+      <button type="button" class="btn warn" id="newBtn">🔄 New numbers</button>
+
+      <div class="theory-panel">
+        <h3>🧮 How to count the orders</h3>
+        <div class="theory-item">
+          <p>Three different numbers:</p>
+          <div class="dice-row" id="exDice"></div>
+          <p><strong>1st place:</strong> any of 3 numbers<br>
+             <strong>2nd place:</strong> any of the 2 left<br>
+             <strong>3rd place:</strong> only 1 left</p>
+          <span class="theory-formula">3 × 2 × 1 = 6 orders</span>
+          <div class="tree" id="exTree"></div>
+        </div>
+        <div class="theory-item">
+          <p><strong>All possible outcomes</strong> of three dice: each die has 6 faces.</p>
+          <span class="theory-formula">6 × 6 × 6 = 216</span>
+          <p class="theory-note">Now you can find the probability: favourable ÷ all.</p>
+          <p class="theory-note">If two numbers are the same, there are only 3 orders. If all three are the same, only 1.</p>
+        </div>
+
+        <div class="theory-item">
+          <h4>✨ A shorter way: factorial!</h4>
+          <p>We had 3 choices for the 1st place, then 2 choices for the 2nd place, and finally 1 choice for the 3rd place.</p>
+          <span class="theory-formula">3 × 2 × 1 = 3! = 6</span>
+          <p><strong>3!</strong> is read as “three factorial”. The exclamation mark means: multiply the whole numbers from 3 down to 1.</p>
+          <p>So, for any number <strong>n</strong>:</p>
+          <span class="theory-formula">n! = n × (n − 1) × ... × 2 × 1</span>
+          <p>For example:</p>
+          <span class="theory-formula">4! = 4 × 3 × 2 × 1 = 24</span>
+          <p class="theory-note">Factorial is a useful shortcut for counting the different orders of different objects. We will explore more counting methods on a separate page.</p>
+        </div>
+      </div>
+    </aside>
+
+    <section class="steps-col" id="steps"></section>
+  </div>
+</main>
+
+<footer>2026 © OliSoft | Studio YarnTale — The School of Mathematics - All rights reserved.</footer>
+
+<script>
+(() => {
+  const steps = document.getElementById('steps');
+  const die = (n, cls = '') => `<img class="die ${cls}" src="images/dice${n}.webp" alt="die showing ${n}">`;
+
+  function card(title, text) {
+    const el = document.createElement('div');
+    el.className = 'step-card';
+    el.innerHTML = `<h3>${title}</h3><p class="step-desc">${text}</p>`;
+    steps.appendChild(el);
+    return el;
+  }
+
+  // fracs: the expected fractions, multiplied together
+  function question(parent, { title, pictures, fracs, hint, answer, extra = '' }) {
+    const q = document.createElement('div');
+    q.className = 'q-block';
+    const box = label => `<input type="number" inputmode="numeric" class="num-input small" placeholder="?" aria-label="${label}">`;
+    q.innerHTML = `
+      <div class="dice-row">${pictures}</div>
+      <div class="question-text"><strong>${title}</strong></div>
+      <div class="q-row">
+        ${fracs.map(() => `<span class="frac">${box('numerator')}<span class="frac-line"></span>${box('denominator')}</span>`).join('<span>×</span>')}
+        <button type="button" class="btn">Check</button>
+      </div>
+      <div class="hint-text">${hint}</div>
+      <div class="feedback" aria-live="polite"></div>
+      ${extra}`;
+    parent.appendChild(q);
+
+    q.querySelector('.btn').addEventListener('click', () => {
+      const fb = q.querySelector('.feedback');
+      const inputs = [...q.querySelectorAll('input')];
+      if (inputs.some(i => i.value.trim() === '')) {
+        fb.textContent = 'Please fill in all the boxes!';
+        fb.className = 'feedback bad';
+        return;
+      }
+      let allOk = true;
+      fracs.forEach(([en, ed], k) => {
+        const n = Number(inputs[2 * k].value), d = Number(inputs[2 * k + 1].value);
+        const ok = d > 0 && n * ed === d * en;   // equal fractions are correct too
+        [inputs[2 * k], inputs[2 * k + 1]].forEach(i => {
+          i.classList.toggle('ok', ok);
+          i.classList.toggle('wrong', !ok);
+        });
+        if (!ok) allOk = false;
+      });
+      fb.textContent = allOk ? `Well done! 🎉 ${answer}` : 'Not quite — check the red boxes and try again!';
+      fb.className = allOk ? 'feedback ok' : 'feedback bad';
+      const more = q.querySelector('.orders');
+      if (more) more.hidden = !allOk;
+    });
+  }
+
+  const exDice = document.getElementById('exDice');
+  const exTree = document.getElementById('exTree');
+  let last = '';
+
+  // three different numbers, not the same set as last time
+  function pick() {
+    let t;
+    do {
+      t = [1, 2, 3, 4, 5, 6].sort(() => Math.random() - 0.5).slice(0, 3);
+    } while ([...t].sort().join() === last);
+    last = [...t].sort().join();
+    return t;
+  }
+
+  function render() {
+  const [a, b, c] = pick();
+  const nums = [a, b, c];
+  const allOrders = [[a,b,c], [a,c,b], [b,a,c], [b,c,a], [c,a,b], [c,b,a]];
+  steps.innerHTML = '';
+  exDice.innerHTML = nums.map(n => die(n, 'small')).join('');
+  exTree.innerHTML = allOrders.map((o, i) => `<div><span>${i + 1}.</span>${o.map(n => die(n, 'small')).join('')}</div>`).join('');
+
+  const one = card('1. One roll', 'Liumy rolls one die once.');
+  nums.forEach(n => question(one, {
+    title: `What is the probability of rolling a ${n}?`,
+    pictures: die(n),
+    fracs: [[1, 6]],
+    hint: `How many faces show ${n}? How many faces are there altogether?`,
+    answer: `P(${n}) = 1/6 ≈ 16.7%`
+  }));
+
+  const two = card('2. Three rolls in a row', 'Liumy rolls the die three times. One roll does not change the next one, so we multiply the probabilities.');
+  question(two, {
+    title: `a) What is the probability of rolling ${a}, then ${b}, then ${c}, in exactly this order?`,
+    pictures: nums.map(n => die(n)).join('→'),
+    fracs: [[1, 6], [1, 6], [1, 6]],
+    hint: 'One fraction for each roll.',
+    answer: 'P = 1/216 ≈ 0.46%'
+  });
+  question(two, {
+    title: `b) What is the probability that every roll shows ${a} or ${b} or ${c}?`,
+    pictures: nums.map(n => die(n)).join('or'),
+    fracs: [[3, 6], [3, 6], [3, 6]],
+    hint: 'How many faces are good on each roll?',
+    answer: 'P = 1/8 = 12.5%'
+  });
+
+  const orders = allOrders
+    .map(o => `<span>${o.map(n => die(n, 'small')).join('')}</span>`).join('');
+  const three = card(`3. Three dice: ${a} and ${b} and ${c}`, 'Liumy rolls three dice together. Now the order does not matter.');
+  question(three, {
+    title: `What is the probability of getting a ${a} and a ${b} and a ${c}?`,
+    pictures: nums.map(n => die(n)).join(''),
+    fracs: [[6, 216]],
+    hint: `All outcomes: 6 × 6 × 6. Now count the different orders of ${a}, ${b} and ${c}.`,
+    answer: 'P = 6/216 = 1/36 ≈ 2.8%. Here are the 6 orders:',
+    extra: `<div class="orders" hidden>${orders}</div>`
+  });
+  }
+
+  document.getElementById('newBtn').addEventListener('click', render);
+  render();
+})();
+</script>
+</body>
+</html>
